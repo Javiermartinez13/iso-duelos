@@ -1,0 +1,175 @@
+# PLAN — Web de estadísticas NBA para el portfolio
+
+> Documento vivo. Se actualiza al cerrar cada bloque de trabajo: casillas marcadas, fecha y la sección «Estado actual».
+> Leyenda: `[x]` hecho · `[ ]` pendiente · `[~]` a medias (explicado en «Estado actual»).
+
+---
+
+## Estado actual
+
+**Fecha de la última actualización:** 2026-11-16
+**Fase en curso:** Fase 1 — propuesta de diseño.
+**Hecho:**
+- Fuente de datos principal probada con descargas reales (ver «Datos: lo comprobado»).
+- Plan B probado con descargas reales.
+- Datos reales de dos jugadores (SGA y Jokić) preparados para las maquetas en `maquetas/datos-maqueta.js`.
+- Tres maquetas del comparador en construcción: `maquetas/a-cromo`, `maquetas/b-marcador`, `maquetas/c-cartel`.
+
+**Siguiente paso exacto:**
+1. Revisar las capturas de las tres maquetas (`maquetas/*/capturas`) y criticarlas como director de arte.
+2. Comparar las tres direcciones con sus capturas y elegir una, junto con el nombre.
+3. Apuntar la elección en `DECISIONES.md`, completar la sección «Diseño elegido» de este documento y pasar a la Fase 2.
+
+---
+
+## 1. Qué es y para quién
+
+- **Autor:** Javier, estudiante de Ingeniería en Sistemas de Información.
+- **Objetivo:** un proyecto completo, terminado y muy pulido para su portfolio: una web de estadísticas de la NBA publicada gratis en GitHub Pages.
+- **Listón:** que impresione a un reclutador en 30 segundos y que cada decisión se pueda explicar y defender en una entrevista.
+- **Idioma de la web:** español.
+
+## 2. El producto
+
+### Pantallas
+1. **Inicio:** buscador de jugadores con autocompletado, comparaciones destacadas listas para abrir con un clic y un resumen breve de qué es la web.
+2. **Ficha de jugador:** datos básicos, medias por partido de la temporada, gráfico de evolución partido a partido (puntos, rebotes y asistencias, con selector de estadística) y mapa de tiros sobre una pista dibujada en SVG, con filtros por tipo de tiro y por acierto o fallo.
+3. **Comparador de dos jugadores (pantalla estrella):** estadísticas cara a cara con barras enfrentadas, gráfico de radar, mapas de tiros lado a lado y un bloque de conclusiones generado automáticamente en texto (p. ej. «X anota más desde la esquina; Y es más eficiente cerca del aro»). Cada comparación tiene su propia URL para compartir. Debe sentirse como un **duelo**, no como dos tablas juntas.
+4. **Acerca de:** qué es el proyecto, de dónde salen los datos, cómo está hecho y enlace al repositorio.
+5. Además: **página 404** con gracia.
+
+### Alcance de datos
+- Los ~150 jugadores con más minutos de la última temporada completa: **2025-26 (temporada regular)**.
+- Temporada en curso (2026-27) solo si resulta fácil y fiable. Prioridad: menos datos y todo perfecto.
+
+## 3. Arquitectura
+
+- Sitio **100 % estático**, sin backend y sin claves en el navegador.
+- **Script de Python** en `/scripts` que descarga, limpia y valida los datos y los guarda como **JSON dentro del repo**. La web solo lee esos JSON (no depende de que ninguna API esté viva).
+- Frontend: **Vite + React + TypeScript**.
+- Rutas y URL compartidas que funcionen en GitHub Pages: también al recargar, al abrir un enlace directo y con la ruta base del repositorio.
+- **Despliegue automático** a GitHub Pages con GitHub Actions.
+
+## 4. Datos: lo comprobado (Fase 1, 2026-11-15/16)
+
+### Fuente principal: stats.nba.com vía la librería `nba_api` 1.12.0 (Python)
+Descargas reales hechas:
+- `LeagueDashPlayerStats` 2025-26 (totales y por partido): 582 jugadores, 69 columnas, 4,7 s. El nº 150 en minutos tiene 1.574 min y 50 partidos.
+- `PlayerGameLog`: Amen Thompson, 79 partidos con fecha, rival, PTS/REB/AST… en 0,3 s.
+- `ShotChartDetail`: Amen Thompson 1.044 tiros con `LOC_X`, `LOC_Y` (décimas de pie, aro en 0,0), `SHOT_MADE_FLAG`, `SHOT_TYPE`, `SHOT_ZONE_BASIC/AREA`, `SHOT_DISTANCE`, `ACTION_TYPE`.
+- `CommonPlayerInfo`: dorsal, posición, altura, país, equipo.
+- Ritmo: 12 peticiones seguidas con 0,6 s de pausa → 15,6 s y 0 fallos. Para 150 jugadores × (partidos + tiros + ficha) ≈ 450 peticiones ≈ 6-8 min.
+- Temporada en curso 2026-27: responde (469 jugadores, máx. 14 partidos jugados a 16-nov-2026).
+- Ojo: `PlayerIndex` con `season=2025-26` devuelve solo 181 filas (parece el roster activo actual); usar `CommonPlayerInfo` por jugador para la ficha.
+- Límites conocidos: API no oficial y sin documentación; a veces bloquea IPs de servidores en la nube (por eso la descarga se hace en local y los JSON se suben al repo; el workflow de Actions NO descarga datos).
+
+### Plan B (probado)
+- **Tiros:** repositorio `shufinskiy/nba_data` en GitHub, fichero `shotdetail_2025.tar.xz` (2,8 MB → CSV de 44,6 MB): 219.160 tiros de la temporada 2025-26 (21-oct-2025 a 12-abr-2026), mismas columnas que stats.nba.com. Cuadra tiro a tiro: SGA 1.321 tiros/731 anotados y Jokić 1.132/644 en ambas fuentes.
+- **Partido a partido y medias:** API pública de ESPN `site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/<id>/gamelog?season=2026` → 200 OK, columnas MIN, FG, FG%, 3PT, 3P%, FT, FT%, REB, AST, BLK, STL, PF, TO, PTS. (Los ids de ESPN son distintos a los de NBA: habría que mapear por nombre.)
+- Descartado: `cdn.nba.com` (403 a una petición normal; no se fuerza).
+
+## 5. Diseño (lo más importante del proyecto)
+
+**Listón:** que parezca hecha por un estudio de diseño bien pagado; quien la abra piensa «¿quién ha hecho esto?» antes de leer una cifra. Si parece «correcto», no está terminado.
+
+**Prohibido (delata una web genérica o de plantilla):** degradados morados o azul-violeta, texto con degradado, manchas de color difuminadas; tarjetas blancas redondeadas con sombra suave en cuadrícula; efecto cristal; emojis como iconos e iconos genéricos; portada centrada con titular + subtítulo + dos botones; tipografías por defecto (Inter, Roboto, la del sistema…); aspecto de panel de administración o plantilla de Tailwind. Tampoco: etiquetas en versalitas espaciadas sobre cada bloque, «A · B · C» decorativo, 01/02/03 decorativos, «→» pegado a botones, crema #F4F1EA + terracota.
+
+**Lo que se busca:**
+- Un concepto visual fuerte sacado de la cultura del baloncesto (cromos de los 90, revista impresa, marcador de pabellón, pizarra, parqué, cartelería…).
+- Tipografía con carácter y a lo grande; los números son protagonistas, como en portada de revista.
+- Composición con intención: asimetría, contrastes de tamaño, elementos que rompen la retícula, espacio en blanco a propósito.
+- Paleta corta y atrevida con un acento inesperado. **Claro y oscuro son dos versiones diseñadas**, con selector que recuerda la elección.
+- Movimiento con significado (entrada de datos, transición entre jugadores, mapa de tiros que se dibuja, barras que compiten), desactivado con `prefers-reduced-motion`.
+- Detalles de oficio: hover en todo lo pulsable, `::selection` propia, favicon propio, imagen de vista previa al compartir (Open Graph), 404 con gracia, algún detalle escondido.
+- Gráficos con el mismo estilo que el resto, interactivos, con ejes, unidades y tooltips claros; nunca colores por defecto de una librería.
+- La **pista del mapa de tiros** es una ilustración cuidada: la pieza que la gente capturaría.
+
+**No se negocia:** perfecta en móvil de 375 px y en escritorio; contraste suficiente, teclado, textos alternativos y jugadores nunca distinguidos solo por color; rápida; estados de carga, error y «sin datos» diseñados; sin logos NBA/equipos ni fotos (iniciales, dorsales, colores); aviso visible de proyecto personal sin relación con la NBA.
+
+**Cómo trabajarlo:** tras construir cada pantalla, captura → crítica de director de arte exigente → rehacer. Mínimo **dos rondas por pantalla**.
+
+### Direcciones propuestas en la Fase 1 (maquetas del comparador con datos reales)
+- **A · Cromo** (`maquetas/a-cromo`): cromos de baloncesto de principios de los 90 (SkyBox, Fleer, Hoops, Panini). Cuatricromía cian/magenta/amarillo, trama de semitono, reverso de cromo con tablas densas.
+- **B · Marcador / Acta** (`maquetas/b-marcador`): oscuro = marcador LED del pabellón (matriz de puntos ámbar); claro = acta oficial de papel con anotaciones a bolígrafo y hoja de tiros con O y X.
+- **C · Cartel de duelo** (`maquetas/c-cartel`): cartel de torneo callejero cruzado con cartel de boxeo «tale of the tape», risografía a dos tintas con sobreimpresión.
+
+### Diseño elegido
+_Pendiente de elegir entre las tres direcciones._
+
+## 6. Código
+- Legible antes que ingenioso: funciones cortas, nombres claros, ramas if/else separadas en vez de lógica combinada.
+- Carpetas bien organizadas y componentes pequeños.
+- Comentarios solo donde expliquen el porqué.
+- Tests para la lógica de datos y de cálculo (medias, porcentajes y conclusiones automáticas).
+- Git desde el principio, commits pequeños con mensajes claros en español.
+
+## 7. Reparto por semanas
+
+| Semana | Trabajo |
+|---|---|
+| 1 | Fase 1 (propuesta) y Fase 2 (plan detallado) |
+| 2 | Fase 3 (datos) y comparador (Fase 4, primera pantalla) |
+| 3 | Resto de pantallas (inicio, ficha, acerca de, 404) |
+| 4 | Fase 5 (verificación + revisores independientes) y Fase 6 (entrega) |
+
+Si una semana sobra cupo se adelanta trabajo; si falta, se para en un punto limpio (commit + este documento al día).
+
+## 8. Fases y tareas
+
+### Fase 1 — Propuesta
+- [x] Probar la fuente principal con descargas reales (stats.nba.com vía nba_api). — 2026-11-15
+- [x] Probar el plan B con descargas reales (shufinskiy/nba_data + ESPN). — 2026-11-16
+- [x] Buscar referencias de diseño (cromos SkyBox 1990-91, mapas de tiros de Kirk Goldsberry/*Sprawlball*, Buckets de Peter Beshai, cartelería). — 2026-11-16
+- [~] Construir las 3 maquetas del comparador con datos reales y capturas (escritorio/móvil × claro/oscuro).
+- [ ] Revisar y criticar las capturas (director de arte).
+- [ ] Proponer 3 nombres para la web.
+- [ ] Elegir el nombre y la dirección de diseño.
+- [ ] Apuntar la elección en `DECISIONES.md` y en «Diseño elegido».
+
+### Fase 2 — Plan
+- [ ] Detallar en este documento las tareas de las fases 3-6 según el diseño elegido.
+
+### Fase 3 — Datos
+- [ ] `scripts/descargar.py`: top ~150 por minutos 2025-26, ficha, medias, partido a partido y tiros; pausas entre peticiones; reintentos.
+- [ ] Limpieza: nombres, altura a metros, porcentajes, zonas de tiro traducidas.
+- [ ] Validación: ningún jugador sin datos, sin valores absurdos (porcentajes 0-100, minutos coherentes, coordenadas dentro de la pista).
+- [ ] Formato de los JSON pensado para cargar rápido (índice ligero + un fichero por jugador; tiros compactos).
+- [ ] Tests de la limpieza y validación (pytest).
+- [ ] Decidir si se incluye 2026-27 (solo si es fácil y fiable).
+
+### Fase 4 — Web (empezando por el comparador; 2 rondas de crítica por pantalla)
+- [ ] Proyecto Vite + React + TypeScript, linter, tests (Vitest), enrutado compatible con GitHub Pages y ruta base.
+- [ ] Sistema de diseño: tokens claro/oscuro, tipografías, selector de tema con memoria.
+- [ ] Lógica de cálculo con tests: medias, porcentajes, percentiles, conclusiones automáticas.
+- [ ] Componente pista SVG (medidas reglamentarias) + mapa de tiros con filtros.
+- [ ] Comparador: cabecera de duelo, barras enfrentadas, radar, mapas, conclusiones, URL compartible.
+- [ ] Ficha de jugador: datos, medias, evolución partido a partido con selector, mapa de tiros con filtros.
+- [ ] Inicio: buscador con autocompletado, comparaciones destacadas, resumen.
+- [ ] Acerca de.
+- [ ] 404, estados de carga/error/sin datos, favicon, Open Graph, detalle escondido, aviso legal visible.
+- [ ] Movimiento y `prefers-reduced-motion`.
+
+### Fase 5 — Verificación
+- [ ] Probar en navegador: ≥10 jugadores y 5 comparaciones, móvil y escritorio, claro y oscuro, con capturas.
+- [ ] Enlaces compartidos, recarga en cada ruta y 404 (con la ruta base de GitHub Pages).
+- [ ] Consola sin errores; tests, linter y build en verde.
+- [ ] Revisión técnica independiente, con ojos de reclutador exigente.
+- [ ] Revisión visual independiente a partir de las capturas: «¿parece hecha con plantilla?».
+- [ ] Corregir lo encontrado y volver a comprobar.
+
+### Fase 6 — Entrega
+- [ ] README.md con capturas, qué hace, cómo funciona, tecnologías, cómo ejecutarlo y cómo actualizar datos.
+- [ ] EXPLICACION.md (paso a paso, diagramas, analogías).
+- [ ] ENTREVISTA.md (10 preguntas con respuesta).
+- [ ] FICHA-PORTFOLIO.md (título, descripción corta, caso de estudio, tecnologías).
+- [ ] Workflow de GitHub Actions + pasos exactos para crear el repo y publicar en Pages.
+
+## 9. «Terminado» significa
+- [ ] Build de producción funcionando y web correcta con la ruta base de GitHub Pages.
+- [ ] Las cuatro pantallas con datos reales y sin errores en consola.
+- [ ] Probada en móvil y escritorio, claro y oscuro, con capturas.
+- [ ] Enlaces compartidos y recarga funcionando en todas las rutas.
+- [ ] La revisión independiente de diseño ya no encuentra nada genérico o de plantilla.
+- [ ] Tests y linter en verde.
+- [ ] Documentos de la Fase 6 escritos.
+- [ ] Resumen final: qué se hizo, qué se comprobó y cómo, y limitaciones conocidas.
