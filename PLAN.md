@@ -8,17 +8,17 @@
 ## Estado actual
 
 **Fecha de la última actualización:** 2026-11-16
-**Fase en curso:** Fase 1 — propuesta de diseño.
-**Hecho:**
+**Fase en curso:** Fase 1 — exploración: elegir fuente de datos, nombre y dirección de diseño.
+**Hecho en esta sesión:**
 - Fuente de datos principal probada con descargas reales (ver «Datos: lo comprobado»).
 - Plan B probado con descargas reales.
 - Datos reales de dos jugadores (SGA y Jokić) preparados para las maquetas en `maquetas/datos-maqueta.js`.
 - Tres maquetas del comparador terminadas y revisadas: `maquetas/a-cromo` («Reverso»), `maquetas/b-marcador` («La Mesa»), `maquetas/c-cartel` («Mano a Mano»). Cada una: 0 errores de consola y 0 scroll horizontal en escritorio/móvil × claro/oscuro. Abrir `maquetas/<carpeta>/index.html` en el navegador para verlas; `NOTAS.md` de cada carpeta explica paleta, tipografías y rondas de crítica.
-- Dirección preferida por ahora: C «Mano a Mano», con el mapa de tiros agregado por celdas de B.
+- Comparativa de las tres direcciones hecha (2026-11-16). Favorita: dirección C «Mano a Mano» + mapa de tiros agregado por celdas tomado de B.
 
 **Siguiente paso exacto:**
-1. Elegir el nombre y la dirección de diseño.
-2. Apuntar la elección en `DECISIONES.md`, completar «Diseño elegido» de este documento y pasar a la Fase 2 (plan detallado).
+1. PENDIENTE: decidir nombre, dirección de diseño y cambios de producto (opciones favoritas: «Mano a Mano», dirección C, mapa agregado por celdas, URL limpias, sin temporada en curso).
+2. Con la decisión tomada: apuntarla en `DECISIONES.md`, completar «Diseño elegido» de este documento y pasar a la Fase 2 (plan detallado + reglas de diseño concretas).
 
 ---
 
@@ -88,13 +88,13 @@ Descargas reales hechas:
 
 **Cómo trabajarlo:** tras construir cada pantalla, captura → crítica de director de arte exigente → rehacer. Mínimo **dos rondas por pantalla**.
 
-### Direcciones propuestas en la Fase 1 (maquetas del comparador con datos reales)
+### Direcciones exploradas en la Fase 1 (maquetas del comparador con datos reales)
 - **A · Cromo** (`maquetas/a-cromo`): cromos de baloncesto de principios de los 90 (SkyBox, Fleer, Hoops, Panini). Cuatricromía cian/magenta/amarillo, trama de semitono, reverso de cromo con tablas densas.
 - **B · Marcador / Acta** (`maquetas/b-marcador`): oscuro = marcador LED del pabellón (matriz de puntos ámbar); claro = acta oficial de papel con anotaciones a bolígrafo y hoja de tiros con O y X.
 - **C · Cartel de duelo** (`maquetas/c-cartel`): cartel de torneo callejero cruzado con cartel de boxeo «tale of the tape», risografía a dos tintas con sobreimpresión.
 
 ### Diseño elegido
-_Pendiente de elegir entre las tres direcciones._
+_Pendiente de decidir al cerrar la Fase 1._
 
 ## 6. Código
 - Legible antes que ingenioso: funciones cortas, nombres claros, ramas if/else separadas en vez de lógica combinada.
@@ -107,7 +107,7 @@ _Pendiente de elegir entre las tres direcciones._
 
 | Semana | Trabajo |
 |---|---|
-| 1 | Fase 1 (propuesta) y Fase 2 (plan detallado) |
+| 1 | Fase 1 (exploración) y Fase 2 (plan detallado) |
 | 2 | Fase 3 (datos) y comparador (Fase 4, primera pantalla) |
 | 3 | Resto de pantallas (inicio, ficha, acerca de, 404) |
 | 4 | Fase 5 (verificación + revisores independientes) y Fase 6 (entrega) |
@@ -116,18 +116,20 @@ Si una semana sobra cupo se adelanta trabajo; si falta, se para en un punto limp
 
 ## 8. Fases y tareas
 
-### Fase 1 — Propuesta
+### Fase 1 — Propuesta (única parada)
+- [x] Preparar el entorno (Python 3.14, Node 24, git, Chrome para capturas automáticas con Playwright). — 2026-11-15
 - [x] Probar la fuente principal con descargas reales (stats.nba.com vía nba_api). — 2026-11-15
 - [x] Probar el plan B con descargas reales (shufinskiy/nba_data + ESPN). — 2026-11-16
 - [x] Buscar referencias de diseño (cromos SkyBox 1990-91, mapas de tiros de Kirk Goldsberry/*Sprawlball*, Buckets de Peter Beshai, cartelería). — 2026-11-16
 - [x] Construir las 3 maquetas del comparador con datos reales y capturas (escritorio/móvil × claro/oscuro). — 2026-11-16
 - [x] Revisar y criticar las capturas (director de arte). — 2026-11-16
 - [x] Proponer 3 nombres para la web (Mano a Mano, La Mesa, Reverso). — 2026-11-16
-- [~] Elegir el nombre y la dirección de diseño.
-- [ ] Apuntar la elección en `DECISIONES.md` y en «Diseño elegido».
+- [~] Elegir nombre, dirección y cambios de producto (comparativa hecha 2026-11-16; falta la decisión).
+- [ ] Apuntar la decisión en `DECISIONES.md` y en «Diseño elegido».
 
 ### Fase 2 — Plan
 - [ ] Detallar en este documento las tareas de las fases 3-6 según el diseño elegido.
+- [ ] Fijar las reglas de diseño concretas (variables de color, tipografías, componentes).
 
 ### Fase 3 — Datos
 - [ ] `scripts/descargar.py`: top ~150 por minutos 2025-26, ficha, medias, partido a partido y tiros; pausas entre peticiones; reintentos.
@@ -153,13 +155,13 @@ Si una semana sobra cupo se adelanta trabajo; si falta, se para en un punto limp
 - [ ] Probar en navegador: ≥10 jugadores y 5 comparaciones, móvil y escritorio, claro y oscuro, con capturas.
 - [ ] Enlaces compartidos, recarga en cada ruta y 404 (con la ruta base de GitHub Pages).
 - [ ] Consola sin errores; tests, linter y build en verde.
-- [ ] Revisión técnica independiente, con ojos de reclutador exigente.
-- [ ] Revisión visual independiente a partir de las capturas: «¿parece hecha con plantilla?».
+- [ ] Revisión técnica independiente del código y de la web, como la haría un reclutador exigente.
+- [ ] Revisión visual independiente solo con capturas: «¿parece genérica o de plantilla?».
 - [ ] Corregir lo encontrado y volver a comprobar.
 
 ### Fase 6 — Entrega
 - [ ] README.md con capturas, qué hace, cómo funciona, tecnologías, cómo ejecutarlo y cómo actualizar datos.
-- [ ] EXPLICACION.md (paso a paso, diagramas, analogías).
+- [ ] EXPLICACION.md: cómo funciona cada parte paso a paso, con diagramas y analogías.
 - [ ] ENTREVISTA.md (10 preguntas con respuesta).
 - [ ] FICHA-PORTFOLIO.md (título, descripción corta, caso de estudio, tecnologías).
 - [ ] Workflow de GitHub Actions + pasos exactos para crear el repo y publicar en Pages.
