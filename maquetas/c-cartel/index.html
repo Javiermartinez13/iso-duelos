@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mano a Mano: Gilgeous-Alexander contra Jokić</title>
+<meta name="description" content="Cartel de duelo entre Shai Gilgeous-Alexander y Nikola Jokić con datos de la temporada regular 2025-26.">
+<script>
+(function () {
+  var t = null;
+  try {
+    var q = new URLSearchParams(location.search).get('tema');
+    if (q === 'claro' || q === 'oscuro') t = q;
+    if (!t) { var s = localStorage.getItem('manoamano-tema'); if (s === 'claro' || s === 'oscuro') t = s; }
+  } catch (e) {}
+  if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+  document.documentElement.setAttribute('data-tema', t);
+  try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim'); } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Big+Shoulders+Display:wght@700;800;900&family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --papel: #ECEAE4;
+  --papel-2: #F7F6F2;
+  --tinta: #1A1A1A;
+  --tinta-2: #47453F;
+  --a: #FF5F1F;
+  --b: #00897B;
+  --ab: #00330F;
+  --sobre-campo: #1A1A1A;
+  --franja: #1A1A1A;
+  --franja-texto: #ECEAE4;
+  --franja-texto-2: #B9B6AE;
+  --pista: #1A1A1A;
+  --mezcla: multiply;
+  --grano-op: .38;
+  --grano-mezcla: multiply;
+  --sombra-reg: var(--a);
+  --f-cartel: "Big Shoulders Display", "Alfa Slab One", Impact, serif;
+  --f-cifra: "Alfa Slab One", Georgia, serif;
+  --f-texto: "Familjen Grotesk", Georgia, serif;
+  color-scheme: light;
+}
+:root[data-tema="oscuro"] {
+  --papel: #151515;
+  --papel-2: #1F1F1D;
+  --tinta: #EDE8DE;
+  --tinta-2: #ABA69C;
+  --a: #F05A1E;
+  --b: #00A8A0;
+  --ab: #F0C7AB;
+  --sobre-campo: #151515;
+  --franja: #EDE8DE;
+  --franja-texto: #151515;
+  --franja-texto-2: #55524C;
+  --pista: #EDE8DE;
+  --mezcla: screen;
+  --grano-op: .22;
+  --grano-mezcla: screen;
+  --sombra-reg: var(--b);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font: 400 17px/1.5 var(--f-texto);
+  overflow-x: hidden;
+}
+::selection { background: var(--a); color: var(--sobre-campo); }
+/* grano de papel */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40;
+  opacity: var(--grano-op); mix-blend-mode: var(--grano-mezcla);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .44  0 0 0 0 .42  0 0 0 1.4 -.55'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+:root[data-tema="oscuro"] body::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .9  0 0 0 0 .88  0 0 0 0 .84  0 0 0 2.2 -1.25'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+a { color: inherit; }
+:focus-visible {
+  outline: 3px solid var(--tinta); outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--a);
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.envoltorio { max-width: 1440px; margin: 0 auto; padding: 0 48px; }
+
+/* ---------- navegación ---------- */
+.nav {
+  display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+  padding: 18px 0 14px;
+}
+.marca {
+  font: 400 26px/1 var(--f-cifra); text-decoration: none; letter-spacing: .01em;
+  text-shadow: 2px 1px 0 var(--a), -1px -1px 0 var(--b);
+}
+.marca:hover { text-shadow: 3px 2px 0 var(--b), -2px -1px 0 var(--a); }
+.nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+.nav ul a {
+  font: 800 21px/1 var(--f-cartel); text-transform: uppercase; text-decoration: none;
+  padding: 4px 2px; border-bottom: 3px solid transparent;
+}
+.nav ul a:hover { border-bottom-color: var(--a); }
+.nav ul a[aria-current] { border-bottom-color: var(--tinta); }
+.nav .acciones { margin-left: auto; display: flex; gap: 12px; }
+.boton {
+  font: 700 16px/1 var(--f-texto); color: var(--tinta); background: var(--papel-2);
+  border: 2px solid var(--tinta); padding: 10px 14px; cursor: pointer;
+  box-shadow: 3px 3px 0 var(--tinta);
+  transition: transform .12s, box-shadow .12s, background .12s;
+}
+.boton:hover { background: var(--a); color: var(--sobre-campo); transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--tinta); }
+.boton:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--tinta); }
+.boton[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+
+/* ---------- cartel ---------- */
+.cartel { position: relative; margin-top: 6px; }
+.campos-zona { position: relative; min-height: 600px; padding: 34px 40px 40px; }
+.campos { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.campos .plato { mix-blend-mode: var(--mezcla); }
+.reg { position: absolute; width: 26px; height: 26px; color: var(--tinta); }
+.reg svg { display: block; width: 100%; height: 100%; }
+.reg-1 { top: -14px; left: -14px; } .reg-2 { bottom: -14px; right: -14px; }
+.rejilla {
+  position: relative; margin: 0; font-weight: 400;
+  display: grid; grid-template-columns: minmax(0,43fr) minmax(0,14fr) minmax(0,43fr); align-items: start;
+  min-height: 526px; color: var(--sobre-campo);
+}
+.lado { display: block; min-width: 0; }
+.lado-a { grid-column: 1; grid-row: 1; }
+.lado-b { grid-column: 3; grid-row: 1; align-self: end; text-align: right; }
+.linea {
+  display: block; white-space: nowrap; font-family: var(--f-cartel); font-weight: 900;
+  text-transform: uppercase; line-height: .82; letter-spacing: -.005em;
+}
+.linea.pila { font-size: 64px; line-height: .9; margin-bottom: .36em; }
+/* tira de pegatina de cartel callejero */
+.pegatina {
+  position: absolute; z-index: 5; top: -14px; right: 9%; transform: rotate(2.4deg);
+  background: var(--papel-2); color: var(--tinta); padding: 8px 16px 7px;
+  font: 800 19px/1 var(--f-cartel); text-transform: uppercase; white-space: nowrap;
+  border: 2px solid var(--tinta); box-shadow: 4px 4px 0 var(--sobre-campo);
+}
+.pegatina::before, .pegatina::after {
+  content: ""; position: absolute; top: -9px; width: 34px; height: 16px;
+  background: color-mix(in srgb, var(--tinta-2) 35%, transparent); transform: rotate(-8deg);
+}
+.pegatina::before { left: -12px; } .pegatina::after { right: -12px; transform: rotate(9deg); }
+.pegatina b { font: 400 .95em/1 var(--f-cifra); }
+.linea.fit { font-size: 140px; }
+.dorsal-chico { display: none; font: 400 .7em/1 var(--f-cifra); vertical-align: .08em; margin-left: .25em; }
+.vs {
+  grid-column: 2; grid-row: 1; align-self: center; justify-self: center;
+  position: relative; z-index: 2; font: 400 168px/1 var(--f-cifra); color: var(--papel);
+  transform: rotate(-7deg); text-shadow: 6px 5px 0 var(--sobre-campo);
+  letter-spacing: -.04em;
+}
+:root[data-tema="oscuro"] .vs { color: #151515; text-shadow: 6px 5px 0 #EDE8DE; }
+.medidas {
+  background: var(--franja); color: var(--franja-texto);
+  margin: 0; padding: 18px 40px 20px; display: grid; grid-template-columns: 1fr 190px 1fr;
+  column-gap: 0; row-gap: 0; position: relative;
+}
+.medidas::before {
+  content: "Medidas oficiales del combate"; position: absolute; left: 50%; top: -15px; transform: translateX(-50%) rotate(-1.5deg);
+  background: var(--papel); color: var(--tinta); border: 2px solid var(--franja); padding: 4px 14px;
+  font: 800 18px/1 var(--f-cartel); text-transform: uppercase; white-space: nowrap;
+}
+.medidas > div { display: contents; }
+.medidas dt {
+  grid-column: 2; grid-row: var(--r); text-align: center; font: 800 19px/1 var(--f-cartel); text-transform: uppercase;
+  color: var(--franja-texto-2); padding: 12px 10px; align-self: stretch; display: flex; align-items: center; justify-content: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--franja-texto) 22%, transparent);
+  border-left: 2px solid color-mix(in srgb, var(--franja-texto) 60%, transparent); border-right: 2px solid color-mix(in srgb, var(--franja-texto) 60%, transparent);
+}
+.medidas dd { grid-row: var(--r); margin: 0; padding: 9px 22px; font: 500 18px/1.2 var(--f-texto); border-bottom: 1px solid color-mix(in srgb, var(--franja-texto) 22%, transparent); display: flex; align-items: baseline; gap: 6px; }
+.medidas .va { grid-column: 1; justify-content: flex-end; text-align: right; }
+.medidas .vb { grid-column: 3; justify-content: flex-start; text-align: left; }
+.medidas dd .n { font: 400 26px/1 var(--f-cifra); }
+.medidas > div:last-child > * { border-bottom: 0; }
+.bajo-cartel { display: flex; justify-content: flex-end; gap: 16px; align-items: center; padding: 16px 0 0; }
+.bajo-cartel .temporada { margin-right: auto; color: var(--tinta-2); font-size: 16px; }
+
+/* ---------- cuerpo ---------- */
+.cuerpo { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 40px; row-gap: 96px; padding: 88px 0 40px; }
+h2 {
+  font: 900 76px/.86 var(--f-cartel); text-transform: uppercase; margin: 0 0 14px;
+  text-shadow: 4px 3px 0 var(--sombra-reg);
+}
+.nota { color: var(--tinta-2); margin: 0 0 22px; max-width: 60ch; font-size: 16px; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 18px; padding: 0; list-style: none; font-size: 16px; font-weight: 600; }
+.leyenda li { display: flex; align-items: center; gap: 8px; }
+.leyenda svg { flex: none; }
+
+/* cara a cara */
+.tape { grid-column: 1 / 8; }
+.filas { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--tinta); border-bottom: 3px solid var(--tinta); }
+.fila {
+  display: grid; grid-template-columns: 76px 1fr 170px 1fr 76px; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--tinta) 30%, transparent);
+  cursor: default; outline-offset: -3px;
+}
+.fila:last-child { border-bottom: 0; }
+.fila:hover { background: color-mix(in srgb, var(--tinta) 6%, transparent); }
+.fila .v { font: 500 21px/1 var(--f-texto); color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.fila .v.gana { font: 400 30px/1 var(--f-cifra); color: var(--tinta); }
+.fila .v-a { text-align: left; } .fila .v-b { text-align: right; }
+.fila .etq { text-align: center; font: 800 20px/1.05 var(--f-cartel); text-transform: uppercase; align-self: stretch; display: flex; flex-direction: column; justify-content: center; border-left: 2px solid var(--tinta); border-right: 2px solid var(--tinta); padding: 4px 8px; }
+.fila .etq small { font: 600 13px/1.2 var(--f-texto); text-transform: none; color: var(--tinta-2); margin-top: 3px; }
+.barra { height: 30px; position: relative; display: block; }
+.barra i { position: absolute; top: 0; bottom: 0; display: block; filter: url(#tinta-fina); }
+.barra-a i { right: 0; width: calc(var(--f) * 100%); transform-origin: right center; }
+.barra-b i { left: 0; width: calc(var(--f) * 100%); transform-origin: left center; }
+.barra-a i { background: var(--a); }
+.barra-b i { background: var(--b); }
+.barra-a i.trama { background: radial-gradient(circle, var(--a) 42%, transparent 46%) 0 0 / 6px 6px; }
+.barra-b i.trama { background: radial-gradient(circle, var(--b) 42%, transparent 46%) 0 0 / 6px 6px; }
+
+/* radar */
+.radar { grid-column: 8 / 13; }
+#radar-svg svg { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; overflow: hidden; }
+#ley-radar { display: grid; gap: 6px; }
+.radar .rejilla-r { fill: none; stroke: var(--tinta); stroke-opacity: .28; stroke-width: 1; }
+.radar .eje { stroke: var(--tinta); stroke-opacity: .45; stroke-width: 1; }
+.radar .etq-r { font: 800 22px/1 var(--f-cartel); text-transform: uppercase; fill: var(--tinta); }
+.radar .etq-v { font: 600 22px/1 var(--f-texto); fill: var(--tinta-2); }
+.radar .anillo-t { font: 500 16px var(--f-texto); fill: var(--tinta-2); }
+.poli { mix-blend-mode: var(--mezcla); }
+.poli-a { fill: var(--a); fill-opacity: .9; stroke: var(--a); stroke-width: 3; }
+.poli-b { fill: url(#rayado-b); stroke: var(--b); stroke-width: 3; stroke-dasharray: 9 6; }
+.cuña { fill: transparent; cursor: default; }
+.cuña:hover, .cuña:focus-visible { fill: color-mix(in srgb, var(--tinta) 7%, transparent); outline: none; }
+
+/* mapas */
+.mapas { grid-column: 1 / 13; }
+.mapas-cab { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 40px; justify-content: space-between; }
+.vista { display: flex; gap: 10px; }
+.pistas { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 6px; }
+.pistas[hidden], .sobre[hidden] { display: none; }
+.pista { margin: 0; }
+.pista figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 3px solid var(--tinta); padding-bottom: 8px; margin-bottom: 10px; }
+.pista figcaption b { font: 900 40px/.9 var(--f-cartel); text-transform: uppercase; }
+.pista figcaption span { font-size: 16px; color: var(--tinta-2); text-align: right; }
+.pista figcaption span strong { color: var(--tinta); font: 400 19px var(--f-cifra); }
+.pista svg { width: 100%; height: auto; display: block; }
+.pista .lineas { fill: none; stroke: var(--pista); stroke-width: 2.4; stroke-linejoin: round; filter: url(#tinta-fina); }
+.pista .suelo { fill: var(--papel-2); }
+:root[data-tema="oscuro"] .pista .suelo { fill: #1C1C1B; }
+.pista .lineas .fino { stroke-dasharray: 6 6; }
+.pista .corte { stroke: var(--pista); stroke-width: 1.4; stroke-dasharray: 2 5; }
+.pista .pintura { fill: url(#trama-pista); stroke: none; }
+.tiros { mix-blend-mode: var(--mezcla); }
+.tiros .h { opacity: .72; }
+.tiros .m { fill: none; stroke-width: 1.3; opacity: .62; }
+.tiros-a .h { fill: var(--a); } .tiros-a .m { stroke: var(--a); }
+.tiros-b .h { fill: var(--b); } .tiros-b .m { stroke: var(--b); }
+.zonas { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
+.zonas th, .zonas td { padding: 6px 4px; border-bottom: 1px solid color-mix(in srgb, var(--tinta) 25%, transparent); text-align: right; font-variant-numeric: tabular-nums; }
+.zonas th:first-child, .zonas td:first-child { text-align: left; }
+.zonas thead th { font: 800 15px/1 var(--f-cartel); text-transform: uppercase; color: var(--tinta-2); border-bottom: 2px solid var(--tinta); }
+.zonas td.top { font-weight: 700; }
+.sobre { margin: 6px auto 0; max-width: 760px; }
+
+/* crónica */
+.cronica { grid-column: 1 / 8; }
+.tiras { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.tira {
+  display: grid; grid-template-columns: 18px 1fr; background: var(--papel-2);
+  border: 2px solid var(--tinta); font-size: 19px; line-height: 1.4;
+  transform: rotate(var(--r, 0deg)); max-width: 62ch;
+}
+.tira:nth-child(odd) { margin-left: 0; } .tira:nth-child(even) { margin-left: 34px; }
+.tira::before { content: ""; background: var(--c, var(--tinta)); border-right: 2px solid var(--tinta); }
+.tira p { margin: 0; padding: 12px 16px; }
+.tira strong { font-weight: 700; }
+
+/* tendencia */
+.tendencia { grid-column: 8 / 13; margin-top: 40px; }
+.tendencia svg { width: 100%; max-width: 470px; height: auto; display: block; overflow: visible; }
+.tend-bloque { margin-bottom: 18px; }
+.tend-bloque h3 { font: 900 30px/1 var(--f-cartel); text-transform: uppercase; margin: 0 0 4px; display: flex; justify-content: space-between; max-width: 470px; }
+.tend-bloque h3 span { font: 500 16px var(--f-texto); text-transform: none; color: var(--tinta-2); }
+.tend .grid { stroke: var(--tinta); stroke-opacity: .22; }
+.tend .base { stroke: var(--tinta); stroke-width: 1.5; }
+.tend .t { font: 500 15px var(--f-texto); fill: var(--tinta-2); }
+.tend .linea-a { fill: none; stroke: var(--a); stroke-width: 3; }
+.tend .linea-b { fill: none; stroke: var(--b); stroke-width: 3; stroke-dasharray: 8 5; }
+.tend .media { stroke: var(--tinta); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.tend .pt-a { fill: var(--a); stroke: var(--papel); stroke-width: 2; }
+.tend .pt-b { fill: var(--b); stroke: var(--papel); stroke-width: 2; }
+.diana { fill: transparent; cursor: default; }
+.diana:focus-visible { outline: none; stroke: var(--tinta); stroke-width: 2; }
+
+/* pie */
+.pie { margin: 40px 0 0; padding: 0 0 56px; }
+.imprenta {
+  border: 3px solid var(--tinta); padding: 20px 24px; display: grid; grid-template-columns: auto 1fr; gap: 8px 28px; align-items: center;
+}
+.imprenta .sello { font: 400 30px/1 var(--f-cifra); text-shadow: 2px 1px 0 var(--a), -1px -1px 0 var(--b); }
+.imprenta p { margin: 0; font-size: 16px; max-width: 72ch; }
+
+/* tooltip */
+#tip {
+  position: fixed; z-index: 60; pointer-events: none; background: var(--tinta); color: var(--papel);
+  font: 500 15px/1.35 var(--f-texto); padding: 9px 12px; max-width: 260px; opacity: 0; transform: translateY(4px);
+  transition: opacity .12s, transform .12s; border-left: 6px solid var(--a);
+}
+#tip.on { opacity: 1; transform: none; }
+#tip b { font-weight: 700; }
+
+/* ---------- movimiento (solo si no hay reduced-motion) ---------- */
+.anim .plato { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.anim:not(.vivo) .plato-a { transform: translate(-18px, 6px); }
+.anim:not(.vivo) .plato-b { transform: translate(18px, -6px); }
+.anim .lado { transition: opacity .4s .35s, transform .5s .35s cubic-bezier(.2,.8,.2,1); }
+.anim:not(.vivo) .lado { opacity: 0; transform: scale(1.03); }
+.anim .vs { transition: transform .45s .7s cubic-bezier(.3,1.6,.5,1), opacity .2s .7s; }
+.anim:not(.vivo) .vs { transform: rotate(-20deg) scale(1.8); opacity: 0; }
+.anim .barra i { transition: transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--k) * 70ms); }
+.anim .tape:not(.visto) .barra i { transform: scaleX(0); }
+.anim .poli { transition: transform .9s cubic-bezier(.2,.8,.2,1); transform-origin: 0 0; }
+.anim .radar:not(.visto) .poli { transform: scale(0); }
+.anim .poli-b { transition-delay: .15s; }
+.anim .anillo { transition: opacity .35s; transition-delay: calc(var(--k) * 110ms); }
+.anim .mapas:not(.visto) .anillo { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .tape, .radar, .cronica, .tendencia { grid-column: 1 / 13; margin-top: 0; }
+  .radar svg { max-width: 460px; }
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .envoltorio { padding: 0 16px; }
+  .nav { gap: 10px 16px; padding: 12px 0 10px; }
+  .marca { font-size: 22px; }
+  .nav ul { order: 3; width: 100%; gap: 18px; }
+  .nav ul a { font-size: 19px; }
+  .nav .acciones { margin-left: auto; }
+  .nav .acciones .boton { padding: 8px 10px; font-size: 15px; }
+  .campos-zona { min-height: 0; padding: 22px 18px 26px; }
+  .rejilla { grid-template-columns: minmax(0,1fr); min-height: 0; }
+  .lado-a { grid-row: 1; grid-column: 1; }
+  .vs { grid-row: 2; grid-column: 1; font-size: 104px; margin: 14px 0 18px; text-shadow: 4px 4px 0 var(--sobre-campo); }
+  :root[data-tema="oscuro"] .vs { text-shadow: 4px 4px 0 #EDE8DE; }
+  .lado-b { grid-row: 3; grid-column: 1; }
+  .linea.pila { font-size: 40px; }
+  .dorsal-chico { display: inline; }
+  .reg { display: none; }
+  .medidas { padding: 22px 10px 14px; grid-template-columns: minmax(0,1fr) 84px minmax(0,1fr); }
+  .medidas::before { font-size: 16px; top: -13px; }
+  .medidas dt { font-size: 15px; padding: 8px 4px; }
+  .medidas dd { font-size: 14px; padding: 8px 8px; flex-wrap: wrap; column-gap: 4px; row-gap: 0; }
+  .medidas dd .n { font-size: 20px; }
+  .pegatina { font-size: 15px; padding: 6px 10px; top: -10px; right: 8px; }
+  .bajo-cartel { flex-wrap: wrap; }
+  .cuerpo { row-gap: 64px; padding-top: 56px; column-gap: 0; }
+  h2 { font-size: 50px; text-shadow: 3px 2px 0 var(--sombra-reg); }
+  .fila { grid-template-columns: 58px 1fr 1fr 58px; grid-template-areas: "e e e e" "va ba bb vb"; row-gap: 8px; padding: 10px 0 12px; }
+  .fila .etq { grid-area: e; border: 0; flex-direction: row; gap: 8px; align-items: baseline; justify-content: center; padding: 0; font-size: 18px; }
+  .fila .etq small { margin: 0; font-size: 14px; }
+  .fila .v-a { grid-area: va; } .fila .barra-a { grid-area: ba; border-right: 2px solid var(--tinta); }
+  .fila .barra-b { grid-area: bb; } .fila .v-b { grid-area: vb; }
+  .fila .v { font-size: 17px; } .fila .v.gana { font-size: 22px; }
+  .barra { height: 24px; }
+  .radar .etq-r { font-size: 27px; }
+  .radar .etq-v { font-size: 26px; }
+  .radar .anillo-t { font-size: 26px; }
+  .tend .t { font-size: 17px; }
+  .tend-bloque h3 span { font-size: 14px; }
+  .pistas { grid-template-columns: 1fr; gap: 48px; }
+  .pista figcaption b { font-size: 32px; }
+  .pista figcaption span { font-size: 14px; }
+  .tira { font-size: 17px; }
+  .tira:nth-child(even) { margin-left: 12px; }
+  .tira:nth-child(odd) { margin-right: 12px; }
+  .imprenta { grid-template-columns: 1fr; padding: 16px; }
+}
+</style>
+</head>
+<body>
+<!-- definiciones compartidas: filtros de tinta y tramas -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="tinta" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035 .06" numOctaves="3" seed="7" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="tinta-fina" x="-2%" y="-10%" width="104%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="3" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="trama-negra" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+      <circle cx="4.5" cy="4.5" r="2.3" style="fill:var(--sobre-campo)"/>
+    </pattern>
+    <pattern id="trama-pista" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="3.5" cy="3.5" r="1.05" style="fill:var(--pista)" opacity=".55"/>
+    </pattern>
+    <pattern id="rayado-b" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="3.2" height="7" style="fill:var(--b)"/>
+    </pattern>
+  </defs>
+</svg>
+
+<div class="envoltorio">
+  <nav class="nav" aria-label="Principal">
+    <a class="marca" href="#">Mano a Mano</a>
+    <ul>
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#" aria-current="page">Comparar</a></li>
+      <li><a href="#">Acerca de</a></li>
+    </ul>
+    <div class="acciones">
+      <button class="boton" id="btn-tema" type="button"></button>
+    </div>
+  </nav>
+
+  <header class="cartel" data-captura="duelo">
+    <div class="campos-zona">
+      <svg class="campos" id="campos" aria-hidden="true" focusable="false"></svg>
+      <span class="reg reg-1" aria-hidden="true"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 0v26M0 13h26" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      <span class="reg reg-2" aria-hidden="true"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 0v26M0 13h26" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      <h1 class="rejilla" id="rejilla"></h1>
+      <span class="pegatina" id="pegatina"></span>
+    </div>
+    <dl class="medidas" id="medidas"></dl>
+    <div class="bajo-cartel">
+      <span class="temporada" id="temporada"></span>
+      <button class="boton" id="btn-copiar" type="button">Copiar enlace del duelo</button>
+      <span class="sr" aria-live="polite" id="aviso-copia"></span>
+    </div>
+  </header>
+
+  <main class="cuerpo">
+    <section class="tape" data-captura="barras" aria-labelledby="t-tape">
+      <h2 id="t-tape">Cara a cara</h2>
+      <p class="nota">Medias por partido. Cada fila tiene su escala desde cero; los porcentajes, sobre 100. Quien gana la fila lleva la cifra grande y la barra maciza; quien pierde, cifra fina y barra en trama.</p>
+      <ul class="leyenda" id="ley-tape"></ul>
+      <ul class="filas" id="filas"></ul>
+    </section>
+
+    <section class="radar" data-captura="radar" aria-labelledby="t-radar">
+      <h2 id="t-radar">Percentiles</h2>
+      <p class="nota" id="nota-radar"></p>
+      <ul class="leyenda" id="ley-radar"></ul>
+      <div id="radar-svg"></div>
+    </section>
+
+    <section class="mapas" data-captura="mapas" aria-labelledby="t-mapas">
+      <div class="mapas-cab">
+        <div>
+          <h2 id="t-mapas">Desde dónde tiran</h2>
+          <p class="nota" id="nota-mapas"></p>
+        </div>
+        <div class="vista" role="group" aria-label="Vista de los mapas">
+          <button class="boton" type="button" id="v-lado" aria-pressed="true">Lado a lado</button>
+          <button class="boton" type="button" id="v-sobre" aria-pressed="false">Sobreimpresión</button>
+        </div>
+      </div>
+      <ul class="leyenda" id="ley-mapas"></ul>
+      <div class="pistas" id="pistas"></div>
+      <figure class="pista sobre" id="sobre" hidden></figure>
+    </section>
+
+    <section class="cronica" data-captura="conclusiones" aria-labelledby="t-cronica">
+      <h2 id="t-cronica">La crónica</h2>
+      <p class="nota">Frases calculadas a partir de los números de la temporada.</p>
+      <ul class="tiras" id="tiras"></ul>
+    </section>
+
+    <section class="tendencia" aria-labelledby="t-tend">
+      <h2 id="t-tend">Últimos 12</h2>
+      <p class="nota">Puntos en cada uno de sus 12 últimos partidos, del más antiguo al más reciente. Misma escala para los dos.</p>
+      <div id="tend"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="imprenta">
+      <span class="sello" aria-hidden="true">Mano a Mano</span>
+      <p>Proyecto personal sin relación con la NBA ni con sus equipos. Datos: stats.nba.com, temporada regular 2025-26.</p>
+    </div>
+  </footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script src="../datos-maqueta.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DATOS, A = D.jugadores.a, B = D.jugadores.b;
+  var raiz = document.documentElement;
+  var $ = function (s) { return document.querySelector(s); };
+  var NS = 'http://www.w3.org/2000/svg';
+  var animar = raiz.classList.contains('anim');
+
+  /* ---------- formato ---------- */
+  function fmt(n, d) { d = d == null ? 1 : d; return Number(n).toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function pct(n) { return fmt(n, 1) + ' %'; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function apodo(p) {
+    var partes = p.nombre.split(' '); var ap = partes.slice(1).join(' ');
+    if (ap.indexOf('-') > -1) return p.nombre.split(/[\s-]+/).map(function (w) { return w[0]; }).join('').toUpperCase();
+    return ap;
+  }
+  function apellido(p) { return p.nombre.split(' ').slice(1).join(' '); }
+  function metros(alt) { var q = alt.split('-'); return fmt((+q[0] * 12 + +q[1]) * 0.0254, 2) + ' m'; }
+  var POS = { Guard: 'Base', Forward: 'Alero', Center: 'Pívot' };
+  function posicion(p) { return p.posicion.split('-').map(function (x) { return POS[x] || x; }).join(' y '); }
+  var PAIS = { Canada: 'Canadá', Serbia: 'Serbia', Spain: 'España', Greece: 'Grecia', Slovenia: 'Eslovenia', France: 'Francia', USA: 'EE. UU.' };
+  var nA = apodo(A), nB = apodo(B);
+  var J = [A, B];
+
+  /* ---------- marcas para leyendas ---------- */
+  function marca(tipo, j) {
+    var c = j === 0 ? 'var(--a)' : 'var(--b)';
+    if (tipo === 'hit') return j === 0
+      ? '<svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" style="fill:' + c + '"/></svg>'
+      : '<svg width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" style="fill:' + c + '"/></svg>';
+    if (tipo === 'miss') return j === 0
+      ? '<svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke-width="2" style="stroke:' + c + '"/></svg>'
+      : '<svg width="16" height="16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" fill="none" stroke-width="2" style="stroke:' + c + '"/></svg>';
+    if (tipo === 'linea') return '<svg width="34" height="14" aria-hidden="true"><line x1="1" y1="7" x2="33" y2="7" stroke-width="3" ' + (j ? 'stroke-dasharray="7 4" ' : '') + 'style="stroke:' + c + '"/></svg>';
+    if (tipo === 'area') return j === 0
+      ? '<svg width="22" height="16" aria-hidden="true"><rect x="1" y="1" width="20" height="14" style="fill:' + c + '"/></svg>'
+      : '<svg width="22" height="16" aria-hidden="true"><rect x="1" y="1" width="20" height="14" fill="url(#rayado-b)" stroke-width="2" stroke-dasharray="4 3" style="stroke:' + c + '"/></svg>';
+    if (tipo === 'barra') return '<svg width="22" height="16" aria-hidden="true"><rect x="1" y="1" width="20" height="14" style="fill:' + c + '"/></svg>';
+  }
+
+  /* ---------- tema ---------- */
+  var btnTema = $('#btn-tema');
+  function pintaBotonTema() {
+    var oscuro = raiz.getAttribute('data-tema') === 'oscuro';
+    btnTema.textContent = oscuro ? 'Cartel de día' : 'Cartel de noche';
+    btnTema.setAttribute('aria-label', oscuro ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+  }
+  btnTema.addEventListener('click', function () {
+    var t = raiz.getAttribute('data-tema') === 'oscuro' ? 'claro' : 'oscuro';
+    raiz.setAttribute('data-tema', t);
+    try { localStorage.setItem('manoamano-tema', t); } catch (e) {}
+    pintaBotonTema();
+  });
+  pintaBotonTema();
+
+  /* ---------- copiar enlace ---------- */
+  $('#btn-copiar').addEventListener('click', function () {
+    var b = this, ok = function () { b.textContent = 'Enlace copiado'; $('#aviso-copia').textContent = 'Enlace del duelo copiado'; setTimeout(function () { b.textContent = 'Copiar enlace del duelo'; }, 2200); };
+    try {
+      navigator.clipboard.writeText(location.href).then(ok, function () { fallback(); ok(); });
+    } catch (e) { fallback(); ok(); }
+    function fallback() { var t = document.createElement('textarea'); t.value = location.href; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); }
+  });
+
+  /* ---------- cabecera ---------- */
+  function lineasNombre(p) {
+    var partes = p.nombre.split(' '), pila = partes[0], ap = partes.slice(1).join(' ').toLocaleUpperCase('es');
+    var trozos = ap.split('-');
+    var lineas = trozos.map(function (t, i) { return t + (i < trozos.length - 1 ? '-' : ''); });
+    return { pila: pila.toLocaleUpperCase('es'), lineas: lineas };
+  }
+  function ladoHTML(p, cls) {
+    var n = lineasNombre(p);
+    return '<span class="lado ' + cls + '"><span class="linea pila">' + esc(n.pila) + '<span class="dorsal-chico" aria-hidden="true">#' + esc(p.dorsal) + '</span></span>' +
+      n.lineas.map(function (l) { return '<span class="linea fit">' + esc(l) + '</span>'; }).join('') + '</span>';
+  }
+  $('#rejilla').innerHTML = ladoHTML(A, 'lado-a') + '<span class="vs"><span class="sr"> contra </span><span aria-hidden="true">VS</span></span>' + ladoHTML(B, 'lado-b');
+  $('#temporada').textContent = 'Medias por partido de la temporada regular ' + D.temporada + '.';
+  $('#pegatina').innerHTML = 'Temporada regular <b>' + esc(D.temporada) + '</b>';
+
+  var med = [
+    ['Dorsal', '<span class="n">' + esc(A.dorsal) + '</span>', '<span class="n">' + esc(B.dorsal) + '</span>'],
+    ['Equipo', esc(A.equipo_nombre), esc(B.equipo_nombre)],
+    ['Posición', posicion(A), posicion(B)],
+    ['Altura', '<span class="n">' + metros(A.altura) + '</span>', '<span class="n">' + metros(B.altura) + '</span>'],
+    ['Edad', '<span class="n">' + A.edad + '</span> años', '<span class="n">' + B.edad + '</span> años'],
+    ['País', PAIS[A.pais] || A.pais, PAIS[B.pais] || B.pais],
+    ['Partidos', '<span class="n">' + A.medias.PJ + '</span>', '<span class="n">' + B.medias.PJ + '</span>'],
+    ['Minutos', '<span class="n">' + fmt(A.medias.MIN) + '</span> por partido', '<span class="n">' + fmt(B.medias.MIN) + '</span> por partido']
+  ];
+  $('#medidas').innerHTML = med.map(function (m, i) {
+    return '<div style="--r:' + (i + 1) + '"><dt>' + m[0] + '</dt><dd class="va"><span class="sr">' + esc(A.nombre) + ': </span>' + m[1] + '</dd><dd class="vb"><span class="sr">' + esc(B.nombre) + ': </span>' + m[2] + '</dd></div>';
+  }).join('');
+
+  function ajusta() {
+    document.querySelectorAll('.lado').forEach(function (lado) {
+      var ancho = lado.clientWidth;
+      var tope = window.innerWidth < 761 ? 150 : 250;
+      lado.querySelectorAll('.linea.fit').forEach(function (l) {
+        l.style.fontSize = '100px'; l.style.display = 'inline-block';
+        var w = l.getBoundingClientRect().width;
+        l.style.fontSize = Math.min(tope, Math.floor(100 * ancho / w * 0.995)) + 'px';
+        l.style.display = 'block';
+      });
+    });
+  }
+
+  function dibujaCampos() {
+    var zona = $('.campos-zona'), svg = $('#campos');
+    var W = zona.clientWidth, H = zona.clientHeight;
+    var zr = zona.getBoundingClientRect(), vr = $('.vs').getBoundingClientRect();
+    var cx = vr.left + vr.width / 2 - zr.left, cy = vr.top + vr.height / 2 - zr.top;
+    var movil = W < 700, m = movil ? 4 : 10, pa, pb, dorsales = '';
+    if (!movil) {
+      var h = W * 0.062, s = W * 0.045;
+      pa = [[m, m], [cx + h + s, m], [cx + h - s, H - m], [m, H - m]];
+      pb = [[cx - h + s, m], [W - m, m], [W - m, H - m], [cx - h - s, H - m]];
+    } else {
+      var h2 = 46, s2 = 24;
+      pa = [[m, m], [W - m, m], [W - m, cy + h2 - s2], [m, cy + h2 + s2]];
+      pb = [[m, cy - h2 + s2], [W - m, cy - h2 - s2], [W - m, H - m], [m, H - m]];
+    }
+    var pts = function (p) { return p.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); };
+    if (!movil) {
+      // dorsales gigantes en trama, en las esquinas libres de cada campo
+      var la = $('.lado-a').getBoundingClientRect(), lb = $('.lado-b').getBoundingClientRect();
+      var libreA = H - (la.bottom - zr.top) - m, libreB = (lb.top - zr.top) - m;
+      var fa = Math.max(120, libreA * 1.25), fb = Math.max(120, libreB * 1.25);
+      dorsales =
+        '<clipPath id="clip-a"><polygon points="' + pts(pa) + '"/></clipPath><clipPath id="clip-b"><polygon points="' + pts(pb) + '"/></clipPath>' +
+        '<text clip-path="url(#clip-a)" x="' + (m + 18) + '" y="' + (H - m - 6) + '" font-family="Alfa Slab One" font-size="' + fa.toFixed(0) + '" fill="url(#trama-negra)">' + esc(A.dorsal) + '</text>' +
+        '<text clip-path="url(#clip-b)" text-anchor="end" x="' + (W - m - 18) + '" y="' + (m + fb * 0.74) + '" font-family="Alfa Slab One" font-size="' + fb.toFixed(0) + '" fill="url(#trama-negra)">' + esc(B.dorsal) + '</text>';
+    }
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML =
+      '<g filter="url(#tinta)"><polygon class="plato plato-a" points="' + pts(pa) + '" style="fill:var(--a)"/>' +
+      '<polygon class="plato plato-b" points="' + pts(pb) + '" style="fill:var(--b)"/></g>' + dorsales;
+  }
+
+  /* ---------- tooltip ---------- */
+  var tip = $('#tip');
+  function muestraTip(html, x, y) {
+    tip.innerHTML = html; tip.classList.add('on');
+    var r = tip.getBoundingClientRect();
+    var nx = Math.min(window.innerWidth - r.width - 8, x + 14), ny = y + 16;
+    if (ny + r.height > window.innerHeight - 8) ny = y - r.height - 12;
+    tip.style.left = Math.max(8, nx) + 'px'; tip.style.top = Math.max(8, ny) + 'px';
+  }
+  function ocultaTip() { tip.classList.remove('on'); }
+  document.addEventListener('pointermove', function (e) {
+    var t = e.target.closest && e.target.closest('[data-tip]');
+    if (t) muestraTip(t.getAttribute('data-tip'), e.clientX, e.clientY); else ocultaTip();
+  });
+  document.addEventListener('pointerdown', function (e) {
+    var t = e.target.closest && e.target.closest('[data-tip]');
+    if (t) muestraTip(t.getAttribute('data-tip'), e.clientX, e.clientY); else ocultaTip();
+  });
+  document.addEventListener('focusin', function (e) {
+    var t = e.target.closest && e.target.closest('[data-tip]');
+    if (t) { var r = t.getBoundingClientRect(); muestraTip(t.getAttribute('data-tip'), r.left + r.width / 2, r.bottom); } else ocultaTip();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ocultaTip(); });
+
+  /* ---------- cara a cara ---------- */
+  var STATS = [
+    ['PTS', 'Puntos', null, false], ['REB', 'Rebotes', null, false], ['AST', 'Asistencias', null, false],
+    ['ROB', 'Robos', null, false], ['TAP', 'Tapones', null, false],
+    ['TS_PCT', 'Tiro real', '% TS', true], ['T3_PCT', 'Triples', '% de acierto', true], ['TL_PCT', 'Tiros libres', '% de acierto', true]
+  ];
+  $('#ley-tape').innerHTML = '<li>' + marca('barra', 0) + esc(A.nombre) + ', a la izquierda</li><li>' + marca('barra', 1) + esc(B.nombre) + ', a la derecha</li>';
+  $('#filas').innerHTML = STATS.map(function (s, k) {
+    var va = A.medias[s[0]], vb = B.medias[s[0]];
+    var tope = s[3] ? 100 : Math.max(va, vb);
+    var ga = va > vb, gb = vb > va, emp = va === vb;
+    var f = function (v) { return s[3] ? pct(v) : fmt(v); };
+    var quien = emp ? 'Empate.' : 'Gana ' + (ga ? A.nombre : B.nombre) + '.';
+    var tipTxt = '<b>' + s[1] + (s[2] ? ' (' + s[2] + ')' : ' por partido') + '</b><br>' + esc(nA) + ': ' + f(va) + '<br>' + esc(nB) + ': ' + f(vb) + '<br>' + (emp ? 'Empate' : 'Gana ' + esc(ga ? nA : nB) + (s[3] ? ' por ' + fmt(Math.abs(va - vb)) + ' puntos' : ' por ' + fmt(Math.abs(va - vb))));
+    return '<li class="fila" tabindex="0" data-tip="' + esc(tipTxt) + '" aria-label="' + esc(s[1] + ': ' + A.nombre + ' ' + f(va) + ', ' + B.nombre + ' ' + f(vb) + '. ' + quien) + '" style="--k:' + k + '">' +
+      '<span class="v v-a' + (ga || emp ? ' gana' : '') + '" data-cuenta="' + va + '" data-pct="' + (s[3] ? 1 : 0) + '">' + f(va) + '</span>' +
+      '<span class="barra barra-a" aria-hidden="true"><i class="' + (gb ? 'trama' : '') + '" style="--f:' + (va / tope).toFixed(4) + '"></i></span>' +
+      '<span class="etq">' + s[1] + (s[2] ? '<small>' + s[2] + '</small>' : '') + (emp ? '<small>Empate</small>' : '') + '</span>' +
+      '<span class="barra barra-b" aria-hidden="true"><i class="' + (ga ? 'trama' : '') + '" style="--f:' + (vb / tope).toFixed(4) + '"></i></span>' +
+      '<span class="v v-b' + (gb || emp ? ' gana' : '') + '" data-cuenta="' + vb + '" data-pct="' + (s[3] ? 1 : 0) + '">' + f(vb) + '</span></li>';
+  }).join('');
+
+  /* ---------- radar ---------- */
+  (function () {
+    var ejes = [['PTS', 'Puntos'], ['REB', 'Rebotes'], ['AST', 'Asistencias'], ['ROB', 'Robos'], ['TAP', 'Tapones'], ['TS_PCT', 'Tiro real']];
+    var R = 150, n = ejes.length;
+    var ang = function (i) { return (-90 + i * 360 / n) * Math.PI / 180; };
+    var P = function (v, i) { return [Math.cos(ang(i)) * R * v / 100, Math.sin(ang(i)) * R * v / 100]; };
+    var g = '';
+    [25, 50, 75, 100].forEach(function (v) {
+      g += '<polygon class="rejilla-r" points="' + ejes.map(function (e, i) { return P(v, i).map(function (c) { return c.toFixed(1); }).join(','); }).join(' ') + '"/>';
+    });
+    [50, 100].forEach(function (v) { var a = (-60) * Math.PI / 180, rr = R * v / 100 * Math.cos(Math.PI / 6); g += '<text class="anillo-t" text-anchor="middle" x="' + (Math.cos(a) * rr).toFixed(1) + '" y="' + (Math.sin(a) * rr + 5).toFixed(1) + '">' + v + '</text>'; });
+    ejes.forEach(function (e, i) { var q = P(100, i); g += '<line class="eje" x1="0" y1="0" x2="' + q[0].toFixed(1) + '" y2="' + q[1].toFixed(1) + '"/>'; });
+    var poly = function (p) { return ejes.map(function (e, i) { return P(p.percentiles[e[0]], i).map(function (c) { return c.toFixed(1); }).join(','); }).join(' '); };
+    g += '<polygon class="poli poli-a" points="' + poly(A) + '"/>';
+    g += '<polygon class="poli poli-b" points="' + poly(B) + '"/>';
+    ejes.forEach(function (e, i) {
+      var a = P(A.percentiles[e[0]], i), b = P(B.percentiles[e[0]], i);
+      g += '<circle class="poli" cx="' + a[0].toFixed(1) + '" cy="' + a[1].toFixed(1) + '" r="5.5" style="fill:var(--a);stroke:var(--papel);stroke-width:2"/>';
+      g += '<rect class="poli" x="' + (b[0] - 5).toFixed(1) + '" y="' + (b[1] - 5).toFixed(1) + '" width="10" height="10" style="fill:var(--b);stroke:var(--papel);stroke-width:2"/>';
+    });
+    ejes.forEach(function (e, i) {
+      var c = Math.cos(ang(i)), s = Math.sin(ang(i));
+      var x = c * (R + 22), y = s * (R + 26);
+      var anc = Math.abs(c) < 0.2 ? 'middle' : (c > 0 ? 'start' : 'end');
+      var dy = s < -0.5 ? -22 : (s > 0.5 ? 10 : -8);
+      g += '<text class="etq-r" text-anchor="' + anc + '" x="' + x.toFixed(1) + '" y="' + (y + dy).toFixed(1) + '">' + e[1] + '</text>';
+      g += '<text class="etq-v" text-anchor="' + anc + '" x="' + x.toFixed(1) + '" y="' + (y + dy + 24).toFixed(1) + '">' + A.percentiles[e[0]] + ' / ' + B.percentiles[e[0]] + '</text>';
+      var a0 = ang(i - 0.5), a1 = ang(i + 0.5), RR = R + 24;
+      var tipTxt = '<b>' + e[1] + '</b><br>' + esc(nA) + ': percentil ' + A.percentiles[e[0]] + '<br>' + esc(nB) + ': percentil ' + B.percentiles[e[0]];
+      g += '<path class="cuña" tabindex="0" role="img" aria-label="' + esc(e[1] + ': ' + A.nombre + ' percentil ' + A.percentiles[e[0]] + ', ' + B.nombre + ' percentil ' + B.percentiles[e[0]]) + '" data-tip="' + esc(tipTxt) + '" d="M0 0L' + (Math.cos(a0) * RR).toFixed(1) + ' ' + (Math.sin(a0) * RR).toFixed(1) + 'A' + RR + ' ' + RR + ' 0 0 1 ' + (Math.cos(a1) * RR).toFixed(1) + ' ' + (Math.sin(a1) * RR).toFixed(1) + 'Z"/>';
+    });
+    var desc = ejes.map(function (e) { return e[1] + ': ' + A.percentiles[e[0]] + ' frente a ' + B.percentiles[e[0]]; }).join('; ');
+    $('#radar-svg').innerHTML = '<svg viewBox="-315 -232 630 460" role="img" aria-labelledby="rt rd"><title id="rt">Radar de percentiles: ' + esc(A.nombre) + ' contra ' + esc(B.nombre) + '</title><desc id="rd">Percentiles de ' + esc(nA) + ' frente a ' + esc(nB) + '. ' + desc + '.</desc>' + g + '</svg>';
+    $('#nota-radar').textContent = 'Posición de cada uno entre los 150 jugadores con más minutos de la liga; 100 es el mejor. Junto a cada eje, ' + nA + ' / ' + nB + '.';
+    $('#ley-radar').innerHTML ='<li>' + marca('area', 0) + '<span><b>' + esc(nA) + '</b>: tinta maciza, línea continua, puntos redondos</span></li><li>' + marca('area', 1) + '<span><b>' + esc(nB) + '</b>: rayado, línea discontinua, puntos cuadrados</span></li>';
+  })();
+
+  /* ---------- pista ---------- */
+  var YMAX = 310;
+  function lineas() {
+    return '<rect class="suelo" x="-250" y="-47.5" width="500" height="' + (YMAX + 47.5) + '"/><rect class="pintura" x="-80" y="-47.5" width="160" height="190"/>' +
+      '<g class="lineas">' +
+      '<path d="M-250 ' + YMAX + 'V-47.5H250V' + YMAX + '"/>' +
+      '<rect x="-80" y="-47.5" width="160" height="190"/>' +
+      '<path d="M-60 142.5A60 60 0 0 0 60 142.5"/>' +
+      '<path class="fino" d="M-60 142.5A60 60 0 0 1 60 142.5"/>' +
+      '<path d="M-40 -7.5V0A40 40 0 0 0 40 0V-7.5"/>' +
+      '<path d="M-220 -47.5V89.48A237.5 237.5 0 0 0 220 89.48V-47.5"/>' +
+      '<line x1="-30" y1="-7.5" x2="30" y2="-7.5" stroke-width="4"/>' +
+      '<circle cx="0" cy="0" r="7.5"/>' +
+      '</g>' +
+      '<line class="corte" x1="-250" y1="' + YMAX + '" x2="250" y2="' + YMAX + '"/>';
+  }
+  function tirosSVG(p, j) {
+    var anillos = [];
+    var fuera = 0;
+    p.tiros.forEach(function (t) {
+      if (t[1] > YMAX - 3 || Math.abs(t[0]) > 248) { fuera++; return; }
+      var k = Math.min(8, Math.floor(Math.hypot(t[0], t[1]) / 35));
+      var s;
+      if (j === 0) s = t[2] ? '<circle class="h" cx="' + t[0] + '" cy="' + t[1] + '" r="3.6"/>' : '<circle class="m" cx="' + t[0] + '" cy="' + t[1] + '" r="3.1"/>';
+      else s = t[2] ? '<rect class="h" x="' + (t[0] - 3.3) + '" y="' + (t[1] - 3.3) + '" width="6.6" height="6.6"/>' : '<rect class="m" x="' + (t[0] - 2.9) + '" y="' + (t[1] - 2.9) + '" width="5.8" height="5.8"/>';
+      (anillos[k] = anillos[k] || []).push(s);
+    });
+    var html = '<g class="tiros tiros-' + (j ? 'b' : 'a') + '">' + anillos.map(function (a, k) { return '<g class="anillo" style="--k:' + k + '">' + (a || []).join('') + '</g>'; }).join('') + '</g>';
+    return { html: html, fuera: fuera };
+  }
+  function resumen(p) { var t = p.tiros.length, h = p.tiros.filter(function (x) { return x[2]; }).length; return { t: t, h: h, pc: h / t * 100 }; }
+  var ORDEN_Z = ['Bajo el aro', 'Pintura', 'Media distancia', 'Triple de esquina', 'Triple frontal'];
+  function tablaZonas(p, otro) {
+    return '<table class="zonas"><caption class="sr">Tiros por zona de ' + esc(p.nombre) + '</caption><thead><tr><th scope="col">Zona</th><th scope="col">Por partido</th><th scope="col">Anotados</th><th scope="col">Acierto</th></tr></thead><tbody>' +
+      ORDEN_Z.map(function (zn) {
+        var z = p.zonas.find(function (q) { return q.zona === zn; }); if (!z) return '';
+        var o = otro.zonas.find(function (q) { return q.zona === zn; });
+        var mas = o && z.por_partido > o.por_partido;
+        return '<tr><th scope="row">' + zn + '</th><td class="' + (mas ? 'top' : '') + '">' + fmt(z.por_partido) + '</td><td>' + z.anotados + ' de ' + z.intentos + '</td><td>' + pct(z.pct) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+  var fueraTot = 0;
+  $('#pistas').innerHTML = J.map(function (p, j) {
+    var r = resumen(p), ts = tirosSVG(p, j); fueraTot += ts.fuera;
+    var id = 'pt' + j;
+    return '<figure class="pista"><figcaption><b>' + esc(apellido(p)) + '</b><span><strong>' + r.h + '</strong> anotados de ' + r.t + ' (' + pct(r.pc) + ')</span></figcaption>' +
+      '<svg viewBox="-258 -56 516 ' + (YMAX + 64) + '" role="img" aria-labelledby="' + id + 't ' + id + 'd"><title id="' + id + 't">Mapa de tiros de ' + esc(p.nombre) + ', temporada ' + D.temporada + '</title><desc id="' + id + 'd">' + r.t + ' tiros sobre media pista: ' + r.h + ' anotados, marcados con ' + (j ? 'cuadrados llenos' : 'puntos llenos') + ', y ' + (r.t - r.h) + ' fallados, marcados con ' + (j ? 'cuadrados huecos' : 'anillos') + '. El desglose por zonas está en la tabla.</desc>' +
+      lineas() + ts.html + '</svg>' + tablaZonas(p, j ? A : B) + '</figure>';
+  }).join('');
+  $('#nota-mapas').textContent = 'Cada marca es un tiro de campo de la temporada, con el aro arriba. La pista se corta a 31 pies del fondo' + (fueraTot ? ': quedan fuera ' + fueraTot + ' lanzamientos lejanos.' : '.');
+  $('#ley-mapas').innerHTML = '<li>' + marca('hit', 0) + marca('miss', 0) + esc(nA) + ': anotado, fallado</li><li>' + marca('hit', 1) + marca('miss', 1) + esc(nB) + ': anotado, fallado</li><li>En la tabla, en negrita la zona donde cada uno tira más que el otro</li>';
+
+  var sobreHecha = false;
+  function vista(sobre) {
+    $('#v-lado').setAttribute('aria-pressed', String(!sobre));
+    $('#v-sobre').setAttribute('aria-pressed', String(sobre));
+    $('#pistas').hidden = sobre; $('#sobre').hidden = !sobre;
+    if (sobre && !sobreHecha) {
+      sobreHecha = true;
+      $('#sobre').innerHTML = '<figcaption><b>Los dos a la vez</b><span>Donde coinciden, las tintas se mezclan</span></figcaption><svg viewBox="-258 -56 516 ' + (YMAX + 64) + '" role="img" aria-labelledby="sbt"><title id="sbt">Mapas de tiros de ' + esc(A.nombre) + ' y ' + esc(B.nombre) + ' superpuestos</title>' + lineas() + tirosSVG(A, 0).html + tirosSVG(B, 1).html + '</svg>';
+    }
+  }
+  $('#v-lado').addEventListener('click', function () { vista(false); });
+  $('#v-sobre').addEventListener('click', function () { vista(true); });
+
+  /* ---------- crónica ---------- */
+  (function () {
+    var frases = [];
+    var z = function (p, n) { return p.zonas.find(function (q) { return q.zona === n; }); };
+    var b = function (p) { return '<strong>' + esc(apodo(p)) + '</strong>'; };
+    var col = function (p) { return p === A ? 'var(--a)' : (p === B ? 'var(--b)' : 'linear-gradient(var(--a) 50%, var(--b) 50%)'); };
+    // 1. puntos y racha reciente
+    var dp = A.medias.PTS - B.medias.PTS, LP = dp >= 0 ? A : B, RP = LP === A ? B : A;
+    var media = function (p) { return p.ultimos_pts.reduce(function (s, x) { return s + x; }, 0) / p.ultimos_pts.length; };
+    var dr = media(LP) - media(RP), cola;
+    if (dr <= 0) cola = ' Pero en los últimos 12 partidos manda ' + b(RP) + ': ' + fmt(media(RP)) + ' frente a ' + fmt(media(LP)) + '.';
+    else if (dr > Math.abs(dp) + 0.5) cola = ' En los últimos 12 partidos la brecha crece: ' + fmt(media(LP)) + ' frente a ' + fmt(media(RP)) + '.';
+    else if (dr < Math.abs(dp) - 0.5) cola = ' En los últimos 12 partidos la distancia se recorta: ' + fmt(media(LP)) + ' frente a ' + fmt(media(RP)) + '.';
+    else cola = ' En los últimos 12 partidos la distancia se mantiene: ' + fmt(media(LP)) + ' frente a ' + fmt(media(RP)) + '.';
+    frases.push([LP, b(LP) + ' es el que más anota: ' + fmt(LP.medias.PTS) + ' puntos por partido, ' + fmt(Math.abs(dp)) + ' más que ' + esc(apodo(RP)) + '.' + cola]);
+    // 2-3. zonas con más diferencia de volumen
+    var VERBO = { 'Bajo el aro': ['termina más jugadas bajo el aro', 'termina muchas más jugadas bajo el aro'], 'Pintura': ['ataca más la pintura', 'vive en la pintura'], 'Media distancia': ['tira más de media distancia', 'tira mucho más de media distancia'], 'Triple frontal': ['lanza más triples frontales', 'lanza muchos más triples frontales'], 'Triple de esquina': ['busca más la esquina', 'busca mucho más la esquina'] };
+    var difs = A.zonas.map(function (za) { var zb = z(B, za.zona); return { n: za.zona, a: za, b: zb, d: Math.abs(za.por_partido - zb.por_partido) }; })
+      .filter(function (x) { return x.b && x.d >= 0.5; }).sort(function (x, y) { return y.d - x.d; }).slice(0, 2);
+    difs.forEach(function (x) {
+      var L = x.a.por_partido > x.b.por_partido ? A : B, zl = L === A ? x.a : x.b, zr = L === A ? x.b : x.a;
+      var mucho = zl.por_partido / zr.por_partido >= 1.8 ? 1 : 0;
+      var v = (VERBO[x.n] || ['tira más desde ' + x.n.toLowerCase(), 'tira mucho más desde ' + x.n.toLowerCase()])[mucho];
+      var fin = zl.pct >= 50 ? ' y la mete al ' + pct(zl.pct) + '.' : ', con un ' + pct(zl.pct) + ' de acierto.';
+      frases.push([L, b(L) + ' ' + v + ' (' + fmt(zl.por_partido) + ' intentos por partido frente a ' + fmt(zr.por_partido) + ')' + fin]);
+    });
+    // 4. la mayor ventaja relativa en el resto de estadísticas
+    var NOMBRE = { REB: 'rebotes', AST: 'asistencias', ROB: 'robos', TAP: 'tapones' };
+    var mejor = null;
+    Object.keys(NOMBRE).forEach(function (k) {
+      var va = A.medias[k], vb = B.medias[k]; if (!va || !vb || va === vb) return;
+      var r = Math.max(va, vb) / Math.min(va, vb);
+      if (!mejor || r > mejor.r) mejor = { k: k, r: r, L: va > vb ? A : B };
+    });
+    if (mejor) {
+      var Rr = mejor.L === A ? B : A;
+      var verbo = mejor.r >= 2.9 ? 'triplica a' : (mejor.r >= 1.9 ? 'dobla a' : (mejor.r >= 1.4 ? 'supera con claridad a' : 'supera a'));
+      frases.push([mejor.L, b(mejor.L) + ' ' + verbo + ' ' + esc(apodo(Rr)) + ' en ' + NOMBRE[mejor.k] + ' (' + fmt(mejor.L.medias[mejor.k]) + ' por partido frente a ' + fmt(Rr.medias[mejor.k]) + ').']);
+    }
+    // 5. eficiencia
+    var ta = A.medias.TS_PCT, tb = B.medias.TS_PCT;
+    if (Math.abs(ta - tb) < 1.5) frases.push([null, 'En tiro real están casi empatados (' + pct(ta) + ' de ' + esc(nA) + ' frente a ' + pct(tb) + ' de ' + esc(nB) + ').']);
+    else { var LT = ta > tb ? A : B; frases.push([LT, b(LT) + ' es más eficiente en tiro real (' + pct(Math.max(ta, tb)) + ' frente a ' + pct(Math.min(ta, tb)) + ').']); }
+    var rot = [-0.6, 0.45, -0.3, 0.6, -0.45];
+    $('#tiras').innerHTML = frases.slice(0, 5).map(function (f, i) {
+      return '<li class="tira" style="--r:' + rot[i % rot.length] + 'deg;--c:' + col(f[0]) + '"><p>' + f[1] + '</p></li>';
+    }).join('');
+  })();
+
+  /* ---------- tendencia ---------- */
+  (function () {
+    var maxv = Math.max.apply(null, A.ultimos_pts.concat(B.ultimos_pts));
+    var top = Math.ceil(maxv / 10) * 10;
+    var W = 400, H = 120, L = 30, Rm = 8, T = 8, Bm = 22;
+    var x = function (i) { return L + i * (W - L - Rm) / 11; }, y = function (v) { return T + (H - T - Bm) * (1 - v / top); };
+    $('#tend').innerHTML = J.map(function (p, j) {
+      var pts = p.ultimos_pts, m = pts.reduce(function (s, v) { return s + v; }, 0) / pts.length;
+      var g = '';
+      for (var v = 0; v <= top; v += top / 2) { g += '<line class="' + (v ? 'grid' : 'base') + '" x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text class="t" x="' + (L - 6) + '" y="' + (y(v) + 5) + '" text-anchor="end">' + v + '</text>'; }
+      g += '<line class="media" x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y(m).toFixed(1) + '" y2="' + y(m).toFixed(1) + '"/>';
+      g += '<polyline class="linea-' + (j ? 'b' : 'a') + '" points="' + pts.map(function (v, i) { return x(i).toFixed(1) + ',' + y(v).toFixed(1); }).join(' ') + '"/>';
+      pts.forEach(function (v, i) {
+        g += j ? '<rect class="pt-b" x="' + (x(i) - 5) + '" y="' + (y(v) - 5) + '" width="10" height="10"/>' : '<circle class="pt-a" cx="' + x(i) + '" cy="' + y(v) + '" r="5.5"/>';
+      });
+      pts.forEach(function (v, i) {
+        var tt = '<b>' + esc(apodo(p)) + '</b><br>Partido ' + (i + 1) + ' de los 12 últimos: ' + v + ' puntos';
+        g += '<circle class="diana" tabindex="0" role="img" aria-label="' + esc(apodo(p) + ', partido ' + (i + 1) + ': ' + v + ' puntos') + '" data-tip="' + esc(tt) + '" cx="' + x(i) + '" cy="' + y(v) + '" r="13"/>';
+      });
+      g += '<text class="t" x="' + L + '" y="' + (H - 2) + '">más antiguo</text><text class="t" x="' + (W - Rm) + '" y="' + (H - 2) + '" text-anchor="end">último</text>';
+      return '<div class="tend-bloque"><h3>' + esc(apodo(p)) + '<span>media de ' + fmt(m) + ' (línea punteada)</span></h3><svg class="tend" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc('Puntos de ' + p.nombre + ' en sus 12 últimos partidos: ' + pts.join(', ') + '. Media ' + fmt(m) + '.') + '">' + g + '</svg></div>';
+    }).join('');
+  })();
+
+  /* ---------- coreografía ---------- */
+  function cuenta(el) {
+    var fin = parseFloat(el.getAttribute('data-cuenta')), esP = el.getAttribute('data-pct') === '1';
+    var t0 = performance.now(), dur = 900;
+    (function paso(t) {
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = fin * e;
+      el.textContent = esP ? pct(v) : fmt(v);
+      if (k < 1) requestAnimationFrame(paso);
+    })(t0);
+  }
+  function arranca() {
+    ajusta(); dibujaCampos();
+    if (!animar) return;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { raiz.classList.add('vivo'); }); });
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('visto'); io.unobserve(en.target);
+        if (en.target.classList.contains('tape')) en.target.querySelectorAll('[data-cuenta]').forEach(cuenta);
+      });
+    }, { threshold: 0.25 });
+    document.querySelectorAll('.tape, .radar, .mapas').forEach(function (s) { io.observe(s); });
+  }
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { ajusta(); dibujaCampos(); }, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(arranca); else arranca();
+  ajusta(); dibujaCampos();
+})();
+</script>
+</body>
+</html>

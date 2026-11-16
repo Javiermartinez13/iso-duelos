@@ -5,3 +5,7 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+# Maquetas: solo se versionan las capturas clave (el resto se regenera con herramientas/captura.mjs)
+maquetas/*/capturas/*
+!maquetas/*/capturas/*-pliegue.png
+!maquetas/*/capturas/escritorio-*-mapas.png

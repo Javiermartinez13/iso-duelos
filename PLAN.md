@@ -13,12 +13,12 @@
 - Fuente de datos principal probada con descargas reales (ver «Datos: lo comprobado»).
 - Plan B probado con descargas reales.
 - Datos reales de dos jugadores (SGA y Jokić) preparados para las maquetas en `maquetas/datos-maqueta.js`.
-- Tres maquetas del comparador en construcción: `maquetas/a-cromo`, `maquetas/b-marcador`, `maquetas/c-cartel`.
+- Tres maquetas del comparador terminadas y revisadas: `maquetas/a-cromo` («Reverso»), `maquetas/b-marcador` («La Mesa»), `maquetas/c-cartel` («Mano a Mano»). Cada una: 0 errores de consola y 0 scroll horizontal en escritorio/móvil × claro/oscuro. Abrir `maquetas/<carpeta>/index.html` en el navegador para verlas; `NOTAS.md` de cada carpeta explica paleta, tipografías y rondas de crítica.
+- Dirección preferida por ahora: C «Mano a Mano», con el mapa de tiros agregado por celdas de B.
 
 **Siguiente paso exacto:**
-1. Revisar las capturas de las tres maquetas (`maquetas/*/capturas`) y criticarlas como director de arte.
-2. Comparar las tres direcciones con sus capturas y elegir una, junto con el nombre.
-3. Apuntar la elección en `DECISIONES.md`, completar la sección «Diseño elegido» de este documento y pasar a la Fase 2.
+1. Elegir el nombre y la dirección de diseño.
+2. Apuntar la elección en `DECISIONES.md`, completar «Diseño elegido» de este documento y pasar a la Fase 2 (plan detallado).
 
 ---
 
@@ -120,10 +120,10 @@ Si una semana sobra cupo se adelanta trabajo; si falta, se para en un punto limp
 - [x] Probar la fuente principal con descargas reales (stats.nba.com vía nba_api). — 2026-11-15
 - [x] Probar el plan B con descargas reales (shufinskiy/nba_data + ESPN). — 2026-11-16
 - [x] Buscar referencias de diseño (cromos SkyBox 1990-91, mapas de tiros de Kirk Goldsberry/*Sprawlball*, Buckets de Peter Beshai, cartelería). — 2026-11-16
-- [~] Construir las 3 maquetas del comparador con datos reales y capturas (escritorio/móvil × claro/oscuro).
-- [ ] Revisar y criticar las capturas (director de arte).
-- [ ] Proponer 3 nombres para la web.
-- [ ] Elegir el nombre y la dirección de diseño.
+- [x] Construir las 3 maquetas del comparador con datos reales y capturas (escritorio/móvil × claro/oscuro). — 2026-11-16
+- [x] Revisar y criticar las capturas (director de arte). — 2026-11-16
+- [x] Proponer 3 nombres para la web (Mano a Mano, La Mesa, Reverso). — 2026-11-16
+- [~] Elegir el nombre y la dirección de diseño.
 - [ ] Apuntar la elección en `DECISIONES.md` y en «Diseño elegido».
 
 ### Fase 2 — Plan
