@@ -35,3 +35,8 @@ export function perfilPercentiles(medias: Medias, todas: Medias[]): PerfilPercen
   }
   return perfil
 }
+
+/** Puesto en la clasificación (1 = el mejor). Los empatados comparten puesto. */
+export function puesto(valor: number, todos: number[]): number {
+  return 1 + todos.filter((otro) => otro > valor).length
+}

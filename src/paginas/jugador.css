@@ -1,0 +1,327 @@
+.ficha {
+  display: grid;
+  gap: 88px;
+  padding-bottom: 40px;
+}
+
+.datos-basicos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0;
+  background: var(--franja);
+  color: var(--franja-texto);
+  font: 800 20px/1 var(--f-cartel);
+  text-transform: uppercase;
+}
+
+.datos-basicos span {
+  padding: 16px 22px;
+  border-right: 2px solid color-mix(in srgb, var(--franja-texto) 40%, transparent);
+}
+
+.datos-basicos span:last-child {
+  border-right: 0;
+}
+
+/* Cifras de portada: los números mandan, como en la cubierta de una revista. */
+.cifras-portada {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  align-items: end;
+  border-bottom: 3px solid var(--tinta);
+}
+
+.cifras-portada li {
+  display: grid;
+  padding: 0 24px 20px 0;
+}
+
+.cifras-portada li + li {
+  padding-left: 24px;
+  border-left: 2px solid var(--tinta);
+}
+
+.cifra-enorme {
+  font: 400 clamp(88px, 13vw, 210px) / 0.85 var(--f-cifra);
+  letter-spacing: -0.03em;
+  text-shadow: 6px 5px 0 var(--sombra-reg);
+}
+
+.cifras-portada li + li .cifra-enorme {
+  font-size: clamp(64px, 8vw, 130px);
+}
+
+.cifra-nombre {
+  font: 900 30px/1 var(--f-cartel);
+  text-transform: uppercase;
+  margin-top: 14px;
+}
+
+.cifra-puesto {
+  justify-self: start;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border: 2px solid var(--tinta);
+  font: 800 17px/1 var(--f-cartel);
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+}
+
+.cifras-portada li:first-child .cifra-puesto {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.secundarias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  margin: 0;
+}
+
+.secundarias > div {
+  padding: 16px 16px 16px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--tinta) 30%, transparent);
+}
+
+.secundarias dt {
+  font: 800 16px/1 var(--f-cartel);
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+
+.secundarias dd {
+  margin: 8px 0 0;
+  font: 400 28px/1 var(--f-cifra);
+  display: grid;
+  gap: 4px;
+}
+
+.secundarias small {
+  font: 500 14px var(--f-texto);
+  color: var(--tinta-2);
+}
+
+.retar {
+  max-width: 560px;
+}
+
+/* Partido a partido */
+.cabecera-bloque {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 40px;
+}
+
+.grafico-evolucion {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.grafico-evolucion .guia {
+  stroke: var(--tinta);
+  stroke-opacity: 0.22;
+}
+
+.grafico-evolucion .base {
+  stroke: var(--tinta);
+  stroke-width: 2;
+}
+
+.grafico-evolucion .eje-texto {
+  font: 500 1em var(--f-texto);
+  fill: var(--tinta-2);
+}
+
+.grafico-evolucion .media {
+  stroke: var(--tinta);
+  stroke-width: 2;
+  stroke-dasharray: 4 5;
+  pointer-events: none;
+}
+
+.grafico-evolucion .palo {
+  fill: var(--a);
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+.grafico-evolucion .palo.derrota {
+  fill: url(#trama-derrota);
+  stroke: var(--a);
+  stroke-width: 1;
+}
+
+.grafico-evolucion .palo.mejor {
+  fill: var(--tinta);
+}
+
+.grafico-evolucion .zona-activa {
+  fill: transparent;
+}
+
+.grafico-evolucion .zona-activa:hover,
+.grafico-evolucion .zona-activa:focus-visible {
+  fill: color-mix(in srgb, var(--tinta) 10%, transparent);
+  outline: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .grafico-evolucion .palo {
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), y 0.3s, height 0.3s;
+  }
+
+  .evolucion:not(.visto) .palo {
+    transform: scaleY(0);
+  }
+}
+
+.leyenda-evolucion {
+  margin-top: 12px;
+}
+
+/* Mapa con filtros */
+.mapa-ficha-rejilla {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-areas: 'controles pista' 'controles zonas';
+  gap: 24px 48px;
+  align-items: start;
+}
+
+.mapa-ficha .controles {
+  grid-area: controles;
+  display: grid;
+  gap: 22px;
+}
+
+.mapa-ficha .pista-grande {
+  grid-area: pista;
+  margin: 0;
+}
+
+.mapa-ficha .zonas {
+  grid-area: zonas;
+}
+
+.grupo-filtro {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.grupo-filtro legend {
+  font: 800 18px/1 var(--f-cartel);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  padding: 0;
+}
+
+/* Chapas: filtros con forma de etiqueta de cartel. */
+.chapa {
+  font: 700 15px/1 var(--f-texto);
+  color: var(--tinta);
+  background: transparent;
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.chapa:hover {
+  background: color-mix(in srgb, var(--a) 30%, transparent);
+}
+
+.chapa[aria-pressed='true'] {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.recuento {
+  margin: 0;
+  font-size: 17px;
+}
+
+.recuento strong {
+  font: 400 24px var(--f-cifra);
+}
+
+.sin-tiros {
+  border: 3px dashed var(--tinta);
+  padding: 60px 24px;
+  text-align: center;
+  font: 800 24px/1.1 var(--f-cartel);
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .mapa-ficha-rejilla {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'controles' 'pista' 'zonas';
+  }
+}
+
+@media (max-width: 760px) {
+  .ficha {
+    gap: 64px;
+  }
+
+  .datos-basicos {
+    font-size: 16px;
+  }
+
+  .datos-basicos span {
+    padding: 10px 12px;
+  }
+
+  .cifras-portada {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cifras-portada li:first-child {
+    grid-column: 1 / -1;
+    border-bottom: 2px solid var(--tinta);
+    margin-bottom: 16px;
+  }
+
+  .cifras-portada li + li {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .cifras-portada li:last-child {
+    padding-left: 16px;
+    border-left: 2px solid var(--tinta);
+  }
+
+  .cifra-enorme {
+    font-size: 120px;
+  }
+
+  .cifras-portada li + li .cifra-enorme {
+    font-size: 64px;
+  }
+
+  .cifra-nombre {
+    font-size: 22px;
+  }
+
+  .secundarias {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .secundarias dd {
+    font-size: 22px;
+  }
+}

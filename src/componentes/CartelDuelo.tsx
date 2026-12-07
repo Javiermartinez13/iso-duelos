@@ -1,5 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import type { Ficha } from '../datos/tipos'
+import { ajustarNombres } from './ajustarNombres'
 import './cartel-duelo.css'
 
 interface Props {
@@ -128,21 +129,6 @@ function MarcaRegistro() {
       <path d="M13 0v26M0 13h26" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   )
-}
-
-/** Escala cada línea del apellido para que llene el ancho de su columna. */
-function ajustarNombres(zona: HTMLElement) {
-  const tope = window.innerWidth <= 760 ? 150 : 250
-  for (const lado of zona.querySelectorAll<HTMLElement>('.lado')) {
-    const ancho = lado.clientWidth
-    for (const linea of lado.querySelectorAll<HTMLElement>('.linea.ajustada')) {
-      linea.style.fontSize = '100px'
-      linea.style.display = 'inline-block'
-      const medida = linea.getBoundingClientRect().width
-      linea.style.fontSize = `${Math.min(tope, Math.floor(((100 * ancho) / medida) * 0.995))}px`
-      linea.style.display = 'block'
-    }
-  }
 }
 
 /** Dos campos de tinta que se pisan en una franja diagonal centrada en el VS. */

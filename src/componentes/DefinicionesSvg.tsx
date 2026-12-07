@@ -21,6 +21,9 @@ export function DefinicionesSvg() {
         <pattern id="trama-pista" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <circle cx="3.5" cy="3.5" r="1.05" style={{ fill: 'var(--pista)' }} opacity=".55" />
         </pattern>
+        <pattern id="trama-derrota" width="5" height="5" patternUnits="userSpaceOnUse">
+          <circle cx="2.5" cy="2.5" r="1.4" style={{ fill: 'var(--a)' }} />
+        </pattern>
         <pattern id="rayado-b" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
           <rect width="3.2" height="7" style={{ fill: 'var(--b)' }} />
         </pattern>

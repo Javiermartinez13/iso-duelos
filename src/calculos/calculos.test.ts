@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Medias, Tiro } from '../datos/tipos'
 import { formatearFecha, formatearNumero, formatearPorcentaje } from './formato'
 import { tiroReal } from './tiroReal'
-import { percentil, perfilPercentiles } from './percentiles'
+import { percentil, perfilPercentiles, puesto } from './percentiles'
 import { resumenPorZona } from './zonas'
 import { agruparEnCeldas } from './celdas'
 import { filasCaraACara } from './caraACara'
@@ -139,5 +139,17 @@ describe('perfil de percentiles', () => {
     const perfil = perfilPercentiles(mediasBase, [...otros, mediasBase])
     expect(perfil.pts).toBe(100)
     expect(perfil.reb).toBe(100) // todos tienen los mismos rebotes
+  })
+})
+
+describe('puesto', () => {
+  it('el mayor es el número 1', () => {
+    expect(puesto(10, [3, 10, 7])).toBe(1)
+  })
+  it('cuenta cuántos tienen más', () => {
+    expect(puesto(3, [3, 10, 7])).toBe(3)
+  })
+  it('los empatados comparten puesto', () => {
+    expect(puesto(7, [7, 10, 7])).toBe(2)
   })
 })

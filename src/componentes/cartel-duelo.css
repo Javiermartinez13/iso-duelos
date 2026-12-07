@@ -271,3 +271,41 @@
     right: 8px;
   }
 }
+
+/* ===== Cartel de un solo jugador (ficha) ===== */
+.cartel-solo {
+  min-height: 420px;
+}
+
+.rejilla-solo {
+  grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+  min-height: 340px;
+  align-items: end;
+}
+
+.dorsal-fondo {
+  position: absolute;
+  right: 40px;
+  bottom: 18px;
+  font: 400 clamp(180px, 26vw, 380px) / 0.8 var(--f-cifra);
+  color: transparent;
+  background: radial-gradient(circle, var(--sobre-campo) 38%, transparent 42%) 0 0 / 9px 9px;
+  background-clip: text;
+  -webkit-background-clip: text;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .cartel-solo {
+    min-height: 0;
+  }
+
+  .rejilla-solo {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .dorsal-fondo {
+    display: none;
+  }
+}
