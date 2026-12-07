@@ -52,7 +52,7 @@ export function Evolucion({ partidos, apellido }: { partidos: Partido[]; apellid
           ))}
         </div>
       </div>
-      <svg className="grafico-evolucion" style={{ fontSize: formato.texto }} viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label={`${opcion.nombre} de ${apellido} partido a partido. Media ${formatearNumero(media)}, máximo ${maximo}.`}>
+      <svg className="grafico-evolucion" style={{ fontSize: formato.texto }} viewBox={`0 0 ${ANCHO} ${ALTO}`} role="group" aria-label={`${opcion.nombre} de ${apellido} partido a partido. Media ${formatearNumero(media)}, máximo ${maximo}.`}>
         {marcas.map((valor) => (
           <g key={valor}>
             <line className={valor === 0 ? 'base' : 'guia'} x1={IZQUIERDA} x2={ANCHO - DERECHA} y1={y(valor)} y2={y(valor)} />
@@ -77,6 +77,7 @@ export function Evolucion({ partidos, apellido }: { partidos: Partido[]; apellid
               />
               <rect
                 className="zona-activa"
+                role="img"
                 x={x}
                 y={ARRIBA}
                 width={anchoHueco}

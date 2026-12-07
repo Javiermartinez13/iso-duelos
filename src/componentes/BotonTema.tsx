@@ -23,13 +23,11 @@ export function BotonTema() {
 
   const esOscuro = tema === 'oscuro'
   return (
-    <button
-      className="boton"
-      type="button"
-      onClick={cambiar}
-      aria-label={esOscuro ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
-    >
+    // El nombre accesible empieza por el texto visible, para que también funcione por voz
+    // («pulsa Cartel de noche»); la aclaración solo la oyen los lectores de pantalla.
+    <button className="boton" type="button" onClick={cambiar}>
       {esOscuro ? 'Cartel de día' : 'Cartel de noche'}
+      <span className="solo-lector">{esOscuro ? ' (tema claro)' : ' (tema oscuro)'}</span>
     </button>
   )
 }

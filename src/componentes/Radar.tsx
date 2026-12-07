@@ -59,7 +59,7 @@ export function Radar({ a, b, perfilA, perfilB, totalJugadores }: Props) {
           </span>
         </li>
       </ul>
-      <svg className="grafico-radar" viewBox="-315 -232 630 460" role="img" aria-label={`Radar de percentiles de ${a.ficha.nombre} y ${b.ficha.nombre}. ${resumen}.`}>
+      <svg className="grafico-radar" viewBox="-315 -232 630 460" role="group" aria-label={`Radar de percentiles de ${a.ficha.nombre} y ${b.ficha.nombre}. ${resumen}.`}>
         {ANILLOS.map((anillo) => (
           <polygon key={anillo} className="anillo" points={poligono(EJES_RADAR.map(() => anillo))} />
         ))}
@@ -119,7 +119,7 @@ function EtiquetaEje({ indice, nombre, valorA, valorB, apellidoA, apellidoB }: P
       <text className="valor-eje" textAnchor={ancla} x={x.toFixed(1)} y={(y + desplazamiento + 24).toFixed(1)}>
         {valorA} / {valorB}
       </text>
-      <path className="cuna" d={cuna} tabIndex={0} data-tip={tip} aria-label={`${nombre}: ${apellidoA} percentil ${valorA}, ${apellidoB} percentil ${valorB}`} />
+      <path className="cuna" d={cuna} tabIndex={0} role="img" data-tip={tip} aria-label={`${nombre}: ${apellidoA} percentil ${valorA}, ${apellidoB} percentil ${valorB}`} />
     </g>
   )
 }
