@@ -1,0 +1,64 @@
+# Publica la web en GitHub Pages cada vez que se sube algo a la rama main.
+# Los datos ya están en public/datos (los genera scripts/descargar.py en local):
+# aquí solo se comprueba, se construye y se publica.
+name: Desplegar en GitHub Pages
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  desplegar:
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+
+      - name: Preparar Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: 'npm'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Linter
+        run: npm run lint
+
+      - name: Tests
+        run: npm test
+
+      - name: Configurar Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Construir
+        run: npm run build
+        env:
+          # Ruta base: /<nombre-del-repositorio>/ (o / si el repositorio es <usuario>.github.io)
+          BASE: ${{ steps.pages.outputs.base_path }}/
+          URL_SITIO: ${{ steps.pages.outputs.origin }}
+          VITE_REPOSITORIO: ${{ github.server_url }}/${{ github.repository }}
+
+      - name: Subir la web
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: './dist'
+
+      - name: Publicar
+        id: despliegue
+        uses: actions/deploy-pages@v5

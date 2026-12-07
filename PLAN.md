@@ -7,18 +7,22 @@
 
 ## Estado actual
 
-**Fecha de la última actualización:** 2026-11-16
-**Fase en curso:** Fase 1 — exploración: elegir fuente de datos, nombre y dirección de diseño.
-**Hecho en esta sesión:**
-- Fuente de datos principal probada con descargas reales (ver «Datos: lo comprobado»).
-- Plan B probado con descargas reales.
-- Datos reales de dos jugadores (SGA y Jokić) preparados para las maquetas en `maquetas/datos-maqueta.js`.
-- Tres maquetas del comparador terminadas y revisadas: `maquetas/a-cromo` («Reverso»), `maquetas/b-marcador` («La Mesa»), `maquetas/c-cartel` («Mano a Mano»). Cada una: 0 errores de consola y 0 scroll horizontal en escritorio/móvil × claro/oscuro. Abrir `maquetas/<carpeta>/index.html` en el navegador para verlas; `NOTAS.md` de cada carpeta explica paleta, tipografías y rondas de crítica.
-- Comparativa de las tres direcciones hecha (2026-11-16). Favorita: dirección C «Mano a Mano» + mapa de tiros agregado por celdas tomado de B.
+**Fecha de la última actualización:** 2026-12-07
+**Fase en curso:** Fase 5 — verificación (las fases 1 a 4 están hechas).
+**Hecho en la sesión del 2026-12-07:**
+- Decisiones de la Fase 1 cerradas (nombre **ISO**, dirección C, ver `DECISIONES.md`) y plan detallado (Fase 2).
+- Fase 3: `scripts/descargar.py` + 40 tests de pytest; datos de 150 jugadores en `public/datos/` (todos validados).
+- Fase 4: las cuatro pantallas + 404, con dos rondas de captura y crítica cada una; 38 tests de Vitest; linter sin avisos; build correcto.
+- Favicon, imagen de vista previa (`public/og.png`, se regenera con `node herramientas/generar-og.mjs`), detalle escondido («descanso») y workflow de despliegue (`.github/workflows/desplegar.yml`).
+- Comprobado con un servidor que imita a GitHub Pages (`herramientas/servidor-pages.mjs`) y `herramientas/verificar-rutas.mjs`: 9 rutas abiertas directamente y recargadas bajo `/iso-nba/`, todas bien.
 
-**Siguiente paso exacto:**
-1. PENDIENTE: decidir nombre, dirección de diseño y cambios de producto (opciones favoritas: «Mano a Mano», dirección C, mapa agregado por celdas, URL limpias, sin temporada en curso).
-2. Con la decisión tomada: apuntarla en `DECISIONES.md`, completar «Diseño elegido» de este documento y pasar a la Fase 2 (plan detallado + reglas de diseño concretas).
+**Siguiente paso exacto (Fase 5):**
+1. Probar a mano en el navegador ≥10 jugadores y 5 comparaciones, móvil y escritorio, claro y oscuro, con capturas (`herramientas/captura.mjs`); probar el botón de copiar enlace, el buscador con teclado y el «descanso».
+2. Revisión técnica independiente (código + web) y revisión visual independiente solo con capturas; corregir lo que encuentren.
+3. Fase 6: README.md con capturas, EXPLICACION.md, ENTREVISTA.md, FICHA-PORTFOLIO.md y los pasos para crear el repositorio y publicar.
+
+**Para probar en local:** `npm run dev` (desarrollo) · `npm test` · `npm run lint` · `npm run build`.
+En Windows con Git Bash, al pasar rutas que empiezan por «/» (por ejemplo `BASE=/iso-nba/`), anteponer `MSYS_NO_PATHCONV=1`: si no, Git Bash las convierte en rutas de disco.
 
 ---
 
@@ -181,28 +185,28 @@ src/
 `/` inicio · `/jugador/:slug` · `/comparar/:slugA/:slugB` · `/acerca` · cualquier otra → 404. `BrowserRouter` con `basename` = ruta base del repositorio; `public/404.html` guarda la ruta pedida y redirige a `index.html`, que la restaura.
 
 ### Fase 3 — Datos
-- [ ] `scripts/descargar.py`: top ~150 por minutos 2025-26, ficha, medias, partido a partido y tiros; pausas entre peticiones; reintentos.
-- [ ] Limpieza: nombres, altura a metros, porcentajes, zonas de tiro traducidas.
-- [ ] Validación: ningún jugador sin datos, sin valores absurdos (porcentajes 0-100, minutos coherentes, coordenadas dentro de la pista).
-- [ ] Formato de los JSON pensado para cargar rápido (índice ligero + un fichero por jugador; tiros compactos).
-- [ ] Tests de la limpieza y validación (pytest).
+- [x] `scripts/descargar.py`: top ~150 por minutos 2025-26, ficha, medias, partido a partido y tiros; pausas entre peticiones; reintentos.
+- [x] Limpieza: nombres, altura a metros, porcentajes, zonas de tiro traducidas.
+- [x] Validación: ningún jugador sin datos, sin valores absurdos (porcentajes 0-100, minutos coherentes, coordenadas dentro de la pista).
+- [x] Formato de los JSON pensado para cargar rápido (índice ligero + un fichero por jugador; tiros compactos).
+- [x] Tests de la limpieza y validación (pytest): 40 tests. — 2026-12-07
 - [x] Decidir si se incluye 2026-27: no en la primera versión (ver `DECISIONES.md`). — 2026-12-07
 
 ### Fase 4 — Web (empezando por el comparador; 2 rondas de crítica por pantalla)
-- [ ] Proyecto Vite + React + TypeScript, linter, tests (Vitest), enrutado compatible con GitHub Pages y ruta base.
-- [ ] Sistema de diseño: variables claro/oscuro, tipografías autoalojadas, selector de tema con memoria (URL `?tema=` > elección guardada > preferencia del sistema).
-- [ ] Lógica de cálculo con tests: medias, porcentajes, percentiles, conclusiones automáticas.
-- [ ] Componente pista SVG (medidas reglamentarias) + mapa de tiros por celdas (por defecto) o tiro a tiro, con filtros por tipo de tiro y acierto/fallo.
-- [ ] Comparador: cabecera de duelo, barras enfrentadas, radar, mapas, conclusiones, URL compartible.
-- [ ] Ficha de jugador: datos, medias, evolución partido a partido con selector, mapa de tiros con filtros.
-- [ ] Inicio: buscador con autocompletado, comparaciones destacadas, resumen.
-- [ ] Acerca de.
-- [ ] 404, estados de carga/error/sin datos, favicon, Open Graph, detalle escondido, aviso legal visible.
-- [ ] Movimiento y `prefers-reduced-motion`.
+- [x] Proyecto Vite + React + TypeScript, linter, tests (Vitest), enrutado compatible con GitHub Pages y ruta base.
+- [x] Sistema de diseño: variables claro/oscuro, tipografías autoalojadas, selector de tema con memoria (URL `?tema=` > elección guardada > preferencia del sistema).
+- [x] Lógica de cálculo con tests: medias, porcentajes, percentiles, conclusiones automáticas.
+- [x] Componente pista SVG (medidas reglamentarias) + mapa de tiros por celdas (por defecto) o tiro a tiro, con filtros por tipo de tiro y acierto/fallo.
+- [x] Comparador: cabecera de duelo, barras enfrentadas, radar, mapas, conclusiones, URL compartible.
+- [x] Ficha de jugador: datos, medias, evolución partido a partido con selector, mapa de tiros con filtros.
+- [x] Inicio: buscador con autocompletado, comparaciones destacadas, resumen.
+- [x] Acerca de.
+- [x] 404, estados de carga/error/sin datos, favicon, Open Graph, detalle escondido, aviso legal visible.
+- [x] Movimiento y `prefers-reduced-motion`. — 2026-12-07
 
 ### Fase 5 — Verificación
 - [ ] Probar en navegador: ≥10 jugadores y 5 comparaciones, móvil y escritorio, claro y oscuro, con capturas.
-- [ ] Enlaces compartidos, recarga en cada ruta y 404 (con la ruta base de GitHub Pages).
+- [x] Enlaces compartidos, recarga en cada ruta y 404 (con la ruta base de GitHub Pages): `herramientas/verificar-rutas.mjs`. — 2026-12-07
 - [ ] Consola sin errores; tests, linter y build en verde.
 - [ ] Revisión técnica independiente del código y de la web, como la haría un reclutador exigente.
 - [ ] Revisión visual independiente solo con capturas: «¿parece genérica o de plantilla?».
@@ -213,7 +217,7 @@ src/
 - [ ] EXPLICACION.md: cómo funciona cada parte paso a paso, con diagramas y analogías.
 - [ ] ENTREVISTA.md (10 preguntas con respuesta).
 - [ ] FICHA-PORTFOLIO.md (título, descripción corta, caso de estudio, tecnologías).
-- [ ] Workflow de GitHub Actions + pasos exactos para crear el repo y publicar en Pages.
+- [~] Workflow de GitHub Actions (hecho: `.github/workflows/desplegar.yml`) + pasos exactos para crear el repo y publicar en Pages.
 
 ## 9. «Terminado» significa
 - [ ] Build de producción funcionando y web correcta con la ruta base de GitHub Pages.

@@ -4,6 +4,18 @@ import { defineConfig, type Plugin } from 'vite'
 // En GitHub Pages la web vive en /<nombre-del-repositorio>/. El workflow de
 // despliegue pasa esa ruta con la variable BASE; en local se usa la raíz.
 const base = process.env.BASE ?? '/'
+// Las redes sociales necesitan la dirección completa de la imagen de vista previa.
+const urlSitio = process.env.URL_SITIO ?? ''
+
+/** Escribe la dirección absoluta de la imagen de vista previa (Open Graph). */
+function direccionesAbsolutas(): Plugin {
+  return {
+    name: 'direcciones-absolutas',
+    transformIndexHtml(html) {
+      return html.replaceAll('__URL_BASE__', `${urlSitio}${base}`)
+    },
+  }
+}
 
 /**
  * GitHub Pages no sabe que /comparar/a/b es una ruta de la aplicación y
@@ -38,5 +50,5 @@ function paginaRedireccion(): Plugin {
 
 export default defineConfig({
   base,
-  plugins: [react(), paginaRedireccion()],
+  plugins: [react(), paginaRedireccion(), direccionesAbsolutas()],
 })

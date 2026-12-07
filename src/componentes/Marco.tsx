@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { useEffect } from 'react'
 import { BotonTema } from './BotonTema'
+import { CambioDeCampo } from './CambioDeCampo'
 import { DefinicionesSvg } from './DefinicionesSvg'
 import { Tooltip } from './Tooltip'
 import './marco.css'
@@ -59,6 +60,7 @@ export function Marco() {
         </footer>
       </div>
       <Tooltip />
+      <CambioDeCampo />
     </>
   )
 }

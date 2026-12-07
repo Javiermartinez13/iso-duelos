@@ -212,3 +212,35 @@ a {
     text-shadow: 3px 2px 0 var(--sombra-reg);
   }
 }
+
+/* Detalle escondido: tras el «descanso», las tintas cambian de campo. */
+:root.campo-cambiado {
+  --a: #00897b;
+  --b: #ff5f1f;
+}
+
+:root[data-tema='oscuro'].campo-cambiado {
+  --a: #00a8a0;
+  --b: #f05a1e;
+}
+
+.aviso-descanso {
+  position: fixed;
+  z-index: 65;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 140%) rotate(-2deg);
+  background: var(--papel-2);
+  color: var(--tinta);
+  border: 3px solid var(--tinta);
+  box-shadow: 6px 6px 0 var(--tinta);
+  padding: 12px 20px;
+  font: 900 28px/1 var(--f-cartel);
+  text-transform: uppercase;
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+  pointer-events: none;
+}
+
+.aviso-descanso.visible {
+  transform: translate(-50%, 0) rotate(-2deg);
+}
