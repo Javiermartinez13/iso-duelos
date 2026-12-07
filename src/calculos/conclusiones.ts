@@ -34,6 +34,17 @@ const LUGAR: Record<Zona, string> = {
   otra: 'desde otras zonas',
 }
 
+// Cómo contaría un cronista que alguien tira mucho más desde cada zona.
+const MAS_VOLUMEN: Record<Zona, string> = {
+  aro: 'termina muchas más jugadas bajo el aro',
+  pintura: 'ataca mucho más la pintura',
+  media: 'tira mucho más a media distancia',
+  esquina: 'busca mucho más la esquina',
+  frontal: 'lanza muchos más triples frontales',
+  lejano: 'se atreve mucho más desde lejos',
+  otra: 'tira mucho más desde otras zonas',
+}
+
 /**
  * Compara a dos jugadores y devuelve las diferencias más llamativas como frases
  * de crónica. Siempre incluye la comparación de eficiencia (tiro real).
@@ -67,7 +78,7 @@ function diferenciasDeVolumen(a: Contendiente, b: Contendiente): Candidata[] {
     const aTiraMas = zonaA.porPartido > zonaB.porPartido
     const [quien, mas, menos] = aTiraMas ? [a, zonaA, zonaB] : [b, zonaB, zonaA]
     candidatas.push({
-      frase: `${quien.apellido} tira mucho más ${LUGAR[zonaA.zona]}: ${formatearNumero(mas.porPartido)} intentos por partido frente a ${formatearNumero(menos.porPartido)}.`,
+      frase: `${quien.apellido} ${MAS_VOLUMEN[zonaA.zona]}: ${formatearNumero(mas.porPartido)} intentos por partido frente a ${formatearNumero(menos.porPartido)}.`,
       peso: relativa,
     })
   }

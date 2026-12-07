@@ -58,8 +58,8 @@ main:focus {
 }
 
 .imprenta {
-  border: 3px solid var(--tinta);
-  padding: 20px 24px;
+  border-top: 3px solid var(--tinta);
+  padding: 18px 0 0;
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 8px 28px;
@@ -127,6 +127,5 @@ main:focus {
 
   .imprenta {
     grid-template-columns: 1fr;
-    padding: 16px;
   }
 }

@@ -57,102 +57,6 @@
   max-width: 520px;
 }
 
-/* La pared de carteles */
-.carteles {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 36px 32px;
-}
-
-.carteles li {
-  transform: rotate(var(--giro));
-}
-
-/* El primero es el cartel principal de la pared: ocupa el doble. */
-.carteles li:first-child {
-  grid-column: span 2;
-  grid-row: span 2;
-}
-
-.carteles li:first-child .cartelito {
-  height: 100%;
-  padding: 32px 32px 24px;
-  align-content: space-between;
-}
-
-.carteles li:first-child .cartelito-a,
-.carteles li:first-child .cartelito-b {
-  font-size: clamp(64px, 7vw, 104px);
-}
-
-.carteles li:first-child .cartelito-vs {
-  font-size: 64px;
-}
-
-.cartelito {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto auto auto;
-  text-decoration: none;
-  color: var(--sobre-campo);
-  border: 3px solid var(--tinta);
-  box-shadow: 6px 6px 0 var(--tinta);
-  background: linear-gradient(170deg, var(--a) 0 48%, var(--b) 48% 100%);
-  padding: 20px 20px 16px;
-  min-height: 220px;
-  transition: transform 0.15s, box-shadow 0.15s;
-}
-
-.cartelito::before {
-  content: '';
-  position: absolute;
-  top: -11px;
-  left: 50%;
-  width: 70px;
-  height: 20px;
-  background: color-mix(in srgb, var(--tinta-2) 38%, transparent);
-  transform: translateX(-50%) rotate(-3deg);
-}
-
-.cartelito:hover {
-  transform: translate(-3px, -3px) rotate(0.6deg);
-  box-shadow: 10px 10px 0 var(--tinta);
-}
-
-.cartelito-a,
-.cartelito-b {
-  font: 900 46px/0.9 var(--f-cartel);
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
-}
-
-.cartelito-b {
-  text-align: right;
-}
-
-.cartelito-vs {
-  font: 400 34px/1 var(--f-cifra);
-  color: #ecebe4;
-  text-shadow: 3px 3px 0 #1a1a1a;
-  justify-self: center;
-  transform: rotate(-7deg);
-  margin: 4px 0;
-}
-
-.cartelito-titular {
-  margin-top: 14px;
-  justify-self: start;
-  background: var(--papel-2);
-  color: var(--tinta);
-  border: 2px solid var(--tinta);
-  padding: 4px 10px;
-  font: 800 15px/1 var(--f-cartel);
-  text-transform: uppercase;
-}
-
 /* Líderes */
 .tira-lideres {
   list-style: none;
@@ -197,13 +101,6 @@
 }
 
 @media (max-width: 1100px) {
-  .carteles {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .carteles li:first-child {
-    grid-row: auto;
-  }
 
   .tira-lideres {
     grid-template-columns: repeat(2, 1fr);
@@ -237,23 +134,6 @@
     font-size: 17px;
   }
 
-  .carteles {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .carteles li:first-child {
-    grid-column: auto;
-  }
-
-  .carteles li:first-child .cartelito-a,
-  .carteles li:first-child .cartelito-b {
-    font-size: 48px;
-  }
-
-  .cartelito-a,
-  .cartelito-b {
-    font-size: 40px;
-  }
 
   .lider-cifra {
     font-size: 54px;

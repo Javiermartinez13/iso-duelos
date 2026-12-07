@@ -8,21 +8,19 @@
 ## Estado actual
 
 **Fecha de la última actualización:** 2026-12-07
-**Fase en curso:** Fase 5 — verificación (las fases 1 a 4 están hechas).
-**Hecho en la sesión del 2026-12-07:**
-- Decisiones de la Fase 1 cerradas (nombre **ISO**, dirección C, ver `DECISIONES.md`) y plan detallado (Fase 2).
-- Fase 3: `scripts/descargar.py` + 40 tests de pytest; datos de 150 jugadores en `public/datos/` (todos validados).
-- Fase 4: las cuatro pantallas + 404, con dos rondas de captura y crítica cada una; 38 tests de Vitest; linter sin avisos; build correcto.
-- Favicon, imagen de vista previa (`public/og.png`, se regenera con `node herramientas/generar-og.mjs`), detalle escondido («descanso») y workflow de despliegue (`.github/workflows/desplegar.yml`).
-- Comprobado con un servidor que imita a GitHub Pages (`herramientas/servidor-pages.mjs`) y `herramientas/verificar-rutas.mjs`: 9 rutas abiertas directamente y recargadas bajo `/iso-nba/`, todas bien.
+**Fase en curso:** Fase 5 — verificación (casi terminada).
+**Hecho en la sesión del 2026-12-07 (tarde):**
+- Repositorio preparado para publicar: commits con el correo privado de GitHub; nombre provisional del repositorio `iso-duelo` (se decide al crearlo; nada del código depende de él).
+- Verificación: 80 páginas (20 rutas × móvil/escritorio × claro/oscuro) sin errores, 16 pruebas de interacción, auditoría WCAG 2.1 AA con axe-core (0 incidencias) y rutas como en GitHub Pages. Scripts en `herramientas/`.
+- Revisión técnica independiente (7,5/10, «sí a entrevista») y revisión visual independiente (7/10). Corregido casi todo lo que señalaron: dependencias de Python fijadas y sus tests en CI, guardado seguro de los datos, comprobación de la forma de los JSON, red de seguridad ante errores, tests de hooks y componentes (56 en la web, 42 en Python), teclado en los gráficos, crónica como página de periódico con frases variadas, «Elige a dos» con cuadrilátero y pared de carteles, carteles distintos entre sí, pie sin caja y fondo sin costuras.
 
-**Siguiente paso exacto (Fase 5):**
-1. Probar a mano en el navegador ≥10 jugadores y 5 comparaciones, móvil y escritorio, claro y oscuro, con capturas (`herramientas/captura.mjs`); probar el botón de copiar enlace, el buscador con teclado y el «descanso».
-2. Revisión técnica independiente (código + web) y revisión visual independiente solo con capturas; corregir lo que encuentren.
-3. Fase 6: README.md con capturas, EXPLICACION.md, ENTREVISTA.md, FICHA-PORTFOLIO.md y los pasos para crear el repositorio y publicar.
+**Siguiente paso exacto:**
+1. Últimos puntos de la revisión visual: agrupar las estadísticas secundarias de la ficha (juego / defensa / tiro) con el lenguaje de «medidas»; filtros del mapa de la ficha en una fila sobre la pista; dar más intención a «Acerca de» (hoy deja un tercio vacío a la derecha).
+2. Repetir la revisión visual independiente con capturas nuevas (`node herramientas/revision-masiva.mjs ...`) hasta que no vea nada genérico.
+3. Fase 6: README.md con capturas, EXPLICACION.md, ENTREVISTA.md, FICHA-PORTFOLIO.md y pasos exactos para crear el repositorio y publicar.
 
-**Para probar en local:** `npm run dev` (desarrollo) · `npm test` · `npm run lint` · `npm run build`.
-En Windows con Git Bash, al pasar rutas que empiezan por «/» (por ejemplo `BASE=/iso-nba/`), anteponer `MSYS_NO_PATHCONV=1`: si no, Git Bash las convierte en rutas de disco.
+**Para probar en local:** `npm run dev` · `npm test` · `npm run lint` · `npm run build` · tests de datos: `cd scripts && .venv/Scripts/python -m pytest -q`.
+Probar como en GitHub Pages (Git Bash): `MSYS_NO_PATHCONV=1 BASE=/iso-duelo/ npm run build` y `MSYS_NO_PATHCONV=1 node herramientas/servidor-pages.mjs /iso-duelo/ 4173`.
 
 ---
 
@@ -205,12 +203,12 @@ src/
 - [x] Movimiento y `prefers-reduced-motion`. — 2026-12-07
 
 ### Fase 5 — Verificación
-- [ ] Probar en navegador: ≥10 jugadores y 5 comparaciones, móvil y escritorio, claro y oscuro, con capturas.
+- [x] Probar en navegador: 12 jugadores y 5 comparaciones, móvil y escritorio, claro y oscuro, con capturas (`herramientas/revision-masiva.mjs`). — 2026-12-07
 - [x] Enlaces compartidos, recarga en cada ruta y 404 (con la ruta base de GitHub Pages): `herramientas/verificar-rutas.mjs`. — 2026-12-07
-- [ ] Consola sin errores; tests, linter y build en verde.
-- [ ] Revisión técnica independiente del código y de la web, como la haría un reclutador exigente.
-- [ ] Revisión visual independiente solo con capturas: «¿parece genérica o de plantilla?».
-- [ ] Corregir lo encontrado y volver a comprobar.
+- [x] Consola sin errores; tests, linter y build en verde. — 2026-12-07
+- [x] Revisión técnica independiente del código y de la web, como la haría un reclutador exigente (7,5/10). — 2026-12-07
+- [~] Revisión visual independiente solo con capturas: «¿parece genérica o de plantilla?» (primera ronda 7/10; falta repetirla tras los arreglos).
+- [~] Corregir lo encontrado y volver a comprobar (técnico hecho; visual casi hecho, ver «Estado actual»).
 
 ### Fase 6 — Entrega
 - [ ] README.md con capturas, qué hace, cómo funciona, tecnologías, cómo ejecutarlo y cómo actualizar datos.

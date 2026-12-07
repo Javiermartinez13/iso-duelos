@@ -1,22 +1,24 @@
-import type { CSSProperties } from 'react'
-
-const GIROS = [-0.6, 0.45, -0.3, 0.6, -0.45]
-
-/** Las conclusiones automáticas, impresas como tiras de papel pegadas en el cartel. */
+/**
+ * Las conclusiones automáticas maquetadas como una crónica de periódico: la
+ * diferencia más llamativa hace de titular y el resto va en columnas.
+ */
 export function Cronica({ frases }: { frases: string[] }) {
+  const [titular, ...resto] = frases
+  if (titular === undefined) {
+    return null
+  }
   return (
     <section className="cronica" aria-labelledby="titulo-cronica" data-captura="conclusiones">
-      <h2 className="titulo" id="titulo-cronica">
+      <h2 className="solo-lector" id="titulo-cronica">
         La crónica
       </h2>
-      <p className="nota">Frases calculadas a partir de los números de la temporada, no escritas a mano.</p>
-      <ul className="tiras">
-        {frases.map((frase, indice) => (
-          <li key={frase} className="tira" style={{ '--giro': `${GIROS[indice % GIROS.length]}deg` } as CSSProperties}>
-            <p>{frase}</p>
-          </li>
+      <p className="cronica-titular">{titular}</p>
+      <p className="cronica-firma">Crónica escrita automáticamente a partir de los números de la temporada.</p>
+      <div className="cronica-columnas">
+        {resto.map((frase) => (
+          <p key={frase}>{frase}</p>
         ))}
-      </ul>
+      </div>
     </section>
   )
 }

@@ -53,6 +53,10 @@ describe('conclusiones automáticas', () => {
     expect(frases.some((f) => f.startsWith('Jokić reparte más asistencias'))).toBe(true)
   })
 
+  it('cada zona tiene su propia manera de decirlo (no siempre «tira mucho más»)', () => {
+    expect(frases).toContain('Jokić ataca mucho más la pintura: 6,1 intentos por partido frente a 4,5.')
+  })
+
   it('no saca conclusiones de zonas con muy pocos tiros (esquina: 0,3 por partido)', () => {
     expect(frases.some((f) => f.includes('esquina'))).toBe(false)
   })

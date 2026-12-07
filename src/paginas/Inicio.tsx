@@ -1,11 +1,11 @@
-import { useEffect, type CSSProperties } from 'react'
+import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router'
 import type { Indice, Medias } from '../datos/tipos'
 import { useIndice } from '../datos/useDatos'
 import { formatearNumero } from '../calculos/formato'
 import { lider } from '../calculos/lideres'
 import { Buscador } from '../componentes/Buscador'
-import { DUELOS_DESTACADOS } from '../componentes/destacados'
+import { ParedCarteles } from '../componentes/ParedCarteles'
 import { Cargando, ErrorDatos } from '../componentes/Estados'
 import './inicio.css'
 
@@ -21,18 +21,9 @@ export function Inicio() {
   return <Pared indice={indice.datos} />
 }
 
-const GIROS = [-1.8, 1.2, -0.8, 1.6, -1.2, 0.9]
-
 function Pared({ indice }: { indice: Indice }) {
   const navegar = useNavigate()
   const jugadores = indice.jugadores
-  const porSlug = new Map(jugadores.map((jugador) => [jugador.slug, jugador]))
-  // Solo los duelos cuyos dos jugadores están en los datos, ya resueltos.
-  const destacados = DUELOS_DESTACADOS.flatMap((duelo) => {
-    const a = porSlug.get(duelo.a)
-    const b = porSlug.get(duelo.b)
-    return a && b ? [{ ...duelo, jugadorA: a, jugadorB: b }] : []
-  })
   const categorias = [
     { titulo: 'Más puntos', valor: (m: Medias) => m.pts },
     { titulo: 'Más rebotes', valor: (m: Medias) => m.reb },
@@ -80,25 +71,7 @@ function Pared({ indice }: { indice: Indice }) {
           Carteles pegados
         </h2>
         <p className="nota">Duelos listos para abrir con un clic.</p>
-        <ul className="carteles">
-          {destacados.map((duelo, i) => {
-            const a = duelo.jugadorA
-            const b = duelo.jugadorB
-            return (
-              <li key={`${duelo.a}-${duelo.b}`} style={{ '--giro': `${GIROS[i % GIROS.length]}deg` } as CSSProperties}>
-                <Link to={`/comparar/${duelo.a}/${duelo.b}`} className="cartelito">
-                  <span className="cartelito-a">{a.apellido}</span>
-                  <span className="cartelito-vs" aria-hidden="true">
-                    vs
-                  </span>
-                  <span className="solo-lector"> contra </span>
-                  <span className="cartelito-b">{b.apellido}</span>
-                  <span className="cartelito-titular">{duelo.titular}</span>
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
+        <ParedCarteles jugadores={jugadores} />
       </section>
 
       <section className="lideres" aria-labelledby="titulo-lideres">

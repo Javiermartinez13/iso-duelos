@@ -18,10 +18,10 @@ export function Tendencia({ a, b }: { a: Jugador; b: Jugador }) {
   const techo = Math.ceil(maximo / 10) * 10
   return (
     <section className="tendencia" aria-labelledby="titulo-tendencia">
-      <h2 className="titulo" id="titulo-tendencia">
-        Últimos 12
+      <h2 className="titulo-pequeno" id="titulo-tendencia">
+        Últimos 12 partidos
       </h2>
-      <p className="nota">Puntos en sus 12 últimos partidos de la temporada, del más antiguo al último. Misma escala para los dos.</p>
+      <p className="nota">Puntos en cada uno, con la misma escala para los dos.</p>
       <MiniGrafico jugador={a} lado="a" techo={techo} />
       <MiniGrafico jugador={b} lado="b" techo={techo} />
     </section>

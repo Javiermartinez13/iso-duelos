@@ -8,7 +8,7 @@ import { BarrasCaraACara } from '../componentes/BarrasCaraACara'
 import { Buscador } from '../componentes/Buscador'
 import { CartelDuelo } from '../componentes/CartelDuelo'
 import { Cronica } from '../componentes/Cronica'
-import { DUELOS_DESTACADOS } from '../componentes/destacados'
+import { ParedCarteles } from '../componentes/ParedCarteles'
 import { Cargando, ErrorDatos, SinJugador } from '../componentes/Estados'
 import { Medidas } from '../componentes/Medidas'
 import { Radar } from '../componentes/Radar'
@@ -135,11 +135,16 @@ function BajoCartel({ indice, a, b }: { indice: Indice; a: Jugador; b: Jugador }
   )
 }
 
-/** /comparar sin jugadores: dos buscadores y los duelos destacados. */
+/** /comparar sin jugadores: las dos esquinas del duelo y la pared de carteles. */
 function ElegirDuelo({ indice }: { indice: Indice }) {
   const navegar = useNavigate()
   const [naranja, setNaranja] = useState<string | null>(null)
   const [verde, setVerde] = useState<string | null>(null)
+  const nombre = (slug: string) => indice.jugadores.find((j) => j.slug === slug)?.nombre ?? slug
+
+  useEffect(() => {
+    document.title = 'Comparar · ISO'
+  }, [])
 
   function elegir(lado: 'naranja' | 'verde', slug: string) {
     const nuevoNaranja = lado === 'naranja' ? slug : naranja
@@ -151,54 +156,39 @@ function ElegirDuelo({ indice }: { indice: Indice }) {
     setNaranja(nuevoNaranja)
     setVerde(nuevoVerde)
   }
-  const nombre = (slug: string) => indice.jugadores.find((j) => j.slug === slug)?.nombre ?? slug
-  const destacados = DUELOS_DESTACADOS.filter((d) => indice.jugadores.some((j) => j.slug === d.a) && indice.jugadores.some((j) => j.slug === d.b))
-
-  useEffect(() => {
-    document.title = 'Comparar · ISO'
-  }, [])
 
   return (
     <section className="elegir-duelo" aria-labelledby="titulo-elegir">
       <h1 className="titulo titulo-grande" id="titulo-elegir">
         Elige a dos
       </h1>
-      <p className="nota">Cualquiera de los {indice.jugadores.length} jugadores con más minutos de la temporada {indice.temporada}.</p>
-      <div className="dos-buscadores">
-        <Buscador
-          jugadores={indice.jugadores}
-          etiqueta={naranja ? `Esquina naranja: ${nombre(naranja)}` : 'Esquina naranja'}
-          excluir={verde ?? undefined}
-          enfocar
-          alElegir={(jugador) => elegir('naranja', jugador.slug)}
-        />
+      <p className="nota">
+        Cualquiera de los {indice.jugadores.length} jugadores con más minutos de la temporada {indice.temporada}.
+      </p>
+      <div className="cuadrilatero">
+        <div className={naranja ? 'esquina esquina-a elegida' : 'esquina esquina-a'}>
+          <Buscador
+            jugadores={indice.jugadores}
+            etiqueta={naranja ? `Esquina naranja: ${nombre(naranja)}` : 'Esquina naranja'}
+            excluir={verde ?? undefined}
+            enfocar
+            alElegir={(jugador) => elegir('naranja', jugador.slug)}
+          />
+        </div>
         <span className="vs-pequeno" aria-hidden="true">
           VS
         </span>
-        <Buscador
-          jugadores={indice.jugadores}
-          etiqueta={verde ? `Esquina verde: ${nombre(verde)}` : 'Esquina verde'}
-          excluir={naranja ?? undefined}
-          alElegir={(jugador) => elegir('verde', jugador.slug)}
-        />
+        <div className={verde ? 'esquina esquina-b elegida' : 'esquina esquina-b'}>
+          <Buscador
+            jugadores={indice.jugadores}
+            etiqueta={verde ? `Esquina verde: ${nombre(verde)}` : 'Esquina verde'}
+            excluir={naranja ?? undefined}
+            alElegir={(jugador) => elegir('verde', jugador.slug)}
+          />
+        </div>
       </div>
-      {destacados.length > 0 && (
-        <>
-          <h2 className="subtitulo">O abre un cartel ya impreso</h2>
-          <ul className="carteles-destacados">
-            {destacados.map((duelo) => (
-              <li key={`${duelo.a}-${duelo.b}`}>
-                <Link to={`/comparar/${duelo.a}/${duelo.b}`}>
-                  <span className="titular">{duelo.titular}</span>
-                  <span className="nombres">
-                    {nombre(duelo.a)} <i>vs</i> {nombre(duelo.b)}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      <h2 className="titulo-pequeno">O abre un cartel ya impreso</h2>
+      <ParedCarteles jugadores={indice.jugadores} />
     </section>
   )
 }
