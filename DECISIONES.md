@@ -10,3 +10,12 @@ Registro de decisiones tomadas sin preguntar (o tras preguntar en la Fase 1). Un
 | 2026-11-16 | Descartar `cdn.nba.com`. | Devuelve 403 a una petición normal y no se van a falsear cabeceras. |
 | 2026-11-16 | Los datos se descargan en local y se suben al repo como JSON; GitHub Actions solo construye y publica. | stats.nba.com suele bloquear IPs de servidores en la nube; así la web no depende de que la API responda. |
 | 2026-11-16 | Trabajo repartido en ~4 semanas, cerrando cada bloque con commit. | Avanzar por bloques terminados y fáciles de retomar. |
+| 2026-12-07 | Nombre de la web: **ISO** («El uno contra uno de la NBA»). | En baloncesto, una «iso» es la jugada de aislamiento uno contra uno: es exactamente lo que hace el comparador. Corto, con carácter y funciona a tamaño de cartel. |
+| 2026-12-07 | Dirección de diseño: C «Cartel de duelo» (risografía a dos tintas, tipos de madera, «tale of the tape»). | Es la que mejor transmite un duelo y la que más impacta en los primeros segundos. |
+| 2026-12-07 | Mapa de tiros agregado por celdas por defecto, con opción de ver todos los tiros. | Con 300-400 tiros junto al aro, los puntos sueltos forman una mancha ilegible; las celdas (idea de la maqueta B) muestran volumen y acierto a la vez. |
+| 2026-12-07 | URL limpias (`/comparar/<jugador-a>/<jugador-b>`) con un `404.html` que redirige a la aplicación en GitHub Pages. | Enlaces legibles y compartibles que funcionan al recargar y al abrirlos directamente. |
+| 2026-12-07 | Imagen de vista previa (Open Graph) única para toda la web. | Una por pareja exigiría generar miles de páginas estáticas. |
+| 2026-12-07 | Sin temporada 2026-27 en curso en la primera versión. | Solo lleva unos 25 partidos; mejor menos datos y todo perfecto. Se puede añadir al final. |
+| 2026-12-07 | Fuentes autoalojadas con Fontsource en lugar de cargarlas desde Google Fonts. | Más rápido, sin peticiones a terceros y sin parpadeo de tipografía. |
+| 2026-12-07 | Gráficos dibujados a mano en SVG, sin librería de gráficos. | Control total del estilo de cartel, menos peso y código fácil de explicar. |
+| 2026-12-07 | Los cálculos derivados (percentiles, % tiro real, zonas, conclusiones) se hacen en TypeScript con tests; Python solo descarga, limpia y valida. | La lógica que se ve en pantalla queda junto a la interfaz y probada con Vitest. |

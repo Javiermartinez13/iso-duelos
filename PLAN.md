@@ -93,8 +93,30 @@ Descargas reales hechas:
 - **B · Marcador / Acta** (`maquetas/b-marcador`): oscuro = marcador LED del pabellón (matriz de puntos ámbar); claro = acta oficial de papel con anotaciones a bolígrafo y hoja de tiros con O y X.
 - **C · Cartel de duelo** (`maquetas/c-cartel`): cartel de torneo callejero cruzado con cartel de boxeo «tale of the tape», risografía a dos tintas con sobreimpresión.
 
-### Diseño elegido
-_Pendiente de decidir al cerrar la Fase 1._
+### Diseño elegido (2026-12-07): **ISO** · dirección C «Cartel de duelo»
+Nombre: **ISO**, «El uno contra uno de la NBA» (una *iso* es la jugada de aislamiento uno contra uno).
+
+**Concepto:** cada comparación es un cartel que anuncia un duelo, impreso en risografía a dos tintas y pegado en una pared. Cada jugador tiene su tinta; donde se pisan sale una tercera por sobreimpresión. La tabla de medidas del boxeo («tale of the tape») hace de cara a cara. Fuera de las cabeceras de cartel, la página es tranquila: papel, tinta negra y las dos tintas solo en marcas de datos.
+
+**Paleta** (referencia: `maquetas/c-cartel/NOTAS.md`)
+
+| Papel | Claro («cartel de día») | Oscuro («cartel de noche») |
+|---|---|---|
+| Papel | `#ECEAE4` | `#151515` |
+| Papel de pegatina / pista | `#F7F6F2` | `#1F1F1D` |
+| Tinta de texto | `#1A1A1A` | `#EDE8DE` |
+| Tinta secundaria | `#47453F` | `#ABA69C` |
+| Tinta jugador A | `#FF5F1F` naranja flúor | `#F05A1E` |
+| Tinta jugador B | `#00897B` verde azulado | `#00A8A0` |
+| Sobreimpresión | `multiply` | `screen` |
+
+Las tintas de jugador solo van en marcas (campos, barras, celdas, líneas); el texto siempre en tinta de texto, para que el contraste AA no dependa de ellas. Jugador A siempre a la izquierda y B a la derecha; además de color, se distinguen por posición, letra, trama (maciza / semitono) y forma.
+
+**Tipografías** (OFL, autoalojadas con Fontsource): Big Shoulders Display 800/900 (nombres, titulares, etiquetas) · Alfa Slab One (VS, dorsales, cifras ganadoras, marca) · Familjen Grotesk 400-700 (texto, tablas, crónica).
+
+**Piezas que definen la identidad:** cabecera-cartel con bordes de tinta irregulares (`feTurbulence` + `feDisplacementMap`), corte diagonal con el VS encima; dorsales gigantes en semitono; tiras de pegatina con cinta; grano de papel muy sutil; pista impresa a una tinta con celdas de tiro en la tinta del jugador.
+
+**Mejoras pendientes vistas en la maqueta:** la tilde de «Ć» choca con «#15» en móvil; mapa por celdas en lugar de puntos sueltos; revisar contraste de la tinta secundaria en oscuro.
 
 ## 6. Código
 - Legible antes que ingenioso: funciones cortas, nombres claros, ramas if/else separadas en vez de lógica combinada.
@@ -124,12 +146,39 @@ Si una semana sobra cupo se adelanta trabajo; si falta, se para en un punto limp
 - [x] Construir las 3 maquetas del comparador con datos reales y capturas (escritorio/móvil × claro/oscuro). — 2026-11-16
 - [x] Revisar y criticar las capturas (director de arte). — 2026-11-16
 - [x] Proponer 3 nombres para la web (Mano a Mano, La Mesa, Reverso). — 2026-11-16
-- [~] Elegir nombre, dirección y cambios de producto (comparativa hecha 2026-11-16; falta la decisión).
-- [ ] Apuntar la decisión en `DECISIONES.md` y en «Diseño elegido».
+- [x] Elegir nombre (ISO), dirección (C, cartel de duelo) y cambios de producto. — 2026-12-07
+- [x] Apuntar la decisión en `DECISIONES.md` y en «Diseño elegido». — 2026-12-07
 
 ### Fase 2 — Plan
-- [ ] Detallar en este documento las tareas de las fases 3-6 según el diseño elegido.
-- [ ] Fijar las reglas de diseño concretas (variables de color, tipografías, componentes).
+- [x] Detallar en este documento las tareas de las fases 3-6 según el diseño elegido. — 2026-12-07
+- [x] Fijar las reglas de diseño concretas (variables de color, tipografías, componentes). — 2026-12-07
+
+#### Estructura del repositorio
+```
+scripts/                 Python: descarga, limpieza y validación de datos
+  descargar.py           punto de entrada (python scripts/descargar.py)
+  nba/                   módulos pequeños: cliente, limpieza, validacion, exportar
+  tests/                 pytest
+public/datos/            JSON generados (se suben al repo)
+  indice.json            ~150 jugadores: id, slug, nombre, equipo, dorsal, posición, medias
+  jugadores/<slug>.json  ficha, medias, partido a partido y tiros compactos
+public/404.html          redirección para rutas profundas en GitHub Pages
+src/
+  datos/                 tipos y carga de los JSON
+  calculos/              lógica pura con tests (percentiles, tiro real, zonas, celdas, conclusiones)
+  componentes/           piezas de interfaz (Pista, MapaTiros, BarrasCaraACara, Radar, ...)
+  paginas/               Inicio, Jugador, Comparar, Acerca, NoEncontrada
+  estilos/               variables de tema, tipografía, utilidades
+.github/workflows/       despliegue a GitHub Pages
+```
+
+#### Formato de datos
+- `indice.json`: lista ligera para el buscador, las comparaciones destacadas y los percentiles.
+- `jugadores/<slug>.json`: `ficha` (dorsal, posición, altura en m, edad, país, equipo), `medias` (por partido), `partidos` (fecha, rival, local/visitante, resultado, MIN, PTS, REB, AST), `tiros` como lista compacta `[x, y, anotado, zona, tipo]` en décimas de pie con el aro en (0,0).
+- Slugs sin tildes y únicos (`nikola-jokic`); el slug es la URL.
+
+#### Rutas
+`/` inicio · `/jugador/:slug` · `/comparar/:slugA/:slugB` · `/acerca` · cualquier otra → 404. `BrowserRouter` con `basename` = ruta base del repositorio; `public/404.html` guarda la ruta pedida y redirige a `index.html`, que la restaura.
 
 ### Fase 3 — Datos
 - [ ] `scripts/descargar.py`: top ~150 por minutos 2025-26, ficha, medias, partido a partido y tiros; pausas entre peticiones; reintentos.
@@ -137,13 +186,13 @@ Si una semana sobra cupo se adelanta trabajo; si falta, se para en un punto limp
 - [ ] Validación: ningún jugador sin datos, sin valores absurdos (porcentajes 0-100, minutos coherentes, coordenadas dentro de la pista).
 - [ ] Formato de los JSON pensado para cargar rápido (índice ligero + un fichero por jugador; tiros compactos).
 - [ ] Tests de la limpieza y validación (pytest).
-- [ ] Decidir si se incluye 2026-27 (solo si es fácil y fiable).
+- [x] Decidir si se incluye 2026-27: no en la primera versión (ver `DECISIONES.md`). — 2026-12-07
 
 ### Fase 4 — Web (empezando por el comparador; 2 rondas de crítica por pantalla)
 - [ ] Proyecto Vite + React + TypeScript, linter, tests (Vitest), enrutado compatible con GitHub Pages y ruta base.
-- [ ] Sistema de diseño: tokens claro/oscuro, tipografías, selector de tema con memoria.
+- [ ] Sistema de diseño: variables claro/oscuro, tipografías autoalojadas, selector de tema con memoria (URL `?tema=` > elección guardada > preferencia del sistema).
 - [ ] Lógica de cálculo con tests: medias, porcentajes, percentiles, conclusiones automáticas.
-- [ ] Componente pista SVG (medidas reglamentarias) + mapa de tiros con filtros.
+- [ ] Componente pista SVG (medidas reglamentarias) + mapa de tiros por celdas (por defecto) o tiro a tiro, con filtros por tipo de tiro y acierto/fallo.
 - [ ] Comparador: cabecera de duelo, barras enfrentadas, radar, mapas, conclusiones, URL compartible.
 - [ ] Ficha de jugador: datos, medias, evolución partido a partido con selector, mapa de tiros con filtros.
 - [ ] Inicio: buscador con autocompletado, comparaciones destacadas, resumen.
