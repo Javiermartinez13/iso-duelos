@@ -1,6 +1,6 @@
 import { useEffect, type CSSProperties } from 'react'
 import { Link, useNavigate } from 'react-router'
-import type { Indice } from '../datos/tipos'
+import type { Indice, Medias } from '../datos/tipos'
 import { useIndice } from '../datos/useDatos'
 import { formatearNumero } from '../calculos/formato'
 import { lider } from '../calculos/lideres'
@@ -26,14 +26,23 @@ const GIROS = [-1.8, 1.2, -0.8, 1.6, -1.2, 0.9]
 function Pared({ indice }: { indice: Indice }) {
   const navegar = useNavigate()
   const jugadores = indice.jugadores
-  const nombre = (slug: string) => jugadores.find((j) => j.slug === slug)
-  const destacados = DUELOS_DESTACADOS.filter((d) => nombre(d.a) && nombre(d.b))
-  const lideres = [
-    { titulo: 'Más puntos', jugador: lider(jugadores, (m) => m.pts), valor: (j: typeof jugadores[0]) => j.medias.pts },
-    { titulo: 'Más rebotes', jugador: lider(jugadores, (m) => m.reb), valor: (j: typeof jugadores[0]) => j.medias.reb },
-    { titulo: 'Más asistencias', jugador: lider(jugadores, (m) => m.ast), valor: (j: typeof jugadores[0]) => j.medias.ast },
-    { titulo: 'Más tapones', jugador: lider(jugadores, (m) => m.tap), valor: (j: typeof jugadores[0]) => j.medias.tap },
+  const porSlug = new Map(jugadores.map((jugador) => [jugador.slug, jugador]))
+  // Solo los duelos cuyos dos jugadores están en los datos, ya resueltos.
+  const destacados = DUELOS_DESTACADOS.flatMap((duelo) => {
+    const a = porSlug.get(duelo.a)
+    const b = porSlug.get(duelo.b)
+    return a && b ? [{ ...duelo, jugadorA: a, jugadorB: b }] : []
+  })
+  const categorias = [
+    { titulo: 'Más puntos', valor: (m: Medias) => m.pts },
+    { titulo: 'Más rebotes', valor: (m: Medias) => m.reb },
+    { titulo: 'Más asistencias', valor: (m: Medias) => m.ast },
+    { titulo: 'Más tapones', valor: (m: Medias) => m.tap },
   ]
+  const lideres = categorias.flatMap((categoria) => {
+    const jugador = lider(jugadores, categoria.valor)
+    return jugador ? [{ ...categoria, jugador }] : []
+  })
 
   return (
     <div className="inicio">
@@ -73,8 +82,8 @@ function Pared({ indice }: { indice: Indice }) {
         <p className="nota">Duelos listos para abrir con un clic.</p>
         <ul className="carteles">
           {destacados.map((duelo, i) => {
-            const a = nombre(duelo.a)!
-            const b = nombre(duelo.b)!
+            const a = duelo.jugadorA
+            const b = duelo.jugadorB
             return (
               <li key={`${duelo.a}-${duelo.b}`} style={{ '--giro': `${GIROS[i % GIROS.length]}deg` } as CSSProperties}>
                 <Link to={`/comparar/${duelo.a}/${duelo.b}`} className="cartelito">
@@ -101,7 +110,7 @@ function Pared({ indice }: { indice: Indice }) {
           {lideres.map((fila) => (
             <li key={fila.titulo}>
               <span className="lider-titulo">{fila.titulo}</span>
-              <span className="lider-cifra">{formatearNumero(fila.valor(fila.jugador))}</span>
+              <span className="lider-cifra">{formatearNumero(fila.valor(fila.jugador.medias))}</span>
               <Link to={`/jugador/${fila.jugador.slug}`} className="lider-nombre">
                 {fila.jugador.nombre}
               </Link>

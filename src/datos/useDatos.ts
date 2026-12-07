@@ -17,6 +17,12 @@ function useCarga<T>(clave: string, cargar: () => Promise<T>): Estado<T> {
     ultimaCarga.current = cargar
   })
 
+  // Al reintentar se borra el error para que se vea «cargando» mientras llega la respuesta.
+  function reintentar() {
+    setResultado(null)
+    setIntento((n) => n + 1)
+  }
+
   useEffect(() => {
     let vigente = true
     ultimaCarga.current().then(
@@ -28,7 +34,7 @@ function useCarga<T>(clave: string, cargar: () => Promise<T>): Estado<T> {
         if (error instanceof JugadorNoEncontrado) {
           setResultado({ clave, estado: { tipo: 'no-encontrado' } })
         } else {
-          setResultado({ clave, estado: { tipo: 'error', reintentar: () => setIntento((n) => n + 1) } })
+          setResultado({ clave, estado: { tipo: 'error', reintentar } })
         }
       },
     )

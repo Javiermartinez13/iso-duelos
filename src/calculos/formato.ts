@@ -19,3 +19,9 @@ export function formatearFecha(fechaIso: string): string {
   const fecha = new Date(`${fechaIso}T12:00:00`)
   return fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }).replace('.', '')
 }
+
+/** '2026-04-12' -> '12 de abril de 2026'. */
+export function formatearFechaLarga(fechaIso: string): string {
+  const fecha = new Date(`${fechaIso}T12:00:00`)
+  return fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })
+}

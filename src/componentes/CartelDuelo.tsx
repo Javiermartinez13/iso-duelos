@@ -46,7 +46,10 @@ export function CartelDuelo({ a, b, temporada }: Props) {
       espera = window.setTimeout(recomponer, 100)
     }
     window.addEventListener('resize', alCambiarTamano)
-    return () => window.removeEventListener('resize', alCambiarTamano)
+    return () => {
+      window.removeEventListener('resize', alCambiarTamano)
+      window.clearTimeout(espera)
+    }
   }, [recomponer, a.slug, b.slug])
 
   return (

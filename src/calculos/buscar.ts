@@ -7,7 +7,7 @@ const MAXIMO_RESULTADOS = 8
 
 /** Quita tildes y pasa a minúsculas: «Jokić» y «jokic» deben coincidir. */
 export function normalizar(texto: string): string {
-  return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
+  return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
 }
 
 /**

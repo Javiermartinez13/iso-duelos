@@ -30,6 +30,9 @@ export function Tendencia({ a, b }: { a: Jugador; b: Jugador }) {
 
 function MiniGrafico({ jugador, lado, techo }: { jugador: Jugador; lado: Lado; techo: number }) {
   const partidos = jugador.partidos.slice(-PARTIDOS)
+  if (partidos.length === 0) {
+    return null
+  }
   const media = partidos.reduce((suma, p) => suma + p.pts, 0) / partidos.length
   const x = (indice: number) => IZQUIERDA + (indice * (ANCHO - IZQUIERDA - DERECHA)) / (PARTIDOS - 1)
   const y = (valor: number) => ARRIBA + (ALTO - ARRIBA - ABAJO) * (1 - valor / techo)
@@ -40,7 +43,7 @@ function MiniGrafico({ jugador, lado, techo }: { jugador: Jugador; lado: Lado; t
         {jugador.ficha.apellido}
         <span>media de {formatearNumero(media)} (línea punteada)</span>
       </h3>
-      <svg className="mini-grafico" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="group" aria-label={`Puntos de ${jugador.ficha.nombre} en sus ${partidos.length} últimos partidos: ${partidos.map((p) => p.pts).join(', ')}. Media ${formatearNumero(media)}.`}>
+      <svg className="mini-grafico" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label={`Puntos de ${jugador.ficha.nombre} en sus ${partidos.length} últimos partidos: ${partidos.map((p) => p.pts).join(', ')}. Media ${formatearNumero(media)}.`}>
         {[0, techo / 2, techo].map((valor) => (
           <g key={valor}>
             <line className={valor === 0 ? 'base' : 'guia'} x1={IZQUIERDA} x2={ANCHO - DERECHA} y1={y(valor)} y2={y(valor)} />
@@ -60,13 +63,10 @@ function MiniGrafico({ jugador, lado, techo }: { jugador: Jugador; lado: Lado; t
             )}
             <circle
               className="diana"
-                role="img"
               cx={x(indice)}
               cy={y(partido.pts)}
               r="13"
-              tabIndex={0}
               data-tip={`${jugador.ficha.apellido}: ${partido.pts} puntos\n${formatearFecha(partido.fecha)} ${partido.local ? 'contra' : 'en casa de'} ${partido.rival}`}
-              aria-label={`${formatearFecha(partido.fecha)}, ${partido.pts} puntos ${partido.local ? 'contra' : 'en casa de'} ${partido.rival}`}
             />
           </g>
         ))}

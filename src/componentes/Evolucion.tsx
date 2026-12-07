@@ -18,6 +18,13 @@ const FORMATO_MOVIL = { ancho: 360, alto: 260, izquierda: 34, derecha: 6, arriba
 
 /** Partido a partido de toda la temporada: una barra por partido y la media como referencia. */
 export function Evolucion({ partidos, apellido }: { partidos: Partido[]; apellido: string }) {
+  if (partidos.length === 0) {
+    return null
+  }
+  return <GraficoEvolucion partidos={partidos} apellido={apellido} />
+}
+
+function GraficoEvolucion({ partidos, apellido }: { partidos: Partido[]; apellido: string }) {
   const [estadistica, setEstadistica] = useState<Estadistica>('pts')
   const [referencia, visto] = useVisto<HTMLElement>()
   const formato = useEsMovil() ? FORMATO_MOVIL : FORMATO_ESCRITORIO
@@ -52,7 +59,7 @@ export function Evolucion({ partidos, apellido }: { partidos: Partido[]; apellid
           ))}
         </div>
       </div>
-      <svg className="grafico-evolucion" style={{ fontSize: formato.texto }} viewBox={`0 0 ${ANCHO} ${ALTO}`} role="group" aria-label={`${opcion.nombre} de ${apellido} partido a partido. Media ${formatearNumero(media)}, máximo ${maximo}.`}>
+      <svg className="grafico-evolucion" style={{ fontSize: formato.texto }} viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label={`${opcion.nombre} de ${apellido} partido a partido. Media ${formatearNumero(media)}, máximo ${maximo}.`}>
         {marcas.map((valor) => (
           <g key={valor}>
             <line className={valor === 0 ? 'base' : 'guia'} x1={IZQUIERDA} x2={ANCHO - DERECHA} y1={y(valor)} y2={y(valor)} />
@@ -77,14 +84,11 @@ export function Evolucion({ partidos, apellido }: { partidos: Partido[]; apellid
               />
               <rect
                 className="zona-activa"
-                role="img"
                 x={x}
                 y={ARRIBA}
                 width={anchoHueco}
                 height={ALTO - ARRIBA - ABAJO}
-                tabIndex={0}
                 data-tip={`${formatearFecha(partido.fecha)} · ${partido.local ? 'contra' : 'en casa de'} ${partido.rival}\n${valor} ${opcion.unidad} · ${partido.victoria ? 'victoria' : 'derrota'}`}
-                aria-label={`${formatearFecha(partido.fecha)}, ${partido.local ? 'contra' : 'en casa de'} ${partido.rival}: ${valor} ${opcion.unidad}, ${partido.victoria ? 'victoria' : 'derrota'}`}
               />
             </g>
           )
@@ -97,6 +101,32 @@ export function Evolucion({ partidos, apellido }: { partidos: Partido[]; apellid
           {formatearFecha(partidos[partidos.length - 1].fecha)}
         </text>
       </svg>
+      {/* El gráfico se recorre con el ratón; con teclado o lector de pantalla, esta tabla tiene lo mismo. */}
+      <table className="solo-lector">
+        <caption>
+          {opcion.nombre} de {apellido} partido a partido
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Rival</th>
+            <th scope="col">{opcion.nombre}</th>
+            <th scope="col">Resultado</th>
+          </tr>
+        </thead>
+        <tbody>
+          {partidos.map((partido) => (
+            <tr key={partido.fecha}>
+              <td>{formatearFecha(partido.fecha)}</td>
+              <td>
+                {partido.local ? 'contra' : 'en casa de'} {partido.rival}
+              </td>
+              <td>{partido[estadistica]}</td>
+              <td>{partido.victoria ? 'victoria' : 'derrota'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       <ul className="leyenda leyenda-evolucion">
         <li>
           <svg width="14" height="18" aria-hidden="true"><rect width="14" height="18" style={{ fill: 'var(--a)' }} /></svg>

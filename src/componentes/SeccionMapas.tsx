@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import type { Jugador } from '../datos/tipos'
-import { formatearNumero, formatearPorcentaje } from '../calculos/formato'
-import { NOMBRE_ZONA, resumenPorZona } from '../calculos/zonas'
+import { formatearPorcentaje } from '../calculos/formato'
 import { MapaTiros, type Lado, type Vista } from './MapaTiros'
 import { MarcaAnotado, MarcaIntento } from './Marcas'
+import { TablaZonas } from './TablaZonas'
 
 /** Los dos mapas de tiros lado a lado, con el desglose por zonas debajo de cada uno. */
 export function SeccionMapas({ a, b }: { a: Jugador; b: Jugador }) {
@@ -60,14 +60,13 @@ interface PropsPista {
 function PistaJugador({ jugador, rival, lado, vista }: PropsPista) {
   const anotados = jugador.tiros.filter((t) => t[2] === 1).length
   const total = jugador.tiros.length
-  const zonas = resumenPorZona(jugador.tiros, jugador.medias.pj)
-  const zonasRival = resumenPorZona(rival.tiros, rival.medias.pj)
+  const acierto = total === 0 ? 0 : (anotados / total) * 100
   return (
     <figure className="pista">
       <figcaption>
         <b>{jugador.ficha.apellido}</b>
         <span>
-          <strong>{anotados}</strong> anotados de {total} ({formatearPorcentaje((anotados / total) * 100)})
+          <strong>{anotados}</strong> anotados de {total} ({formatearPorcentaje(acierto)})
         </span>
       </figcaption>
       <MapaTiros
@@ -77,32 +76,7 @@ function PistaJugador({ jugador, rival, lado, vista }: PropsPista) {
         titulo={`Mapa de tiros de ${jugador.ficha.nombre}`}
         descripcion={`${total} tiros de campo, ${anotados} anotados. El desglose por zonas está en la tabla siguiente.`}
       />
-      <table className="zonas">
-        <caption className="solo-lector">Tiros por zona de {jugador.ficha.nombre}</caption>
-        <thead>
-          <tr>
-            <th scope="col">Zona</th>
-            <th scope="col">Por partido</th>
-            <th scope="col">Anotados</th>
-            <th scope="col">Acierto</th>
-          </tr>
-        </thead>
-        <tbody>
-          {zonas.map((zona, indice) => {
-            const tiraMasQueElRival = zona.porPartido > zonasRival[indice].porPartido
-            return (
-              <tr key={zona.zona}>
-                <th scope="row">{NOMBRE_ZONA[zona.zona]}</th>
-                <td className={tiraMasQueElRival ? 'destaca' : ''}>{formatearNumero(zona.porPartido)}</td>
-                <td>
-                  {zona.anotados} de {zona.intentos}
-                </td>
-                <td>{formatearPorcentaje(zona.pct)}</td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
+      <TablaZonas nombre={jugador.ficha.nombre} tiros={jugador.tiros} partidos={jugador.medias.pj} rival={{ tiros: rival.tiros, partidos: rival.medias.pj }} />
     </figure>
   )
 }

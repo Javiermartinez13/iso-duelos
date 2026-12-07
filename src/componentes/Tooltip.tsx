@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 interface Estado {
   texto: string
@@ -52,8 +52,8 @@ export function Tooltip() {
     }
   }, [])
 
-  // Recoloca la caja para que no se salga de la pantalla.
-  useEffect(() => {
+  // Recoloca la caja antes de pintar, para que no se vea un instante en la posición anterior.
+  useLayoutEffect(() => {
     const elemento = caja.current
     if (elemento === null || estado === null) return
     const medida = elemento.getBoundingClientRect()

@@ -20,12 +20,17 @@ export function CambioDeCampo() {
       if (tecleado === CLAVE) {
         document.documentElement.classList.toggle('campo-cambiado')
         setAviso(true)
-        window.setTimeout(() => setAviso(false), 2600)
       }
     }
     document.addEventListener('keydown', alTeclear)
     return () => document.removeEventListener('keydown', alTeclear)
   }, [])
+
+  useEffect(() => {
+    if (!aviso) return
+    const espera = window.setTimeout(() => setAviso(false), 2600)
+    return () => window.clearTimeout(espera)
+  }, [aviso])
 
   return (
     <div className={aviso ? 'aviso-descanso visible' : 'aviso-descanso'} role="status" aria-live="polite">

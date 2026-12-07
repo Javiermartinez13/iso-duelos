@@ -22,7 +22,9 @@ export function Buscador({ jugadores, etiqueta, marcador = 'Escribe un nombre o 
   const [abierto, setAbierto] = useState(false)
   const candidatos = jugadores.filter((j) => j.slug !== excluir)
   const resultados = buscarJugadores(texto, candidatos)
-  const mostrarLista = abierto && texto.trim() !== ''
+  const hayTexto = abierto && texto.trim() !== ''
+  const mostrarLista = hayTexto && resultados.length > 0
+  const sinResultados = hayTexto && resultados.length === 0
 
   function elegir(jugador: JugadorResumen) {
     setTexto('')
@@ -34,7 +36,8 @@ export function Buscador({ jugadores, etiqueta, marcador = 'Escribe un nombre o 
     if (evento.key === 'ArrowDown') {
       evento.preventDefault()
       setAbierto(true)
-      setActivo((actual) => Math.min(actual + 1, resultados.length - 1))
+      // Sin resultados no hay ninguna opción que activar.
+      setActivo((actual) => Math.max(0, Math.min(actual + 1, resultados.length - 1)))
     } else if (evento.key === 'ArrowUp') {
       evento.preventDefault()
       setActivo((actual) => Math.max(actual - 1, 0))
@@ -72,7 +75,6 @@ export function Buscador({ jugadores, etiqueta, marcador = 'Escribe un nombre o 
         onFocus={() => setAbierto(true)}
       />
       <ul id={`${id}-lista`} role="listbox" className="opciones" hidden={!mostrarLista}>
-        {resultados.length === 0 && <li className="sin-resultados">Ningún jugador coincide con «{texto}».</li>}
         {resultados.map((jugador, indice) => (
           <li
             key={jugador.slug}
@@ -95,6 +97,9 @@ export function Buscador({ jugadores, etiqueta, marcador = 'Escribe un nombre o 
           </li>
         ))}
       </ul>
+      <p className="sin-resultados" role="status" hidden={!sinResultados}>
+        {sinResultados ? `Ningún jugador coincide con «${texto}».` : ''}
+      </p>
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Medias, Tiro } from '../datos/tipos'
-import { formatearFecha, formatearNumero, formatearPorcentaje } from './formato'
+import { formatearFecha, formatearFechaLarga, formatearNumero, formatearPorcentaje } from './formato'
 import { tiroReal } from './tiroReal'
 import { percentil, perfilPercentiles, puesto } from './percentiles'
 import { resumenPorZona } from './zonas'
@@ -21,6 +21,9 @@ describe('formato español', () => {
   })
   it('permite cero decimales', () => {
     expect(formatearNumero(1321, 0)).toBe('1321')
+  })
+  it('fecha larga en español', () => {
+    expect(formatearFechaLarga('2026-04-12')).toBe('12 de abril de 2026')
   })
   it('fecha corta en español', () => {
     expect(formatearFecha('2026-04-10')).toBe('10 abr')

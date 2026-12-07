@@ -81,8 +81,14 @@ function BajoCartel({ indice, a, b }: { indice: Indice; a: Jugador; b: Jugador }
       window.prompt('Copia el enlace del duelo:', location.href)
     }
     setCopiado(true)
-    window.setTimeout(() => setCopiado(false), 2200)
   }
+
+  // El aviso de «Enlace copiado» se quita solo; si se sale de la página antes, se cancela.
+  useEffect(() => {
+    if (!copiado) return
+    const espera = window.setTimeout(() => setCopiado(false), 2200)
+    return () => window.clearTimeout(espera)
+  }, [copiado])
 
   return (
     <>

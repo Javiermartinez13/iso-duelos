@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { Jugador } from '../datos/tipos'
 import { filtrarTiros, type Resultado, type TipoDeTiro } from '../calculos/filtros'
 import { formatearNumero, formatearPorcentaje } from '../calculos/formato'
-import { NOMBRE_ZONA, resumenPorZona } from '../calculos/zonas'
 import { MapaTiros, type Vista } from './MapaTiros'
 import { MarcaAnotado, MarcaIntento } from './Marcas'
+import { TablaZonas } from './TablaZonas'
 
 const TIPOS: { clave: TipoDeTiro; nombre: string }[] = [
   { clave: 'todos', nombre: 'Todos' },
@@ -24,9 +24,9 @@ export function MapaConFiltros({ jugador }: { jugador: Jugador }) {
   const [tipo, setTipo] = useState<TipoDeTiro>('todos')
   const [resultado, setResultado] = useState<Resultado>('todos')
   const [vista, setVista] = useState<Vista>('celdas')
-  const filtrados = filtrarTiros(jugador.tiros, tipo, resultado)
+  // Memorizado: el mapa solo se redibuja cuando cambian los filtros.
+  const filtrados = useMemo(() => filtrarTiros(jugador.tiros, tipo, resultado), [jugador.tiros, tipo, resultado])
   const anotados = filtrados.filter((t) => t[2] === 1).length
-  const zonas = resumenPorZona(jugador.tiros, jugador.medias.pj)
 
   return (
     <section className="mapa-ficha" aria-labelledby="titulo-mapa" data-captura="mapas">
@@ -74,29 +74,7 @@ export function MapaConFiltros({ jugador }: { jugador: Jugador }) {
             />
           )}
         </figure>
-        <table className="zonas">
-          <caption className="solo-lector">Tiros por zona de {jugador.ficha.nombre}</caption>
-          <thead>
-            <tr>
-              <th scope="col">Zona</th>
-              <th scope="col">Por partido</th>
-              <th scope="col">Anotados</th>
-              <th scope="col">Acierto</th>
-            </tr>
-          </thead>
-          <tbody>
-            {zonas.map((zona) => (
-              <tr key={zona.zona}>
-                <th scope="row">{NOMBRE_ZONA[zona.zona]}</th>
-                <td>{formatearNumero(zona.porPartido)}</td>
-                <td>
-                  {zona.anotados} de {zona.intentos}
-                </td>
-                <td>{formatearPorcentaje(zona.pct)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <TablaZonas nombre={jugador.ficha.nombre} tiros={jugador.tiros} partidos={jugador.medias.pj} />
       </div>
     </section>
   )

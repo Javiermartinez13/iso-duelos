@@ -3,6 +3,9 @@ import { useEffect } from 'react'
 import { BotonTema } from './BotonTema'
 import { CambioDeCampo } from './CambioDeCampo'
 import { DefinicionesSvg } from './DefinicionesSvg'
+import { LimiteDeError } from './LimiteDeError'
+import { useIndice } from '../datos/useDatos'
+import { formatearFechaLarga } from '../calculos/formato'
 import { Tooltip } from './Tooltip'
 import './marco.css'
 
@@ -45,7 +48,10 @@ export function Marco() {
           </div>
         </nav>
         <main id="contenido" tabIndex={-1}>
-          <Outlet />
+          {/* La clave reinicia la red de seguridad al cambiar de página. */}
+          <LimiteDeError key={pathname}>
+            <Outlet />
+          </LimiteDeError>
         </main>
         <footer className="pie">
           <div className="imprenta">
@@ -53,14 +59,28 @@ export function Marco() {
               ISO
             </span>
             <p>
-              Proyecto personal sin relación con la NBA ni con sus equipos. Datos: stats.nba.com, temporada
-              regular 2025-26. Sin logos ni fotos: solo iniciales, dorsales y tinta.
+              Proyecto personal sin relación con la NBA ni con sus equipos. <TextoDatos /> Sin logos ni fotos:
+              solo iniciales, dorsales y tinta.
             </p>
           </div>
         </footer>
       </div>
       <Tooltip />
       <CambioDeCampo />
+    </>
+  )
+}
+
+/** «Datos: stats.nba.com, temporada regular 2025-26, actualizados el 12 de abril de 2026.» */
+function TextoDatos() {
+  const indice = useIndice()
+  if (indice.tipo !== 'listo') {
+    return <>Datos: stats.nba.com.</>
+  }
+  return (
+    <>
+      Datos: stats.nba.com, temporada regular {indice.datos.temporada}, actualizados el{' '}
+      {formatearFechaLarga(indice.datos.actualizado)}.
     </>
   )
 }
