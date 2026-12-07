@@ -1,0 +1,261 @@
+.inicio {
+  display: grid;
+  gap: 110px;
+  padding: 20px 0 40px;
+}
+
+/* Entrada: la marca gigante se sale de su columna y la definición se apoya en ella. */
+.entrada {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas: 'marca definicion' 'marca buscador';
+  gap: 24px 48px;
+  align-items: end;
+}
+
+.marca-gigante {
+  grid-area: marca;
+  margin: 0 0 -0.08em -0.04em;
+  font: 400 clamp(180px, 31vw, 470px) / 0.8 var(--f-cifra);
+  letter-spacing: -0.04em;
+  color: var(--tinta);
+  text-shadow: 0.035em 0.02em 0 var(--a), -0.02em -0.015em 0 var(--b);
+}
+
+.definicion {
+  grid-area: definicion;
+  border-top: 3px solid var(--tinta);
+  padding-top: 16px;
+  max-width: 46ch;
+  font-size: 19px;
+}
+
+.definicion p {
+  margin: 0 0 12px;
+}
+
+.definicion .voz {
+  font: 900 38px/1 var(--f-cartel);
+}
+
+.definicion .voz b {
+  font-weight: 900;
+}
+
+.definicion .voz i {
+  font: italic 500 20px var(--f-texto);
+  color: var(--tinta-2);
+}
+
+.definicion .que-es {
+  color: var(--tinta-2);
+  font-size: 17px;
+}
+
+.buscador-portada {
+  grid-area: buscador;
+  max-width: 520px;
+}
+
+/* La pared de carteles */
+.carteles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px 32px;
+}
+
+.carteles li {
+  transform: rotate(var(--giro));
+}
+
+/* El primero es el cartel principal de la pared: ocupa el doble. */
+.carteles li:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.carteles li:first-child .cartelito {
+  height: 100%;
+  padding: 32px 32px 24px;
+  align-content: space-between;
+}
+
+.carteles li:first-child .cartelito-a,
+.carteles li:first-child .cartelito-b {
+  font-size: clamp(64px, 7vw, 104px);
+}
+
+.carteles li:first-child .cartelito-vs {
+  font-size: 64px;
+}
+
+.cartelito {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  text-decoration: none;
+  color: var(--sobre-campo);
+  border: 3px solid var(--tinta);
+  box-shadow: 6px 6px 0 var(--tinta);
+  background: linear-gradient(170deg, var(--a) 0 48%, var(--b) 48% 100%);
+  padding: 20px 20px 16px;
+  min-height: 220px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.cartelito::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 70px;
+  height: 20px;
+  background: color-mix(in srgb, var(--tinta-2) 38%, transparent);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.cartelito:hover {
+  transform: translate(-3px, -3px) rotate(0.6deg);
+  box-shadow: 10px 10px 0 var(--tinta);
+}
+
+.cartelito-a,
+.cartelito-b {
+  font: 900 46px/0.9 var(--f-cartel);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.cartelito-b {
+  text-align: right;
+}
+
+.cartelito-vs {
+  font: 400 34px/1 var(--f-cifra);
+  color: #ecebe4;
+  text-shadow: 3px 3px 0 #1a1a1a;
+  justify-self: center;
+  transform: rotate(-7deg);
+  margin: 4px 0;
+}
+
+.cartelito-titular {
+  margin-top: 14px;
+  justify-self: start;
+  background: var(--papel-2);
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+  padding: 4px 10px;
+  font: 800 15px/1 var(--f-cartel);
+  text-transform: uppercase;
+}
+
+/* Líderes */
+.tira-lideres {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 3px solid var(--tinta);
+  border-bottom: 3px solid var(--tinta);
+}
+
+.tira-lideres li {
+  display: grid;
+  gap: 6px;
+  padding: 20px 20px 22px 0;
+}
+
+.tira-lideres li + li {
+  padding-left: 20px;
+  border-left: 2px solid var(--tinta);
+}
+
+.lider-titulo {
+  font: 800 18px/1 var(--f-cartel);
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+
+.lider-cifra {
+  font: 400 78px/0.9 var(--f-cifra);
+  text-shadow: 4px 3px 0 var(--sombra-reg);
+}
+
+.lider-nombre {
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.lider-nombre:hover {
+  text-decoration-color: var(--a);
+}
+
+@media (max-width: 1100px) {
+  .carteles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .carteles li:first-child {
+    grid-row: auto;
+  }
+
+  .tira-lideres {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tira-lideres li:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .tira-lideres li:nth-child(n + 3) {
+    border-top: 2px solid var(--tinta);
+  }
+}
+
+@media (max-width: 760px) {
+  .inicio {
+    gap: 72px;
+  }
+
+  .entrada {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'marca' 'definicion' 'buscador';
+  }
+
+  .marca-gigante {
+    font-size: 46vw;
+  }
+
+  .definicion {
+    font-size: 17px;
+  }
+
+  .carteles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .carteles li:first-child {
+    grid-column: auto;
+  }
+
+  .carteles li:first-child .cartelito-a,
+  .carteles li:first-child .cartelito-b {
+    font-size: 48px;
+  }
+
+  .cartelito-a,
+  .cartelito-b {
+    font-size: 40px;
+  }
+
+  .lider-cifra {
+    font-size: 54px;
+  }
+}
