@@ -1,5 +1,5 @@
 // Capturas de una maqueta HTML con el Chrome del sistema (sin descargar navegadores).
-// Uso: node captura.mjs <ruta-al-html> <carpeta-salida> [--solo=escritorio-claro,movil-claro] [--animado]
+// Uso: node captura.mjs <ruta-al-html o http://...> <carpeta-salida> [--solo=escritorio-claro,movil-claro] [--animado]
 // Genera, por cada combinación de tamaño y tema:
 //   <combo>-pliegue.png  (lo que se ve sin hacer scroll)
 //   <combo>-completa.png (página entera)
@@ -44,7 +44,8 @@ for (const [nombreTamano, tamano] of Object.entries(TAMANOS)) {
     const errores = []
     pagina.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()) })
     pagina.on('pageerror', (e) => errores.push(String(e)))
-    const url = pathToFileURL(path.resolve(rutaHtml)).href + `?tema=${tema}`
+    const base = /^https?:/.test(rutaHtml) ? rutaHtml : pathToFileURL(path.resolve(rutaHtml)).href
+    const url = base + (base.includes('?') ? '&' : '?') + `tema=${tema}`
     await pagina.goto(url, { waitUntil: 'networkidle' })
     await pagina.evaluate(() => document.fonts.ready)
     await pagina.waitForTimeout(animado ? 3500 : 600)

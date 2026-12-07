@@ -252,9 +252,12 @@
   }
 }
 
-/* Radar */
+/* Radar: acompaña al lector mientras baja por el cara a cara. */
 .radar {
   grid-column: 8 / 13;
+  align-self: start;
+  position: sticky;
+  top: 24px;
 }
 
 .leyenda-radar {
@@ -299,7 +302,7 @@
 
 .grafico-radar .perfil-a {
   fill: var(--a);
-  fill-opacity: 0.9;
+  fill-opacity: 0.5;
   stroke: var(--a);
   stroke-width: 3;
 }
@@ -629,6 +632,10 @@
   .cronica,
   .tendencia {
     grid-column: 1 / 13;
+  }
+
+  .radar {
+    position: static;
   }
 
   .grafico-radar {

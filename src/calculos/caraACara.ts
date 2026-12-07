@@ -30,7 +30,7 @@ const METRICAS: Metrica[] = [
   { clave: 'ast', nombre: 'Asistencias', detalle: 'por partido', valor: (m) => m.ast, esPorcentaje: false, menosEsMejor: false },
   { clave: 'rob', nombre: 'Robos', detalle: 'por partido', valor: (m) => m.rob, esPorcentaje: false, menosEsMejor: false },
   { clave: 'tap', nombre: 'Tapones', detalle: 'por partido', valor: (m) => m.tap, esPorcentaje: false, menosEsMejor: false },
-  { clave: 'per', nombre: 'Pérdidas', detalle: 'por partido, menos es mejor', valor: (m) => m.per, esPorcentaje: false, menosEsMejor: true },
+  { clave: 'per', nombre: 'Pérdidas', detalle: 'menos es mejor', valor: (m) => m.per, esPorcentaje: false, menosEsMejor: true },
   { clave: 'ts', nombre: 'Tiro real', detalle: '% TS', valor: tiroReal, esPorcentaje: true, menosEsMejor: false },
   { clave: 'tc_pct', nombre: 'Tiros de campo', detalle: '% de acierto', valor: (m) => m.tc_pct, esPorcentaje: true, menosEsMejor: false },
   { clave: 't3_pct', nombre: 'Triples', detalle: '% de acierto', valor: (m) => m.t3_pct, esPorcentaje: true, menosEsMejor: false },

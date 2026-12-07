@@ -101,6 +101,12 @@
   font-size: 140px;
 }
 
+/* Hueco para las tildes de las mayúsculas (Ć, É): con un interlineado tan
+   apretado chocarían con la línea del nombre de pila. */
+.linea.pila + .linea.ajustada {
+  padding-top: 0.13em;
+}
+
 .dorsal-chico {
   display: none;
   font: 400 0.7em/1 var(--f-cifra);
@@ -247,8 +253,7 @@
 
   .linea.pila {
     font-size: 40px;
-    /* Aire extra para que las tildes del apellido (Ć) no choquen con el nombre. */
-    margin-bottom: 0.5em;
+    margin-bottom: 0.3em;
   }
 
   .dorsal-chico {
