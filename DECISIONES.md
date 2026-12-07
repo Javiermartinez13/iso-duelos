@@ -19,3 +19,4 @@ Registro de decisiones tomadas sin preguntar (o tras preguntar en la Fase 1). Un
 | 2026-12-07 | Fuentes autoalojadas con Fontsource en lugar de cargarlas desde Google Fonts. | Más rápido, sin peticiones a terceros y sin parpadeo de tipografía. |
 | 2026-12-07 | Gráficos dibujados a mano en SVG, sin librería de gráficos. | Control total del estilo de cartel, menos peso y código fácil de explicar. |
 | 2026-12-07 | Los cálculos derivados (percentiles, % tiro real, zonas, conclusiones) se hacen en TypeScript con tests; Python solo descarga, limpia y valida. | La lógica que se ve en pantalla queda junto a la interfaz y probada con Vitest. |
+| 2026-12-07 | Commits con el correo privado de GitHub (noreply), configurado solo en este repositorio. | El repositorio será público y no debe mostrar el correo personal; GitHub sigue atribuyendo los commits a la cuenta. |
