@@ -1,0 +1,132 @@
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding: 18px 0 14px;
+}
+
+.marca {
+  font: 400 30px/1 var(--f-cifra);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  text-shadow: 2px 1px 0 var(--a), -1px -1px 0 var(--b);
+  transition: text-shadow 0.15s;
+}
+
+.marca:hover {
+  text-shadow: 3px 2px 0 var(--b), -2px -1px 0 var(--a);
+}
+
+.nav ul {
+  display: flex;
+  gap: 22px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav ul a {
+  font: 800 21px/1 var(--f-cartel);
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 4px 2px;
+  border-bottom: 3px solid transparent;
+}
+
+.nav ul a:hover {
+  border-bottom-color: var(--a);
+}
+
+.nav ul a.active {
+  border-bottom-color: var(--tinta);
+}
+
+.nav .acciones {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.pie {
+  margin: 40px 0 0;
+  padding: 0 0 56px;
+}
+
+.imprenta {
+  border: 3px solid var(--tinta);
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 28px;
+  align-items: center;
+}
+
+.imprenta .sello {
+  font: 400 34px/1 var(--f-cifra);
+  text-shadow: 2px 1px 0 var(--a), -1px -1px 0 var(--b);
+}
+
+.imprenta p {
+  margin: 0;
+  font-size: 16px;
+  max-width: 72ch;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 60;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  background: var(--tinta);
+  color: var(--papel);
+  font: 500 15px/1.35 var(--f-texto);
+  padding: 9px 12px;
+  max-width: 260px;
+  white-space: pre-line;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.12s, transform 0.12s;
+  border-left: 6px solid var(--a);
+}
+
+.tooltip.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 760px) {
+  .nav {
+    gap: 10px 16px;
+    padding: 12px 0 10px;
+  }
+
+  .marca {
+    font-size: 26px;
+  }
+
+  .nav ul {
+    order: 3;
+    width: 100%;
+    gap: 18px;
+  }
+
+  .nav ul a {
+    font-size: 19px;
+  }
+
+  .nav .acciones .boton {
+    padding: 8px 10px;
+    font-size: 15px;
+  }
+
+  .imprenta {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+}

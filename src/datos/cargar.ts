@@ -1,0 +1,43 @@
+import type { Indice, Jugador } from './tipos'
+
+const RUTA_DATOS = `${import.meta.env.BASE_URL}datos/`
+
+// Se guardan las promesas para no pedir dos veces el mismo fichero al navegar.
+let indice: Promise<Indice> | null = null
+const jugadores = new Map<string, Promise<Jugador>>()
+
+export class JugadorNoEncontrado extends Error {}
+
+export function cargarIndice(): Promise<Indice> {
+  if (indice === null) {
+    indice = pedirJson<Indice>('indice.json').catch((error) => {
+      indice = null // permite reintentar
+      throw error
+    })
+  }
+  return indice
+}
+
+export function cargarJugador(slug: string): Promise<Jugador> {
+  const guardado = jugadores.get(slug)
+  if (guardado !== undefined) {
+    return guardado
+  }
+  const promesa = pedirJson<Jugador>(`jugadores/${slug}.json`).catch((error) => {
+    jugadores.delete(slug)
+    throw error
+  })
+  jugadores.set(slug, promesa)
+  return promesa
+}
+
+async function pedirJson<T>(ruta: string): Promise<T> {
+  const respuesta = await fetch(RUTA_DATOS + ruta)
+  if (respuesta.status === 404) {
+    throw new JugadorNoEncontrado(ruta)
+  }
+  if (!respuesta.ok) {
+    throw new Error(`No se pudo cargar ${ruta} (${respuesta.status})`)
+  }
+  return respuesta.json() as Promise<T>
+}

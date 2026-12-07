@@ -1,0 +1,214 @@
+/* ===== Variables de los dos carteles: de día (claro) y de noche (oscuro) ===== */
+:root {
+  --papel: #eceae4;
+  --papel-2: #f7f6f2;
+  --tinta: #1a1a1a;
+  --tinta-2: #47453f;
+  --a: #ff5f1f;
+  --b: #00897b;
+  --sobre-campo: #1a1a1a;
+  --franja: #1a1a1a;
+  --franja-texto: #ecebe4;
+  --franja-texto-2: #b9b6ae;
+  --pista: #1a1a1a;
+  --suelo: #f7f6f2;
+  --mezcla: multiply;
+  --grano-op: 0.38;
+  --sombra-reg: var(--a);
+  --f-cartel: 'Big Shoulders Display', Impact, sans-serif;
+  --f-cifra: 'Alfa Slab One', Georgia, serif;
+  --f-texto: 'Familjen Grotesk', Georgia, sans-serif;
+  --ancho: 1440px;
+  --margen: 48px;
+  color-scheme: light;
+}
+
+:root[data-tema='oscuro'] {
+  --papel: #151515;
+  --papel-2: #1f1f1d;
+  --tinta: #ede8de;
+  --tinta-2: #b3aea4;
+  --a: #f05a1e;
+  --b: #00a8a0;
+  --sobre-campo: #151515;
+  --franja: #ede8de;
+  --franja-texto: #151515;
+  --franja-texto-2: #55524c;
+  --pista: #ede8de;
+  --suelo: #1c1c1b;
+  --mezcla: screen;
+  --grano-op: 0.22;
+  --sombra-reg: var(--b);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 17px/1.5 var(--f-texto);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--a);
+  color: var(--sobre-campo);
+}
+
+/* Grano de papel: ruido SVG muy suave por encima de todo. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: var(--grano-op);
+  mix-blend-mode: var(--mezcla);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .44  0 0 0 0 .42  0 0 0 1.4 -.55'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+
+:root[data-tema='oscuro'] body::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .9  0 0 0 0 .88  0 0 0 0 .84  0 0 0 2.2 -1.25'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--a);
+}
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.envoltorio {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 0 var(--margen);
+}
+
+.saltar {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 70;
+  background: var(--tinta);
+  color: var(--papel);
+  padding: 10px 14px;
+  font-weight: 700;
+}
+
+.saltar:focus {
+  top: 12px;
+}
+
+/* ===== Botones de imprenta: borde, sombra dura y se hunden al pulsar ===== */
+.boton {
+  display: inline-block;
+  font: 700 16px/1 var(--f-texto);
+  color: var(--tinta);
+  background: var(--papel-2);
+  border: 2px solid var(--tinta);
+  padding: 10px 14px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--tinta);
+  transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+}
+
+.boton:hover {
+  background: var(--a);
+  color: var(--sobre-campo);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--tinta);
+}
+
+.boton:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--tinta);
+}
+
+.boton[aria-pressed='true'] {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+/* ===== Títulos de sección ===== */
+.titulo {
+  font: 900 76px/0.86 var(--f-cartel);
+  text-transform: uppercase;
+  margin: 0 0 14px;
+  text-shadow: 4px 3px 0 var(--sombra-reg);
+}
+
+.nota {
+  color: var(--tinta-2);
+  margin: 0 0 22px;
+  max-width: 60ch;
+  font-size: 16px;
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.leyenda svg {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --margen: 16px;
+  }
+
+  body {
+    font-size: 16px;
+  }
+
+  .titulo {
+    font-size: 50px;
+    text-shadow: 3px 2px 0 var(--sombra-reg);
+  }
+}
