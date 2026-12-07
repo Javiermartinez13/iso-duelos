@@ -3,11 +3,17 @@
 Uso (desde la raíz del repositorio):
     scripts/.venv/Scripts/python scripts/descargar.py           # Windows
     scripts/.venv/bin/python scripts/descargar.py               # macOS / Linux
+    ... descargar.py --sin-cache                                 # vuelve a pedirlo todo
+
+Las respuestas de la API se guardan en scripts/.cache para poder reanudar una
+descarga cortada; con --sin-cache se borra esa caché antes de empezar.
 
 Genera public/datos/indice.json y public/datos/jugadores/<slug>.json.
 Si algún dato no pasa la validación, no se escribe nada y se listan los errores.
 """
+import argparse
 import json
+import shutil
 import sys
 from datetime import date
 from pathlib import Path
@@ -48,6 +54,11 @@ PAISES = {
 
 
 def main():
+    argumentos = argparse.ArgumentParser(description="Descarga los datos de la web.")
+    argumentos.add_argument("--sin-cache", action="store_true", help="borra la caché y vuelve a pedirlo todo")
+    if argumentos.parse_args().sin_cache and cliente.CARPETA_CACHE.exists():
+        shutil.rmtree(cliente.CARPETA_CACHE)
+
     print(f"Temporada {TEMPORADA}: elegir los {NUMERO_DE_JUGADORES} jugadores con más minutos")
     elegidos = elegir_jugadores()
     medias_por_id = {fila["PLAYER_ID"]: fila for fila in cliente.filas(cliente.estadisticas_liga(TEMPORADA, "PerGame"))}
@@ -64,7 +75,7 @@ def main():
             print(" -", error)
         return 1
 
-    guardar(jugadores)
+    guardar(jugadores, CARPETA_DATOS, fecha_de_descarga())
     paises_sin_traducir = sorted({j["ficha"]["pais"] for j in jugadores if j["ficha"]["pais"] not in PAISES.values()})
     if paises_sin_traducir:
         print("Aviso: países sin traducir:", ", ".join(paises_sin_traducir))
@@ -108,22 +119,35 @@ def construir_jugador(fila_totales, fila_medias):
     }
 
 
-def guardar(jugadores):
-    carpeta_jugadores = CARPETA_DATOS / "jugadores"
-    carpeta_jugadores.mkdir(parents=True, exist_ok=True)
-    for archivo in carpeta_jugadores.glob("*.json"):
-        archivo.unlink()
+def fecha_de_descarga():
+    """Fecha de la respuesta más reciente de la caché: es cuándo se pidieron los datos de verdad."""
+    archivos = list(cliente.CARPETA_CACHE.glob("*.json"))
+    if not archivos:
+        return date.today().isoformat()
+    mas_reciente = max(archivo.stat().st_mtime for archivo in archivos)
+    return date.fromtimestamp(mas_reciente).isoformat()
+
+
+def guardar(jugadores, carpeta, actualizado):
+    """Escribe todo en una carpeta nueva y solo al final la cambia por la anterior:
+    si el proceso se corta a mitad, los datos que ya había quedan intactos."""
+    nueva = carpeta.with_name(carpeta.name + ".nuevo")
+    if nueva.exists():
+        shutil.rmtree(nueva)
+    (nueva / "jugadores").mkdir(parents=True)
 
     for jugador in jugadores:
-        destino = carpeta_jugadores / f"{jugador['ficha']['slug']}.json"
-        escribir_json(destino, jugador)
-
+        escribir_json(nueva / "jugadores" / f"{jugador['ficha']['slug']}.json", jugador)
     indice = {
         "temporada": TEMPORADA,
-        "actualizado": date.today().isoformat(),
+        "actualizado": actualizado,
         "jugadores": [dict(j["ficha"], medias=j["medias"]) for j in jugadores],
     }
-    escribir_json(CARPETA_DATOS / "indice.json", indice)
+    escribir_json(nueva / "indice.json", indice)
+
+    if carpeta.exists():
+        shutil.rmtree(carpeta)
+    nueva.rename(carpeta)
 
 
 def escribir_json(destino, contenido):

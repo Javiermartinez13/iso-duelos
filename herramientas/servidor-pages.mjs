@@ -16,8 +16,14 @@ createServer(async (peticion, respuesta) => {
   }
   let relativa = ruta.slice(base.length)
   if (relativa === '' || relativa.endsWith('/')) relativa += 'index.html'
+  const fichero = path.resolve('dist', relativa)
+  // Nunca se sirve nada de fuera de dist (por ejemplo, con «..» en la ruta).
+  if (!fichero.startsWith(path.resolve('dist') + path.sep)) {
+    respuesta.writeHead(403).end('prohibido')
+    return
+  }
   try {
-    const contenido = await readFile(path.join('dist', relativa))
+    const contenido = await readFile(fichero)
     respuesta.writeHead(200, { 'Content-Type': TIPOS[path.extname(relativa)] ?? 'application/octet-stream' }).end(contenido)
   } catch {
     const pagina404 = await readFile(path.join('dist', '404.html'))

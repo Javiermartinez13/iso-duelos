@@ -1,0 +1,6 @@
+# Dependencias del script de datos, con versiones fijas para poder reproducir la descarga.
+nba_api==1.12.0
+pandas==3.1.2
+numpy==2.5.5
+requests==2.34.2
+pytest==9.2.0
