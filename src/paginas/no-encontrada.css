@@ -1,0 +1,86 @@
+.fuera {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px;
+  align-items: center;
+  padding: 48px 0 24px;
+}
+
+.fuera-titulo {
+  font: 900 clamp(88px, 13vw, 210px) / 0.82 var(--f-cartel);
+  text-transform: uppercase;
+  margin: 0;
+  text-shadow: 6px 5px 0 var(--a);
+}
+
+.fuera-explicacion {
+  font-size: 21px;
+  max-width: 44ch;
+  margin: 24px 0 28px;
+}
+
+.fuera-explicacion code {
+  font: 700 0.9em var(--f-texto);
+  background: var(--papel-2);
+  border: 1px solid var(--tinta);
+  padding: 1px 6px;
+  overflow-wrap: anywhere;
+}
+
+.fuera-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.fuera-pista {
+  transform: rotate(3deg);
+  overflow: visible;
+}
+
+.fuera-pista .trayectoria {
+  stroke: var(--a);
+  stroke-width: 3;
+  stroke-dasharray: 8 7;
+}
+
+.fuera-pista .aspa {
+  stroke: var(--a);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fuera-pista .trayectoria {
+    animation: trazar 1.2s 0.3s ease-out backwards;
+  }
+
+  .fuera-pista .aspa {
+    animation: aparecer-aspa 0.3s 1.4s backwards;
+  }
+}
+
+@keyframes trazar {
+  from {
+    stroke-dashoffset: 160;
+    opacity: 0;
+  }
+}
+
+@keyframes aparecer-aspa {
+  from {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@media (max-width: 760px) {
+  .fuera {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .fuera-explicacion {
+    font-size: 18px;
+  }
+}

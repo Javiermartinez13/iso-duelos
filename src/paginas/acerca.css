@@ -1,0 +1,155 @@
+.acerca {
+  display: grid;
+  gap: 80px;
+  padding: 32px 0 40px;
+  max-width: 1100px;
+}
+
+.entradilla {
+  font-size: 23px;
+  line-height: 1.45;
+  max-width: 44ch;
+  margin: 18px 0 0;
+}
+
+.subtitulo-acerca {
+  font: 900 44px/0.95 var(--f-cartel);
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+
+/* El camino de los datos, como las cuatro pasadas de una impresión. */
+.camino {
+  list-style: none;
+  counter-reset: paso;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 3px solid var(--tinta);
+}
+
+.camino li {
+  counter-increment: paso;
+  padding: 18px 22px 0 0;
+  position: relative;
+}
+
+.camino li + li {
+  padding-left: 22px;
+  border-left: 2px solid var(--tinta);
+}
+
+.camino li::before {
+  content: counter(paso);
+  display: block;
+  font: 400 64px/1 var(--f-cifra);
+  color: transparent;
+  -webkit-text-stroke: 2px var(--tinta);
+}
+
+.camino li:nth-child(odd)::before {
+  text-shadow: 4px 3px 0 var(--a);
+}
+
+.camino li:nth-child(even)::before {
+  text-shadow: 4px 3px 0 var(--b);
+}
+
+.paso-nombre {
+  display: block;
+  font: 900 30px/1 var(--f-cartel);
+  text-transform: uppercase;
+  margin: 10px 0 8px;
+}
+
+.camino p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--tinta-2);
+}
+
+.acerca-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+}
+
+.acerca-columnas p {
+  max-width: 58ch;
+}
+
+.acerca code {
+  font: 600 0.95em var(--f-texto);
+  background: var(--papel-2);
+  border: 1px solid var(--tinta);
+  padding: 1px 6px;
+}
+
+.lista-tecnica {
+  margin: 0 0 24px;
+  padding-left: 20px;
+}
+
+.lista-tecnica li {
+  margin-bottom: 8px;
+}
+
+.lista-tecnica li::marker {
+  color: var(--a);
+}
+
+.aviso-legal {
+  border: 3px solid var(--tinta);
+  padding: 28px;
+  max-width: 760px;
+  transform: rotate(-0.4deg);
+}
+
+.aviso-legal p {
+  margin: 0 0 20px;
+}
+
+@media (max-width: 900px) {
+  .camino {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .camino li:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .camino li:nth-child(n + 3) {
+    margin-top: 24px;
+  }
+
+  .acerca-columnas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .entradilla {
+    font-size: 19px;
+  }
+
+  .subtitulo-acerca {
+    font-size: 36px;
+  }
+
+  .camino {
+    grid-template-columns: 1fr;
+  }
+
+  .camino li + li {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 2px solid var(--tinta);
+    margin-top: 18px;
+  }
+
+  .aviso-legal {
+    padding: 18px;
+  }
+}
