@@ -46,6 +46,8 @@ export function MapaConFiltros({ jugador }: { jugador: Jugador }) {
             valor={vista}
             cambiar={setVista}
           />
+        </div>
+        <div className="resumen-mapa">
           <p className="recuento" aria-live="polite">
             <strong>{formatearNumero(filtrados.length, 0)}</strong> tiros
             {filtrados.length > 0 && resultado === 'todos' && <> · {formatearPorcentaje((anotados / filtrados.length) * 100)} de acierto</>}

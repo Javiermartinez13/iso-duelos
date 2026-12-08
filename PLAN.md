@@ -7,15 +7,20 @@
 
 ## Estado actual
 
-**Fecha de la última actualización:** 2026-12-07
+**Fecha de la última actualización:** 2026-12-09
 **Fase en curso:** Fase 5 — verificación (casi terminada).
+**Hecho el 2026-12-09:**
+- Ficha: las medias secundarias pasan a tres tablas de pesaje en la franja oscura (Juego · Defensa y rebote · Tiro), con sello como las «medidas oficiales del duelo»; se añaden faltas, rebotes defensivos y ofensivos, e intentos de tiro de campo. Componente `MedidasFicha`.
+- Mapa de la ficha: filtros en una sola fila sobre la pista; recuento, leyenda y tabla de zonas en una columna a la derecha (debajo en pantallas estrechas).
+- Comprobado en escritorio y móvil, claro y oscuro, sin errores en consola; tests, linter, build y auditoría de accesibilidad (0 incidencias) en verde.
+
 **Hecho en la sesión del 2026-12-07 (tarde):**
 - Repositorio preparado para publicar: commits con el correo privado de GitHub; nombre provisional del repositorio `iso-duelo` (se decide al crearlo; nada del código depende de él).
 - Verificación: 80 páginas (20 rutas × móvil/escritorio × claro/oscuro) sin errores, 16 pruebas de interacción, auditoría WCAG 2.1 AA con axe-core (0 incidencias) y rutas como en GitHub Pages. Scripts en `herramientas/`.
 - Revisión técnica independiente (7,5/10, «sí a entrevista») y revisión visual independiente (7/10). Corregido casi todo lo que señalaron: dependencias de Python fijadas y sus tests en CI, guardado seguro de los datos, comprobación de la forma de los JSON, red de seguridad ante errores, tests de hooks y componentes (56 en la web, 42 en Python), teclado en los gráficos, crónica como página de periódico con frases variadas, «Elige a dos» con cuadrilátero y pared de carteles, carteles distintos entre sí, pie sin caja y fondo sin costuras.
 
 **Siguiente paso exacto:**
-1. Últimos puntos de la revisión visual: agrupar las estadísticas secundarias de la ficha (juego / defensa / tiro) con el lenguaje de «medidas»; filtros del mapa de la ficha en una fila sobre la pista; dar más intención a «Acerca de» (hoy deja un tercio vacío a la derecha).
+1. Último punto de la revisión visual: dar más intención a «Acerca de» (hoy deja un tercio vacío a la derecha).
 2. Repetir la revisión visual independiente con capturas nuevas (`node herramientas/revision-masiva.mjs ...`) hasta que no vea nada genérico.
 3. Fase 6: README.md con capturas, EXPLICACION.md, ENTREVISTA.md, FICHA-PORTFOLIO.md y pasos exactos para crear el repositorio y publicar.
 

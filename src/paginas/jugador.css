@@ -76,33 +76,81 @@
   color: var(--papel);
 }
 
-.secundarias {
+/* Medias secundarias: tres tablas de pesaje en la franja, con el mismo lenguaje
+   que las «medidas oficiales del duelo» del comparador. */
+.medidas-ficha {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 40px;
+  background: var(--franja);
+  color: var(--franja-texto);
+}
+
+.grupo-medidas {
+  position: relative;
+  padding: 28px 28px 14px;
+}
+
+.grupo-medidas + .grupo-medidas {
+  border-left: 2px solid color-mix(in srgb, var(--franja-texto) 60%, transparent);
+}
+
+.sello-medidas {
+  position: absolute;
+  left: 24px;
+  top: -15px;
+  margin: 0;
+  transform: rotate(-1.5deg);
+  background: var(--papel);
+  color: var(--tinta);
+  border: 2px solid var(--franja);
+  padding: 4px 14px;
+  font: 800 18px/1 var(--f-cartel);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.grupo-medidas:nth-child(2) .sello-medidas {
+  transform: rotate(1deg);
+}
+
+.grupo-medidas dl {
   margin: 0;
 }
 
-.secundarias > div {
-  padding: 16px 16px 16px 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--tinta) 30%, transparent);
+.grupo-medidas dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--franja-texto) 22%, transparent);
 }
 
-.secundarias dt {
-  font: 800 16px/1 var(--f-cartel);
+.grupo-medidas dl > div:last-child {
+  border-bottom: 0;
+}
+
+.grupo-medidas dt {
+  font: 800 17px/1 var(--f-cartel);
   text-transform: uppercase;
-  color: var(--tinta-2);
+  color: var(--franja-texto-2);
 }
 
-.secundarias dd {
-  margin: 8px 0 0;
-  font: 400 28px/1 var(--f-cifra);
-  display: grid;
-  gap: 4px;
+.grupo-medidas dd {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
 }
 
-.secundarias small {
+.grupo-medidas .cifra {
+  font: 400 26px/1 var(--f-cifra);
+}
+
+.grupo-medidas small {
   font: 500 14px var(--f-texto);
-  color: var(--tinta-2);
+  color: var(--franja-texto-2);
 }
 
 .retar {
@@ -188,18 +236,45 @@
 }
 
 /* Mapa con filtros */
+/* Los filtros van en una sola fila sobre la pista; la tabla de zonas, a su lado. */
 .mapa-ficha-rejilla {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  grid-template-areas: 'controles pista' 'controles zonas';
-  gap: 24px 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  grid-template-areas: 'controles controles' 'pista resumen' 'pista zonas';
+  grid-template-rows: auto auto 1fr;
+  gap: 28px 40px;
   align-items: start;
 }
 
 .mapa-ficha .controles {
   grid-area: controles;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 18px 36px;
+  padding-bottom: 20px;
+  border-bottom: 3px solid var(--tinta);
+}
+
+.mapa-ficha .controles .grupo-filtro + .grupo-filtro {
+  padding-left: 36px;
+  border-left: 2px solid var(--tinta);
+}
+
+.mapa-ficha .resumen-mapa {
+  grid-area: resumen;
   display: grid;
-  gap: 22px;
+  gap: 14px;
+}
+
+.mapa-ficha .resumen-mapa .recuento strong {
+  font-size: 56px;
+  line-height: 0.9;
+  display: block;
+}
+
+.mapa-ficha .resumen-mapa .leyenda {
+  margin: 0;
 }
 
 .mapa-ficha .pista-grande {
@@ -265,10 +340,27 @@
   text-transform: uppercase;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .mapa-ficha-rejilla {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'controles' 'pista' 'zonas';
+    grid-template-areas: 'controles' 'resumen' 'pista' 'zonas';
+    grid-template-rows: none;
+  }
+
+  .mapa-ficha .resumen-mapa .recuento strong {
+    display: inline;
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 760px) {
+  .mapa-ficha .controles {
+    gap: 16px;
+  }
+
+  .mapa-ficha .controles .grupo-filtro + .grupo-filtro {
+    padding-left: 0;
+    border-left: 0;
   }
 }
 
@@ -317,11 +409,27 @@
     font-size: 22px;
   }
 
-  .secundarias {
-    grid-template-columns: 1fr 1fr;
+  .medidas-ficha {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 32px;
   }
 
-  .secundarias dd {
+  .grupo-medidas {
+    padding: 26px 16px 8px;
+  }
+
+  .grupo-medidas + .grupo-medidas {
+    border-left: 0;
+    border-top: 2px solid color-mix(in srgb, var(--franja-texto) 60%, transparent);
+    margin-top: 14px;
+  }
+
+  .sello-medidas {
+    left: 12px;
+    font-size: 16px;
+  }
+
+  .grupo-medidas .cifra {
     font-size: 22px;
   }
 }

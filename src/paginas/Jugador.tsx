@@ -2,14 +2,14 @@ import { useEffect, useMemo } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import type { Indice, Jugador as DatosJugador } from '../datos/tipos'
 import { useIndice, useJugadores } from '../datos/useDatos'
-import { formatearNumero, formatearPorcentaje } from '../calculos/formato'
+import { formatearNumero } from '../calculos/formato'
 import { puesto } from '../calculos/percentiles'
-import { tiroReal } from '../calculos/tiroReal'
 import { Buscador } from '../componentes/Buscador'
 import { CartelJugador } from '../componentes/CartelJugador'
 import { Cargando, ErrorDatos, SinJugador } from '../componentes/Estados'
 import { Evolucion } from '../componentes/Evolucion'
 import { MapaConFiltros } from '../componentes/MapaConFiltros'
+import { MedidasFicha } from '../componentes/MedidasFicha'
 import './jugador.css'
 
 export function Jugador() {
@@ -38,17 +38,6 @@ function Ficha({ indice, jugador }: { indice: Indice; jugador: DatosJugador }) {
     { valor: medias.pts, nombre: 'puntos', puesto: puestoEn((m) => m.pts) },
     { valor: medias.reb, nombre: 'rebotes', puesto: puestoEn((m) => m.reb) },
     { valor: medias.ast, nombre: 'asistencias', puesto: puestoEn((m) => m.ast) },
-  ]
-  const secundarias = [
-    { nombre: 'Minutos', valor: formatearNumero(medias.min) },
-    { nombre: 'Robos', valor: formatearNumero(medias.rob) },
-    { nombre: 'Tapones', valor: formatearNumero(medias.tap) },
-    { nombre: 'Pérdidas', valor: formatearNumero(medias.per) },
-    { nombre: 'Tiro real', valor: formatearPorcentaje(tiroReal(medias)) },
-    { nombre: 'Tiros de campo', valor: formatearPorcentaje(medias.tc_pct) },
-    { nombre: 'Triples', valor: `${formatearPorcentaje(medias.t3_pct)}`, detalle: `${formatearNumero(medias.t3_int)} intentos` },
-    { nombre: 'Tiros libres', valor: formatearPorcentaje(medias.tl_pct), detalle: `${formatearNumero(medias.tl_int)} intentos` },
-    { nombre: 'Más/menos', valor: `${medias.mas_menos > 0 ? '+' : ''}${formatearNumero(medias.mas_menos)}` },
   ]
 
   return (
@@ -80,17 +69,7 @@ function Ficha({ indice, jugador }: { indice: Indice; jugador: DatosJugador }) {
             </li>
           ))}
         </ul>
-        <dl className="secundarias">
-          {secundarias.map((dato) => (
-            <div key={dato.nombre}>
-              <dt>{dato.nombre}</dt>
-              <dd>
-                {dato.valor}
-                {dato.detalle && <small>{dato.detalle}</small>}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <MedidasFicha medias={medias} />
       </section>
 
       <div className="retar">
