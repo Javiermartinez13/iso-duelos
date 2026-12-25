@@ -7,8 +7,11 @@
 
 ## Estado actual
 
-**Fecha de la última actualización:** 2026-12-09
+**Fecha de la última actualización:** 2026-12-26
 **Fase en curso:** Fase 5 — verificación (casi terminada).
+**Hecho el 2026-12-26:**
+- Scripts de datos: Pyright configurado con el entorno de `scripts/.venv` y tipos en `traducir_posicion`; 0 errores y los 42 tests de Python en verde.
+
 **Hecho el 2026-12-09:**
 - Ficha: las medias secundarias pasan a tres tablas de pesaje en la franja oscura (Juego · Defensa y rebote · Tiro), con sello como las «medidas oficiales del duelo»; se añaden faltas, rebotes defensivos y ofensivos, e intentos de tiro de campo. Componente `MedidasFicha`.
 - Mapa de la ficha: filtros en una sola fila sobre la pista; recuento, leyenda y tabla de zonas en una columna a la derecha (debajo en pantallas estrechas).

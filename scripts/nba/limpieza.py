@@ -82,7 +82,7 @@ def leer_partido(fila):
 POSICIONES = {"Guard": "exterior", "Forward": "alero", "Center": "pívot"}
 
 
-def traducir_posicion(posicion_nba):
+def traducir_posicion(posicion_nba: str | None) -> str:
     """'Forward-Center' -> 'Alero-pívot'."""
     if not posicion_nba:
         return ""
