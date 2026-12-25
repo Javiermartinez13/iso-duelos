@@ -1,15 +1,62 @@
 .acerca {
   display: grid;
-  gap: 80px;
-  padding: 32px 0 40px;
-  max-width: 1100px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 88px;
+  padding: 44px 0 40px;
+  container-type: inline-size;
+}
+
+.acerca-cabecera {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 20px 72px;
+  align-items: start;
+}
+
+/* El titular ocupa todo el ancho del cartel: mide unas 5,2 veces su cuerpo de letra. */
+.titulo-acerca {
+  grid-column: 1 / -1;
+  font-size: calc(100cqw / 5.22);
+  white-space: nowrap;
+  margin: 0;
 }
 
 .entradilla {
   font-size: 23px;
   line-height: 1.45;
-  max-width: 44ch;
-  margin: 18px 0 0;
+  max-width: 56ch;
+  margin: 0 0 22px;
+}
+
+/* Una nota pegada con cinta sobre el cartel. */
+.aviso-legal {
+  position: relative;
+  background: var(--papel-2);
+  border: 2px solid var(--tinta);
+  box-shadow: 5px 5px 0 var(--tinta);
+  padding: 24px 24px 22px;
+  transform: rotate(1.4deg);
+}
+
+.aviso-legal::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: calc(50% - 45px);
+  width: 90px;
+  height: 24px;
+  background: color-mix(in srgb, var(--tinta-2) 35%, transparent);
+  transform: rotate(-3deg);
+}
+
+.aviso-legal h2 {
+  font: 900 30px/1 var(--f-cartel);
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+
+.aviso-legal p {
+  margin: 0;
 }
 
 .subtitulo-acerca {
@@ -18,76 +65,61 @@
   margin: 0 0 20px;
 }
 
-/* El camino de los datos, como las cuatro pasadas de una impresión. */
-.camino {
-  list-style: none;
-  counter-reset: paso;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 3px solid var(--tinta);
-}
-
-.camino li {
-  counter-increment: paso;
-  padding: 18px 22px 0 0;
-  position: relative;
-}
-
-.camino li + li {
-  padding-left: 22px;
-  border-left: 2px solid var(--tinta);
-}
-
-.camino li::before {
-  content: counter(paso);
-  display: block;
-  font: 400 64px/1 var(--f-cifra);
-  color: transparent;
-  -webkit-text-stroke: 2px var(--tinta);
-}
-
-.camino li:nth-child(odd)::before {
-  text-shadow: 4px 3px 0 var(--a);
-}
-
-.camino li:nth-child(even)::before {
-  text-shadow: 4px 3px 0 var(--b);
-}
-
-.paso-nombre {
-  display: block;
-  font: 900 30px/1 var(--f-cartel);
-  text-transform: uppercase;
-  margin: 10px 0 8px;
-}
-
-.camino p {
-  margin: 0;
-  font-size: 16px;
-  color: var(--tinta-2);
+.camino-intro {
+  font-size: 19px;
+  max-width: 66ch;
+  margin: 0 0 28px;
 }
 
 .acerca-columnas {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 56px;
 }
 
 .acerca-columnas p {
   max-width: 58ch;
+  margin: 0 0 16px;
 }
 
-.acerca code {
+.acerca p code {
   font: 600 0.95em var(--f-texto);
   background: var(--papel-2);
   border: 1px solid var(--tinta);
   padding: 1px 6px;
 }
 
+.formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 24px;
+}
+
+.fraccion {
+  display: grid;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.fraccion span:first-child {
+  border-bottom: 3px solid var(--tinta);
+  padding-bottom: 4px;
+}
+
+.fraccion span:last-child {
+  padding-top: 6px;
+}
+
+.resultado {
+  font: 400 40px/1 var(--f-cifra);
+  white-space: nowrap;
+}
+
 .lista-tecnica {
-  margin: 0 0 24px;
+  margin: 0;
   padding-left: 20px;
 }
 
@@ -99,37 +131,23 @@
   color: var(--a);
 }
 
-.aviso-legal {
-  border: 3px solid var(--tinta);
-  padding: 28px;
-  max-width: 760px;
-  transform: rotate(-0.4deg);
-}
-
-.aviso-legal p {
-  margin: 0 0 20px;
-}
-
-@media (max-width: 900px) {
-  .camino {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .camino li:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .camino li:nth-child(n + 3) {
-    margin-top: 24px;
-  }
-
+@media (max-width: 1000px) {
+  .acerca-cabecera,
   .acerca-columnas {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aviso-legal {
+    max-width: 520px;
+    margin-top: 16px;
   }
 }
 
 @media (max-width: 760px) {
+  .acerca {
+    gap: 64px;
+  }
+
   .entradilla {
     font-size: 19px;
   }
@@ -138,18 +156,7 @@
     font-size: 36px;
   }
 
-  .camino {
-    grid-template-columns: 1fr;
-  }
-
-  .camino li + li {
-    padding-left: 0;
-    border-left: 0;
-    border-top: 2px solid var(--tinta);
-    margin-top: 18px;
-  }
-
-  .aviso-legal {
-    padding: 18px;
+  .camino-intro {
+    font-size: 17px;
   }
 }

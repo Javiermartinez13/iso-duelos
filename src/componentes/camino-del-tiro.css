@@ -1,0 +1,170 @@
+/* Tres pasos apilados a la izquierda y, a la derecha, la pista donde acaba el tiro. */
+.camino {
+  list-style: none;
+  counter-reset: paso;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 56px;
+  border-top: 3px solid var(--tinta);
+}
+
+.camino > li {
+  counter-increment: paso;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 28px;
+  padding: 24px 0 28px 76px;
+}
+
+.camino > li:nth-child(-n + 3) {
+  grid-column: 1;
+}
+
+.camino > li:nth-child(2),
+.camino > li:nth-child(3) {
+  border-top: 2px solid var(--tinta);
+}
+
+.camino > li:last-child {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.camino > li::before {
+  content: counter(paso);
+  position: absolute;
+  left: 0;
+  top: 20px;
+  font: 400 64px/1 var(--f-cifra);
+  color: transparent;
+  -webkit-text-stroke: 2px var(--tinta);
+  text-shadow: 4px 3px 0 var(--a);
+}
+
+.camino h3 {
+  font: 900 32px/1 var(--f-cartel);
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.camino p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--tinta-2);
+  max-width: 60ch;
+}
+
+.camino dl {
+  margin: 0;
+  font-size: 15px;
+}
+
+.campos-api div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--tinta) 30%, transparent);
+}
+
+.camino dt {
+  color: var(--tinta-2);
+}
+
+.camino dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.campos-limpios div + div {
+  margin-top: 14px;
+}
+
+.campos-limpios dd {
+  font: 900 30px/1 var(--f-cartel);
+}
+
+.camino .linea-json {
+  display: block;
+  background: var(--franja);
+  color: var(--franja-texto);
+  border: 0;
+  padding: 16px 18px;
+  font: 500 18px/1.6 var(--f-texto);
+}
+
+.linea-json b {
+  font: 400 1.15em/1 var(--f-cifra);
+}
+
+.camino .boton {
+  margin-top: 20px;
+}
+
+/* El tiro que se sigue, medido desde el aro con las mismas cifras del JSON. */
+.tiro-seguido .guia {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 3;
+}
+
+.tiro-seguido .punto {
+  fill: var(--a);
+  stroke: var(--tinta);
+  stroke-width: 3;
+}
+
+.tiro-seguido .diana {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 3;
+}
+
+.tiro-seguido text {
+  font: 400 24px/1 var(--f-cifra);
+  fill: var(--tinta);
+  stroke: var(--suelo);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.camino .tiro-anotado,
+.camino .tiro-fallado {
+  opacity: 0.4;
+}
+
+@media (max-width: 1180px) {
+  .camino {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .camino > li:last-child {
+    grid-column: 1;
+    grid-row: auto;
+    border-top: 2px solid var(--tinta);
+  }
+}
+
+@media (max-width: 760px) {
+  .camino > li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 0;
+  }
+
+  .camino > li::before {
+    font-size: 48px;
+  }
+
+  .paso-texto h3 {
+    padding-left: 52px;
+    line-height: 48px;
+  }
+}

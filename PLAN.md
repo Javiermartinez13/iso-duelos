@@ -11,6 +11,8 @@
 **Fase en curso:** Fase 5 — verificación (casi terminada).
 **Hecho el 2026-12-26:**
 - Scripts de datos: Pyright configurado con el entorno de `scripts/.venv` y tipos en `traducir_posicion`; 0 errores y los 42 tests de Python en verde.
+- «Acerca de» rehecha a todo el ancho: sigue un tiro real (triple de Gilgeous-Alexander a Denver) desde la API hasta la pista, con la cuenta del tiro real y el aviso como nota pegada. Componente `CaminoDelTiro`; un test comprueba que los ejemplos coinciden con los datos publicados.
+- Comprobado en claro y oscuro de 320 a 1920 px, sin scroll horizontal y también si no cargan los tiros; 58 tests, linter, build, rutas y accesibilidad (0 incidencias) en verde.
 
 **Hecho el 2026-12-09:**
 - Ficha: las medias secundarias pasan a tres tablas de pesaje en la franja oscura (Juego · Defensa y rebote · Tiro), con sello como las «medidas oficiales del duelo»; se añaden faltas, rebotes defensivos y ofensivos, e intentos de tiro de campo. Componente `MedidasFicha`.
@@ -23,9 +25,8 @@
 - Revisión técnica independiente (7,5/10, «sí a entrevista») y revisión visual independiente (7/10). Corregido casi todo lo que señalaron: dependencias de Python fijadas y sus tests en CI, guardado seguro de los datos, comprobación de la forma de los JSON, red de seguridad ante errores, tests de hooks y componentes (56 en la web, 42 en Python), teclado en los gráficos, crónica como página de periódico con frases variadas, «Elige a dos» con cuadrilátero y pared de carteles, carteles distintos entre sí, pie sin caja y fondo sin costuras.
 
 **Siguiente paso exacto:**
-1. Último punto de la revisión visual: dar más intención a «Acerca de» (hoy deja un tercio vacío a la derecha).
-2. Repetir la revisión visual independiente con capturas nuevas (`node herramientas/revision-masiva.mjs ...`) hasta que no vea nada genérico.
-3. Fase 6: README.md con capturas, EXPLICACION.md, ENTREVISTA.md, FICHA-PORTFOLIO.md y pasos exactos para crear el repositorio y publicar.
+1. Repetir la revisión visual independiente con capturas nuevas (`node herramientas/revision-masiva.mjs ...`) hasta que no vea nada genérico.
+2. Fase 6: README.md con capturas, EXPLICACION.md, ENTREVISTA.md, FICHA-PORTFOLIO.md y pasos exactos para crear el repositorio y publicar.
 
 **Para probar en local:** `npm run dev` · `npm test` · `npm run lint` · `npm run build` · tests de datos: `cd scripts && .venv/Scripts/python -m pytest -q`.
 Probar como en GitHub Pages (Git Bash): `MSYS_NO_PATHCONV=1 BASE=/iso-duelo/ npm run build` y `MSYS_NO_PATHCONV=1 node herramientas/servidor-pages.mjs /iso-duelo/ 4173`.

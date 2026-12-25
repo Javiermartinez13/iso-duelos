@@ -1,4 +1,4 @@
-import { useMemo, type CSSProperties } from 'react'
+import { useMemo, type CSSProperties, type ReactNode } from 'react'
 import type { Tiro } from '../datos/tipos'
 import { agruparEnCeldas, type Celda } from '../calculos/celdas'
 import { formatearNumero, formatearPorcentaje } from '../calculos/formato'
@@ -17,18 +17,21 @@ interface Props {
   vista: Vista
   titulo: string
   descripcion: string
+  /** Anotaciones que se dibujan por encima de los tiros. */
+  children?: ReactNode
 }
 
 /**
  * Mapa de tiros de un jugador. El lado decide la tinta y la forma:
  * A en círculos naranjas, B en cuadrados verdes, para no depender del color.
  */
-export function MapaTiros({ tiros, lado, vista, titulo, descripcion }: Props) {
+export function MapaTiros({ tiros, lado, vista, titulo, descripcion, children }: Props) {
   const visibles = useMemo(() => tiros.filter(([x, y]) => dentroDelDibujo(x, y)), [tiros])
   return (
     <svg className={`mapa-tiros lado-${lado}`} viewBox={VIEWBOX} role="img" aria-label={`${titulo}. ${descripcion}`}>
       <LineasPista />
       {vista === 'celdas' ? <Celdas tiros={visibles} lado={lado} /> : <TiroATiro tiros={visibles} lado={lado} />}
+      {children}
     </svg>
   )
 }
