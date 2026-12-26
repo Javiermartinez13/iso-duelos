@@ -129,6 +129,10 @@ No hay texto inventado, sino plantillas y reglas:
 
 Si los dos jugadores se apellidan igual, como Amen y Ausar Thompson, `nombres.ts` hace que los textos usen el nombre completo.
 
+### El duelo al azar (`dueloAlAzar.ts`)
+
+El primer jugador puede ser cualquiera de los 150. El rival sale de los 30 que más se le acercan en puntos por partido, para que el duelo no esté decidido de antemano. La función recibe el generador de números al azar como parámetro: así los tests le pasan uno fijo y comprueban un resultado exacto.
+
 ## 8. Los gráficos (`src/componentes/`)
 
 Todos son SVG escrito en React. Un SVG es un dibujo descrito con texto («un círculo en tal punto»), así que cada marca puede tener su color, su animación y su descripción para lectores de pantalla.
@@ -168,7 +172,7 @@ sequenceDiagram
 |---|---|
 | Limpieza, validación y guardado de datos | Pytest (`scripts/tests`) |
 | Cálculos, carga de datos y buscador | Vitest y Testing Library (`src/**/*.test.*`) |
-| 80 páginas: errores, desbordes y huecos | `herramientas/revision-masiva.mjs` |
+| 80 páginas: errores, desbordes, huecos y saltos al cargar | `herramientas/revision-masiva.mjs` |
 | Buscador, filtros, tema, teclado | `herramientas/probar-interacciones.mjs` |
 | Accesibilidad WCAG 2.1 AA, la parte automática | `herramientas/auditar-accesibilidad.mjs` |
 | Enlaces directos y recarga como en GitHub Pages | `herramientas/verificar-rutas.mjs` |

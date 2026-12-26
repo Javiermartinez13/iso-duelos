@@ -13,6 +13,7 @@ En baloncesto, una *iso* es la jugada en la que el equipo despeja un lado de la 
 - **Comparar a dos jugadores**: barras enfrentadas, radar de percentiles, mapas de tiros y conclusiones en texto. Cada duelo tiene su propia dirección para compartirlo.
 - **Abrir la ficha de un jugador**: sus medias, la temporada partido a partido y su mapa de tiros con filtros.
 - **Buscar** entre los 150 jugadores con más minutos, por nombre (con o sin tildes) o por equipo.
+- **Duelo al azar**, para quien no sabe por dónde empezar: sortea a dos jugadores con una anotación parecida.
 - Verlo en claro («cartel de día») o en oscuro («cartel de noche»), en móvil o en escritorio.
 
 | Mapas de tiros | Ficha de jugador |

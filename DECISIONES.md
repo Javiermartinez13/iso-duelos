@@ -24,3 +24,6 @@ Registro de decisiones del proyecto. Una línea por decisión: fecha, decisión 
 | 2026-12-26 | «Acerca de» explica el proceso siguiendo un tiro real, en lugar de cuatro bloques de texto. | Enseña los datos de verdad en cada paso y reutiliza el mapa de tiros, la pieza más reconocible de la web. |
 | 2026-12-26 | Cuando los dos jugadores se apellidan igual, los textos del duelo usan el nombre completo. | Hay nueve apellidos repetidos entre los 150 y la crónica no aclaraba de quién hablaba. |
 | 2026-12-26 | En escritorio, la etiqueta de temporada del duelo va sobre la franja del VS. | En la esquina derecha tapaba el dorsal del segundo jugador. |
+| 2026-12-26 | El radar ya no acompaña al lector al bajar; se queda junto a la tabla. | Se montaba sobre los mapas de tiros. |
+| 2026-12-26 | En el duelo al azar, el rival sale de los 30 jugadores más parecidos en puntos. | Con un sorteo puro podían salir duelos muy desiguales. |
+| 2026-12-26 | La pantalla de carga ocupa toda la altura de la ventana. | El pie se veía durante la carga y saltaba al llegar los datos. |

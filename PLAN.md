@@ -15,6 +15,10 @@
 - Comprobado en claro y oscuro de 320 a 1920 px, sin scroll horizontal y también si no cargan los tiros; 58 tests, linter, build, rutas y accesibilidad (0 incidencias) en verde.
 - Revisión visual repetida y corregida: hueco bajo la ficha, tintas de cada jugador en zonas y crónica, VS sin pisar nombres, carteles sin nombres partidos, radar más grande y crónica a todo el ancho. Los duelos con el mismo apellido usan el nombre completo.
 - Segunda revisión visual independiente (8,5/10): corregidos sus siete defectos (rótulo de esquina, porcentajes de la tabla, sombra de los carteles girados, etiqueta de temporada, separadores…). 61 tests, 80 páginas, 24 auditorías de accesibilidad, 16 interacciones y rutas en verde.
+- Repaso de uso real: menú de la portada que no se podía pulsar, texto pegado al «ISO», percentiles que se montaban sobre los mapas al bajar y resultados del buscador tapados por los carteles. Cada fallo tiene ya su prueba en `herramientas/`, salvo la separación del «ISO», que se comprobó a mano.
+- Radar más grande, resultados del buscador con forma de entrada y crónica con inicial grande en todas las frases.
+- «Duelo al azar» en la portada, en «Elige a dos» y en cada duelo.
+- Probada también en Firefox y WebKit. Rendimiento con Lighthouse: 100 en escritorio y 90-96 en móvil, tras quitar el salto que daba la página al llegar los datos. 65 tests y 28 interacciones en verde.
 - `README.md` con capturas y `EXPLICACION.md`. Las preguntas de entrevista y la ficha del portfolio son notas personales y quedan fuera del repositorio.
 
 **Hecho el 2026-12-09:**
