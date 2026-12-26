@@ -13,8 +13,7 @@
   transform: rotate(var(--giro));
 }
 
-/* La sombra es una pieza aparte: con box-shadow, al girar el cartel se veía una
-   rendija entre el borde y la sombra. */
+/* Con box-shadow quedaba una rendija al girar el cartel. */
 .carteles li::before {
   content: '';
   position: absolute;
@@ -29,7 +28,7 @@
   background: linear-gradient(195deg, var(--a) 0 52%, var(--b) 52% 100%);
 }
 
-/* Con el corte cayendo hacia la derecha, los nombres cambian de lado para no pisarlo. */
+/* Nombres cambiados de lado para que no pisen el corte. */
 .carteles li:nth-child(even):not(:nth-child(3n)) .cartelito-a {
   text-align: right;
 }
@@ -181,7 +180,7 @@
     font-size: 40px;
   }
 
-  /* En móvil el margen es menor: la cinta no puede asomar fuera de la pantalla. */
+  /* Si sobresale más, aparece scroll horizontal. */
   .carteles li:nth-child(3n) .cartelito::before {
     right: -6px;
     width: 56px;

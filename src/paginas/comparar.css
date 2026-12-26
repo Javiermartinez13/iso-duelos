@@ -252,12 +252,9 @@
   }
 }
 
-/* Radar: acompaña al lector mientras baja por el cara a cara. */
 .radar {
   grid-column: 8 / 13;
   align-self: start;
-  position: sticky;
-  top: 24px;
 }
 
 .leyenda-radar {
@@ -267,7 +264,7 @@
 
 .grafico-radar {
   width: 100%;
-  max-width: 560px;
+  max-width: 500px;
   height: auto;
   display: block;
   margin: 0 auto;
@@ -425,7 +422,6 @@
   text-underline-offset: 4px;
 }
 
-/* El subrayado va en la tinta de cada jugador, igual que su mapa. */
 .pista-a {
   --tinta-lado: var(--a);
 }
@@ -464,6 +460,7 @@
 }
 
 .cronica-columnas p {
+  display: flow-root;
   margin: 0;
   padding-top: 14px;
   border-top: 3px solid var(--tinta);
@@ -477,17 +474,17 @@
   border-top-color: var(--b);
 }
 
-.cronica-columnas p:first-child::first-letter {
+.cronica-columnas p::first-letter {
   float: left;
   font: 400 3.4em/0.8 var(--f-cifra);
   margin: 6px 8px 0 0;
 }
 
-.cronica-columnas .habla-de-a:first-child::first-letter {
+.cronica-columnas .habla-de-a::first-letter {
   color: var(--a);
 }
 
-.cronica-columnas .habla-de-b:first-child::first-letter {
+.cronica-columnas .habla-de-b::first-letter {
   color: var(--b);
 }
 
@@ -608,7 +605,7 @@
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  margin: 28px 0 72px;
+  margin: 28px 0 32px;
 }
 
 .esquina {
@@ -616,6 +613,11 @@
   isolation: isolate;
   padding: 32px 28px 36px;
   transition: transform 0.2s;
+}
+
+/* Si no, los carteles de abajo tapan los resultados. */
+.esquina:focus-within {
+  z-index: 5;
 }
 
 /* El fondo de tinta va aparte: el filtro solo deforma el borde, nunca el campo de texto. */
@@ -637,13 +639,23 @@
   clip-path: polygon(6% 0, 100% 0, 100% 100%, 0 100%);
 }
 
-/* Margen de más junto al corte, para que ni el rótulo ni el campo lo pisen. */
+/* Más margen en el lado del corte. */
 .esquina-a {
   padding-right: 56px;
 }
 
 .esquina-b {
   padding-left: 56px;
+}
+
+.esquina-b .buscador {
+  --tinta-buscador: var(--b);
+}
+
+/* La sombra de color no se ve sobre su propia tinta. */
+.esquina .buscador input:focus-visible {
+  outline: 3px solid var(--sobre-campo);
+  outline-offset: 2px;
 }
 
 .esquina label {
@@ -668,6 +680,10 @@
   text-shadow: 4px 4px 0 var(--sombra-reg);
 }
 
+.elegir-duelo .o-azar {
+  margin-bottom: 72px;
+}
+
 .elegir-duelo .titulo-pequeno {
   margin-bottom: 24px;
 }
@@ -677,10 +693,6 @@
   .tape,
   .radar {
     grid-column: 1 / 13;
-  }
-
-  .radar {
-    position: static;
   }
 
   .grafico-radar {

@@ -19,6 +19,8 @@
 }
 
 .estado-cargando {
+  /* Deja el pie fuera de la pantalla; si no, pega un salto al llegar los datos. */
+  min-height: 100vh;
   justify-items: center;
   margin: 0 auto;
   font: 800 22px/1 var(--f-cartel);

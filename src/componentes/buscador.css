@@ -1,4 +1,5 @@
 .buscador {
+  --tinta-buscador: var(--a);
   position: relative;
   display: grid;
   gap: 6px;
@@ -25,51 +26,67 @@
 
 .buscador input:focus-visible {
   outline: none;
-  box-shadow: 4px 4px 0 var(--a);
+  box-shadow: 4px 4px 0 var(--tinta-buscador);
 }
 
+/* Cada resultado imita una entrada, con el dorsal en el talón. */
 .buscador .opciones {
   position: absolute;
   z-index: 30;
   top: 100%;
   left: 0;
   right: 0;
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
-  background: var(--papel-2);
-  border: 3px solid var(--tinta);
-  box-shadow: 6px 6px 0 var(--tinta);
-  max-height: 360px;
-  overflow-y: auto;
+  display: grid;
+  gap: 6px;
+  /* Para que no se vea lo de detrás en los huecos. */
+  background: var(--papel);
+  box-shadow: 0 0 0 6px var(--papel);
+}
+
+.buscador .opciones[hidden] {
+  display: none;
 }
 
 .buscador .opciones li {
   display: grid;
-  grid-template-columns: 44px 1fr auto;
-  align-items: baseline;
-  gap: 10px;
-  padding: 10px 14px;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  min-height: 48px;
+  color: var(--tinta);
+  background: var(--papel-2);
+  border: 3px solid var(--tinta);
   cursor: pointer;
-  border-bottom: 1px solid color-mix(in srgb, var(--tinta) 20%, transparent);
-}
-
-.buscador .opciones li.activa {
-  background: var(--a);
-  color: var(--sobre-campo);
 }
 
 .buscador .opciones .dorsal {
-  font: 400 20px/1 var(--f-cifra);
-  text-align: right;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  font: 400 24px/1 var(--f-cifra);
+  color: var(--sobre-campo);
+  background: var(--tinta-buscador);
+  border-right: 3px dashed var(--papel-2);
 }
 
 .buscador .opciones .nombre {
-  font-weight: 700;
+  padding: 8px 12px;
+  font: 800 23px/1 var(--f-cartel);
+  text-transform: uppercase;
 }
 
 .buscador .opciones .detalle {
+  padding-right: 14px;
   font-size: 15px;
+  white-space: nowrap;
+}
+
+.buscador .opciones li.activa {
+  color: var(--papel-2);
+  background: var(--tinta);
+  transform: translateX(8px);
 }
 
 .buscador .sin-resultados {
@@ -83,4 +100,20 @@
   background: var(--papel-2);
   border: 3px solid var(--tinta);
   color: var(--tinta-2);
+}
+
+@media (max-width: 760px) {
+  .buscador .opciones li {
+    grid-template-columns: 52px 1fr auto;
+  }
+
+  .buscador .opciones .nombre {
+    padding: 8px;
+    font-size: 20px;
+  }
+
+  .buscador .opciones .detalle {
+    padding-right: 8px;
+    font-size: 14px;
+  }
 }

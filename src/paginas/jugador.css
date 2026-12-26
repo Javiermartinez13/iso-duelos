@@ -18,7 +18,7 @@
 
 .datos-basicos span {
   padding: 16px 22px;
-  /* La raya del primero de cada línea queda fuera de la caja y se recorta. */
+  /* Esconde la raya del primero de cada línea. */
   margin-left: -2px;
   border-left: 2px solid color-mix(in srgb, var(--franja-texto) 40%, transparent);
 }
@@ -48,7 +48,7 @@
   font: 400 clamp(88px, 13vw, 210px) / 0.85 var(--f-cifra);
   letter-spacing: -0.03em;
   text-shadow: 6px 5px 0 var(--sombra-reg);
-  /* Aire para la coma decimal, que baja de la línea. */
+  /* La coma decimal baja de la línea. */
   padding-bottom: 0.09em;
 }
 

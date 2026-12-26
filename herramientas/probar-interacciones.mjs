@@ -26,7 +26,7 @@ anotar('Buscador: «joki» + Enter abre la ficha de Jokić', pagina.url().endsWi
 await pagina.goto(`${base}/`, { waitUntil: 'networkidle' })
 const campo = pagina.getByRole('combobox', { name: 'Busca un jugador' })
 await campo.fill('schroder')
-const sinTilde = await pagina.getByRole('option').allInnerTexts()
+const sinTilde = await pagina.getByRole('option').allTextContents()
 anotar('Buscador: «schroder» encuentra a Schröder', sinTilde.some((t) => t.includes('Schröder')))
 await campo.fill('BOS')
 const porEquipo = await pagina.getByRole('option').count()
@@ -93,6 +93,66 @@ anotar('Teclado: el primer Tab muestra «Saltar al contenido»', primero.texto.i
 await pagina.keyboard.press('Tab')
 const contorno = await pagina.evaluate(() => getComputedStyle(document.activeElement).outlineStyle)
 anotar('Teclado: el foco tiene contorno visible', contorno !== 'none', contorno)
+
+// Duelo al azar, desde las tres páginas que tienen el botón
+for (const [ruta, texto] of [['/', 'Duelo al azar'], ['/comparar', 'Duelo al azar'], ['/comparar/luka-doncic/jalen-brunson', 'Otro duelo al azar']]) {
+  await pagina.goto(`${base}${ruta}`, { waitUntil: 'networkidle' })
+  const antes = pagina.url()
+  await pagina.getByRole('button', { name: texto }).click()
+  await pagina.waitForURL((url) => url.href !== antes)
+  await pagina.locator('.cronica').waitFor()
+  const [a, b] = pagina.url().split('/').slice(-2)
+  anotar(`Al azar desde ${ruta}: abre un duelo entre dos distintos`, a !== b, `${a} contra ${b}`)
+}
+
+// Al hacer scroll en el duelo nada se mueve de su sitio
+await pagina.setViewportSize({ width: 1440, height: 900 })
+await pagina.goto(`${base}/comparar/shai-gilgeous-alexander/nikola-jokic`, { waitUntil: 'networkidle' })
+const movidos = await pagina.evaluate(async () => {
+  const elementos = [...document.querySelectorAll('main *')].filter((e) => e instanceof HTMLElement && e.offsetParent !== null)
+  const alturas = () => elementos.map((e) => e.getBoundingClientRect().top + scrollY)
+  const antes = alturas()
+  const encontrados = new Set()
+  for (let y = 0; y < document.documentElement.scrollHeight; y += 450) {
+    scrollTo(0, y)
+    await new Promise((listo) => setTimeout(listo, 80))
+    alturas().forEach((altura, i) => {
+      if (Math.abs(altura - antes[i]) > 40) encontrados.add(elementos[i].getAttribute('class') ?? elementos[i].tagName)
+    })
+  }
+  return [...encontrados]
+})
+anotar('Duelo: al bajar, todo se queda en su sitio', movidos.length === 0, movidos.slice(0, 3).join(', '))
+
+// Los carteles no tapan los resultados del buscador
+for (const [ancho, alto] of [[1440, 1000], [375, 1000]]) {
+  await pagina.setViewportSize({ width: ancho, height: alto })
+  for (const esquina of ['Esquina naranja', 'Esquina verde']) {
+    await pagina.goto(`${base}/comparar`, { waitUntil: 'networkidle' })
+    const buscador = pagina.getByRole('combobox', { name: esquina })
+    await buscador.fill('bro')
+    await buscador.evaluate((e) => scrollTo(0, e.getBoundingClientRect().top + scrollY - 200))
+    const tapadas = await pagina.getByRole('option').evaluateAll((opciones) =>
+      opciones.filter((opcion) => {
+        const caja = opcion.getBoundingClientRect()
+        return [0.05, 0.5, 0.95].some((x) => !opcion.contains(document.elementFromPoint(caja.x + caja.width * x, caja.y + caja.height / 2)))
+      }).length,
+    )
+    const total = await pagina.getByRole('option').count()
+    anotar(`${esquina} a ${ancho} px: ningún resultado queda tapado`, total > 0 && tapadas === 0, `${tapadas} de ${total}`)
+  }
+}
+
+// El menú se puede pulsar desde la portada
+for (const [ancho, alto] of [[1440, 900], [375, 800]]) {
+  await pagina.setViewportSize({ width: ancho, height: alto })
+  for (const [texto, ruta] of [['Comparar', '/comparar'], ['Acerca de', '/acerca']]) {
+    await pagina.goto(`${base}/`, { waitUntil: 'networkidle' })
+    const enlace = pagina.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: texto })
+    const pulsado = await enlace.click({ timeout: 3000 }).then(() => true, () => false)
+    anotar(`Menú a ${ancho} px: «${texto}» se puede pulsar desde la portada`, pulsado && pagina.url().endsWith(ruta))
+  }
+}
 
 await navegador.close()
 const fallos = resultados.filter((r) => !r).length

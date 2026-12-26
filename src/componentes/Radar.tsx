@@ -3,7 +3,7 @@ import { EJES_RADAR, type PerfilPercentiles } from '../calculos/percentiles'
 import { MarcaArea } from './Marcas'
 import { useVisto } from './useVisto'
 
-const RADIO = 190
+const RADIO = 285
 const ANILLOS = [25, 50, 75, 100]
 
 interface Props {
@@ -59,7 +59,7 @@ export function Radar({ a, b, perfilA, perfilB, totalJugadores }: Props) {
           </span>
         </li>
       </ul>
-      <svg className="grafico-radar" viewBox="-330 -272 660 540" role="group" aria-label={`Radar de percentiles de ${a.ficha.nombre} y ${b.ficha.nombre}. ${resumen}.`}>
+      <svg className="grafico-radar" viewBox="-260 -346 520 696" role="group" aria-label={`Radar de percentiles de ${a.ficha.nombre} y ${b.ficha.nombre}. ${resumen}.`}>
         {ANILLOS.map((anillo) => (
           <polygon key={anillo} className="anillo" points={poligono(EJES_RADAR.map(() => anillo))} />
         ))}
@@ -97,14 +97,16 @@ interface PropsEtiqueta {
 function EtiquetaEje({ indice, nombre, valorA, valorB, apellidoA, apellidoB }: PropsEtiqueta) {
   const coseno = Math.cos(angulo(indice))
   const seno = Math.sin(angulo(indice))
-  const x = coseno * (RADIO + 22)
-  const y = seno * (RADIO + 26)
+  const enElCentro = Math.abs(coseno) < 0.2
+  // Las de los lados van en las esquinas libres, si no el radar queda pequeño.
   let ancla: 'middle' | 'start' | 'end' = 'middle'
-  if (coseno > 0.2) ancla = 'start'
-  if (coseno < -0.2) ancla = 'end'
-  let desplazamiento = -8
-  if (seno < -0.5) desplazamiento = -22
-  if (seno > 0.5) desplazamiento = 10
+  let x = 0
+  if (!enElCentro) {
+    ancla = coseno > 0 ? 'end' : 'start'
+    x = Math.sign(coseno) * (RADIO * Math.abs(coseno) + 10)
+  }
+  const separacion = enElCentro ? 16 : 62
+  const y = seno < 0 ? seno * RADIO - separacion - 24 : seno * RADIO + separacion + 16
   // Cuña invisible que hace de zona activa para el tooltip y el teclado.
   const inicio = angulo(indice - 0.5)
   const fin = angulo(indice + 0.5)
@@ -113,10 +115,10 @@ function EtiquetaEje({ indice, nombre, valorA, valorB, apellidoA, apellidoB }: P
   const tip = `${nombre}\n${apellidoA}: percentil ${valorA}\n${apellidoB}: percentil ${valorB}`
   return (
     <g>
-      <text className="etiqueta-eje" textAnchor={ancla} x={x.toFixed(1)} y={(y + desplazamiento).toFixed(1)}>
+      <text className="etiqueta-eje" textAnchor={ancla} x={x.toFixed(1)} y={y.toFixed(1)}>
         {nombre}
       </text>
-      <text className="valor-eje" textAnchor={ancla} x={x.toFixed(1)} y={(y + desplazamiento + 24).toFixed(1)}>
+      <text className="valor-eje" textAnchor={ancla} x={x.toFixed(1)} y={(y + 24).toFixed(1)}>
         {valorA} / {valorB}
       </text>
       <path className="cuna" d={cuna} tabIndex={0} role="img" data-tip={tip} aria-label={`${nombre}: ${apellidoA} percentil ${valorA}, ${apellidoB} percentil ${valorB}`} />

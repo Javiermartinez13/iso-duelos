@@ -31,6 +31,12 @@ async function revisar({ ruta, nombreTamano, viewport, tema }) {
   const errores = []
   pagina.on('pageerror', (e) => errores.push(String(e)))
   pagina.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()) })
+  await pagina.addInitScript(() => {
+    window.saltos = 0
+    new PerformanceObserver((lista) => {
+      for (const salto of lista.getEntries()) window.saltos += salto.value
+    }).observe({ type: 'layout-shift', buffered: true })
+  })
   await pagina.goto(`${base}${ruta}?tema=${tema}`, { waitUntil: 'networkidle' })
   await pagina.evaluate(() => document.fonts.ready)
   await pagina.waitForTimeout(300)
@@ -50,12 +56,14 @@ async function revisar({ ruta, nombreTamano, viewport, tema }) {
     }
     const pie = document.querySelector('footer')
     const hueco = pie ? Math.round(document.documentElement.scrollHeight - pie.getBoundingClientRect().bottom - scrollY) : 0
-    return { hueco, scroll: document.documentElement.scrollWidth > ancho, fuera: fuera.slice(0, 5), cortados: cortados.slice(0, 5), texto: document.body.innerText.length }
+    const saltos = Number(window.saltos.toFixed(3))
+    return { saltos, hueco, scroll: document.documentElement.scrollWidth > ancho, fuera: fuera.slice(0, 5), cortados: cortados.slice(0, 5), texto: document.body.innerText.length }
   })
   const nombre = `${ruta.replaceAll('/', '_') || '_inicio'}-${nombreTamano}-${tema}.png`
   await pagina.screenshot({ path: path.join(carpeta, nombre), fullPage: true })
   const erroresReales = errores.filter((e) => !e.includes('404'))
-  const mal = medida.hueco > 2 || medida.scroll || medida.fuera.length || medida.cortados.length || erroresReales.length || medida.texto < 200
+  // Más de 0,1 de CLS ya se nota al cargar.
+  const mal = medida.saltos > 0.1 || medida.hueco > 2 || medida.scroll || medida.fuera.length || medida.cortados.length || erroresReales.length || medida.texto < 200
   if (mal) {
     problemas++
     console.log(`PROBLEMA ${ruta} ${nombreTamano} ${tema}:`, JSON.stringify({ ...medida, errores: erroresReales }))
@@ -63,7 +71,7 @@ async function revisar({ ruta, nombreTamano, viewport, tema }) {
   await contexto.close()
 }
 
-// Cuatro páginas a la vez: la revisión completa tarda mucho menos.
+// De cuatro en cuatro para que no tarde tanto.
 await Promise.all(
   Array.from({ length: 4 }, async () => {
     while (pendientes.length > 0) await revisar(pendientes.shift())

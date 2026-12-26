@@ -1,9 +1,6 @@
 import type { Jugador } from '../datos/tipos'
 
-/**
- * En un duelo entre dos jugadores con el mismo apellido (Amen y Ausar Thompson),
- * los textos usan el nombre completo para que se sepa de quién hablan.
- */
+/** Si se apellidan igual (Amen y Ausar Thompson), los textos usan el nombre completo. */
 export function distinguirApellidos(a: Jugador, b: Jugador): [Jugador, Jugador] {
   if (a.ficha.apellido !== b.ficha.apellido) {
     return [a, b]

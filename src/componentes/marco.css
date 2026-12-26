@@ -1,4 +1,7 @@
+/* El z-index es por el «ISO» de la portada: su caja llega hasta aquí y tapaba los enlaces. */
 .nav {
+  position: relative;
+  z-index: 10;
   display: flex;
   align-items: center;
   gap: 28px;

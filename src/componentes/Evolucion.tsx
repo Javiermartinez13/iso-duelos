@@ -102,7 +102,7 @@ function GraficoEvolucion({ partidos, apellido }: { partidos: Partido[]; apellid
         </text>
       </svg>
       {/* El gráfico se recorre con el ratón; con teclado o lector de pantalla, esta tabla tiene lo mismo. */}
-      {/* Va dentro de un div: una tabla ignora la altura de 1 px y alargaba la página. */}
+      {/* El div hace falta: las tablas ignoran la altura de 1 px y alargaban la página. */}
       <div className="solo-lector">
         <table>
           <caption>

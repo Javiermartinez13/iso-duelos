@@ -173,7 +173,7 @@
   font: 400 0.95em/1 var(--f-cifra);
 }
 
-/* En el duelo va sobre la franja del VS, donde no tapa ningún dorsal. */
+/* Centrada, porque a la derecha tapaba el dorsal. */
 @media (min-width: 761px) {
   .rejilla:not(.rejilla-solo) ~ .pegatina {
     left: 50%;
@@ -280,7 +280,7 @@
     right: 8px;
   }
 
-  /* La cinta de la izquierda caería encima del menú. */
+  /* Pisaba el menú. */
   .pegatina::before {
     display: none;
   }
