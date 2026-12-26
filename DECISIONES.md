@@ -1,6 +1,6 @@
 # DECISIONES
 
-Registro de decisiones tomadas sin preguntar (o tras preguntar en la Fase 1). Una línea por decisión: fecha, decisión y motivo.
+Registro de decisiones del proyecto. Una línea por decisión: fecha, decisión y motivo.
 
 | Fecha | Decisión | Motivo |
 |---|---|---|
@@ -23,3 +23,4 @@ Registro de decisiones tomadas sin preguntar (o tras preguntar en la Fase 1). Un
 | 2026-12-26 | Pyright configurado en la raíz (`pyrightconfig.json`) apuntando a `scripts/.venv`. | Sin eso revisaba con el Python del sistema y daba por no instalada `nba_api`. |
 | 2026-12-26 | «Acerca de» explica el proceso siguiendo un tiro real, en lugar de cuatro bloques de texto. | Enseña los datos de verdad en cada paso y reutiliza el mapa de tiros, la pieza más reconocible de la web. |
 | 2026-12-26 | Cuando los dos jugadores se apellidan igual, los textos del duelo usan el nombre completo. | Hay nueve apellidos repetidos entre los 150 y la crónica no aclaraba de quién hablaba. |
+| 2026-12-26 | En escritorio, la etiqueta de temporada del duelo va sobre la franja del VS. | En la esquina derecha tapaba el dorsal del segundo jugador. |

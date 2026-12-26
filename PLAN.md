@@ -14,6 +14,7 @@
 - «Acerca de» rehecha a todo el ancho: sigue un tiro real (triple de Gilgeous-Alexander a Denver) desde la API hasta la pista, con la cuenta del tiro real y el aviso como nota pegada. Componente `CaminoDelTiro`; un test comprueba que los ejemplos coinciden con los datos publicados.
 - Comprobado en claro y oscuro de 320 a 1920 px, sin scroll horizontal y también si no cargan los tiros; 58 tests, linter, build, rutas y accesibilidad (0 incidencias) en verde.
 - Revisión visual repetida y corregida: hueco bajo la ficha, tintas de cada jugador en zonas y crónica, VS sin pisar nombres, carteles sin nombres partidos, radar más grande y crónica a todo el ancho. Los duelos con el mismo apellido usan el nombre completo.
+- Segunda revisión visual independiente (8,5/10): corregidos sus siete defectos (rótulo de esquina, porcentajes de la tabla, sombra de los carteles girados, etiqueta de temporada, separadores…). 61 tests, 80 páginas, 24 auditorías de accesibilidad, 16 interacciones y rutas en verde.
 - `README.md` con capturas y `EXPLICACION.md`. Las preguntas de entrevista y la ficha del portfolio son notas personales y quedan fuera del repositorio.
 
 **Hecho el 2026-12-09:**
@@ -147,7 +148,7 @@ Las tintas de jugador solo van en marcas (campos, barras, celdas, líneas); el t
 | 3 | Resto de pantallas (inicio, ficha, acerca de, 404) |
 | 4 | Fase 5 (verificación + revisores independientes) y Fase 6 (entrega) |
 
-Si una semana sobra cupo se adelanta trabajo; si falta, se para en un punto limpio (commit + este documento al día).
+Si una semana sobra tiempo se adelanta trabajo; si falta, se para en un punto limpio (commit + este documento al día).
 
 ## 8. Fases y tareas
 
@@ -218,7 +219,7 @@ src/
 - [x] Enlaces compartidos, recarga en cada ruta y 404 (con la ruta base de GitHub Pages): `herramientas/verificar-rutas.mjs`. — 2026-12-07
 - [x] Consola sin errores; tests, linter y build en verde. — 2026-12-07
 - [x] Revisión técnica independiente del código y de la web, como la haría un reclutador exigente (7,5/10). — 2026-12-07
-- [~] Revisión visual independiente solo con capturas: «¿parece genérica o de plantilla?» (primera ronda 7/10; falta repetirla tras los arreglos).
+- [x] Revisión visual independiente solo con capturas: «¿parece genérica o de plantilla?» (primera ronda 7/10; segunda 8,5/10, «no parece genérica», con sus siete defectos corregidos). — 2026-12-26
 - [x] Corregir lo encontrado y volver a comprobar. — 2026-12-26
 
 ### Fase 6 — Entrega
@@ -231,7 +232,7 @@ src/
 - [x] Las cuatro pantallas con datos reales y sin errores en consola.
 - [x] Probada en móvil y escritorio, claro y oscuro, con capturas.
 - [x] Enlaces compartidos y recarga funcionando en todas las rutas.
-- [ ] La revisión independiente de diseño ya no encuentra nada genérico o de plantilla.
+- [x] La revisión independiente de diseño ya no encuentra nada genérico o de plantilla.
 - [x] Tests y linter en verde.
 - [x] Documentos de la Fase 6 escritos.
 - [ ] Resumen final: qué se hizo, qué se comprobó y cómo, y limitaciones conocidas.
