@@ -140,7 +140,7 @@
 
 .fila {
   display: grid;
-  grid-template-columns: 84px 1fr 170px 1fr 84px;
+  grid-template-columns: 100px 1fr 160px 1fr 100px;
   align-items: center;
   padding: 10px 0;
   border-bottom: 1px solid color-mix(in srgb, var(--tinta) 30%, transparent);
@@ -521,7 +521,6 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  max-width: 620px;
 }
 
 .bloque-tendencia h3 span {
@@ -532,7 +531,6 @@
 
 .mini-grafico {
   width: 100%;
-  max-width: 620px;
   height: auto;
   display: block;
   overflow: visible;
@@ -549,7 +547,7 @@
 }
 
 .mini-grafico .eje-texto {
-  font: 500 15px var(--f-texto);
+  font: 500 11px var(--f-texto);
   fill: var(--tinta-2);
 }
 
@@ -637,6 +635,15 @@
 .esquina-b::before {
   background: var(--b);
   clip-path: polygon(6% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Margen de más junto al corte, para que ni el rótulo ni el campo lo pisen. */
+.esquina-a {
+  padding-right: 56px;
+}
+
+.esquina-b {
+  padding-left: 56px;
 }
 
 .esquina label {

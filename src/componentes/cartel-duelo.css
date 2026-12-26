@@ -173,6 +173,15 @@
   font: 400 0.95em/1 var(--f-cifra);
 }
 
+/* En el duelo va sobre la franja del VS, donde no tapa ningún dorsal. */
+@media (min-width: 761px) {
+  .rejilla:not(.rejilla-solo) ~ .pegatina {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%) rotate(2.4deg);
+  }
+}
+
 /* Entrada: los campos se deslizan hasta su registro y el VS cae encima. */
 @media (prefers-reduced-motion: no-preference) {
   .campos .plato-a {
@@ -269,6 +278,11 @@
     padding: 6px 10px;
     top: -10px;
     right: 8px;
+  }
+
+  /* La cinta de la izquierda caería encima del menú. */
+  .pegatina::before {
+    display: none;
   }
 }
 

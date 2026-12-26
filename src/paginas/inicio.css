@@ -16,7 +16,7 @@
 .marca-gigante {
   grid-area: marca;
   margin: 0 0 -0.08em -0.04em;
-  font: 400 clamp(180px, 31vw, 470px) / 0.8 var(--f-cifra);
+  font: 400 clamp(180px, 30vw, 452px) / 0.8 var(--f-cifra);
   letter-spacing: -0.04em;
   color: var(--tinta);
   text-shadow: 0.035em 0.02em 0 var(--a), -0.02em -0.015em 0 var(--b);
@@ -70,6 +70,7 @@
 
 .tira-lideres li {
   display: grid;
+  align-content: start;
   gap: 6px;
   padding: 20px 20px 22px 0;
 }

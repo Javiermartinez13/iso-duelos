@@ -60,7 +60,7 @@ export function Marco() {
             </span>
             <p>
               Proyecto personal sin relación con la NBA ni con sus equipos. <TextoDatos /> Sin logos ni fotos:
-              solo iniciales, dorsales y tinta.
+              solo nombres, dorsales y tinta.
             </p>
           </div>
         </footer>

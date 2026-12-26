@@ -9,6 +9,7 @@
   flex-wrap: wrap;
   gap: 0;
   margin: 0;
+  overflow: hidden;
   background: var(--franja);
   color: var(--franja-texto);
   font: 800 20px/1 var(--f-cartel);
@@ -17,11 +18,9 @@
 
 .datos-basicos span {
   padding: 16px 22px;
-  border-right: 2px solid color-mix(in srgb, var(--franja-texto) 40%, transparent);
-}
-
-.datos-basicos span:last-child {
-  border-right: 0;
+  /* La raya del primero de cada línea queda fuera de la caja y se recorta. */
+  margin-left: -2px;
+  border-left: 2px solid color-mix(in srgb, var(--franja-texto) 40%, transparent);
 }
 
 /* Cifras de portada: los números mandan, como en la cubierta de una revista. */
