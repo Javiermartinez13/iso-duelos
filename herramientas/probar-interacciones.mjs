@@ -2,7 +2,7 @@
 // Uso: node herramientas/probar-interacciones.mjs <url-base>
 import { chromium } from 'playwright-core'
 
-const base = process.argv[2] ?? 'http://localhost:4173/iso-duelo'
+const base = process.argv[2] ?? 'http://localhost:4173/iso-duelos'
 const navegador = await chromium.launch({ channel: 'chrome', headless: true })
 const contexto = await navegador.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
 await contexto.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(base).origin })

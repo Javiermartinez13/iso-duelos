@@ -4,7 +4,7 @@ import { chromium } from 'playwright-core'
 import { createRequire } from 'node:module'
 import { readFileSync } from 'node:fs'
 
-const base = process.argv[2] ?? 'http://localhost:4173/iso-duelo'
+const base = process.argv[2] ?? 'http://localhost:4173/iso-duelos'
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8')
 const RUTAS = ['/', '/comparar', '/comparar/shai-gilgeous-alexander/nikola-jokic', '/jugador/victor-wembanyama', '/acerca', '/no/existe']
 const navegador = await chromium.launch({ channel: 'chrome', headless: true })

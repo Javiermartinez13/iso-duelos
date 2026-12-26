@@ -6,7 +6,7 @@ import { chromium } from 'playwright-core'
 import { mkdirSync } from 'node:fs'
 import path from 'node:path'
 
-const [, , base = 'http://localhost:4173/iso-duelo', carpeta = 'capturas-revision'] = process.argv
+const [, , base = 'http://localhost:4173/iso-duelos', carpeta = 'capturas-revision'] = process.argv
 const JUGADORES = ['luka-doncic', 'nikola-jokic', 'victor-wembanyama', 'stephon-castle', 'lebron-james', 'jalen-brunson', 'cade-cunningham', 'tyrese-maxey', 'kevin-durant', 'deni-avdija', 'jabari-smith-jr', 'dennis-schroder']
 const DUELOS = [
   ['shai-gilgeous-alexander', 'nikola-jokic'],

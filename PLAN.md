@@ -20,7 +20,7 @@
 - Comprobado en escritorio y móvil, claro y oscuro, sin errores en consola; tests, linter, build y auditoría de accesibilidad (0 incidencias) en verde.
 
 **Hecho en la sesión del 2026-12-07 (tarde):**
-- Repositorio preparado para publicar: commits con el correo privado de GitHub; nombre provisional del repositorio `iso-duelo` (se decide al crearlo; nada del código depende de él).
+- Repositorio preparado para publicar: commits con el correo privado de GitHub; nombre del repositorio: `iso-duelos` (nada del código depende de él).
 - Verificación: 80 páginas (20 rutas × móvil/escritorio × claro/oscuro) sin errores, 16 pruebas de interacción, auditoría WCAG 2.1 AA con axe-core (0 incidencias) y rutas como en GitHub Pages. Scripts en `herramientas/`.
 - Revisión técnica independiente (7,5/10, «sí a entrevista») y revisión visual independiente (7/10). Corregido casi todo lo que señalaron: dependencias de Python fijadas y sus tests en CI, guardado seguro de los datos, comprobación de la forma de los JSON, red de seguridad ante errores, tests de hooks y componentes (56 en la web, 42 en Python), teclado en los gráficos, crónica como página de periódico con frases variadas, «Elige a dos» con cuadrilátero y pared de carteles, carteles distintos entre sí, pie sin caja y fondo sin costuras.
 
@@ -29,7 +29,7 @@
 2. Fase 6: README.md con capturas, EXPLICACION.md, ENTREVISTA.md, FICHA-PORTFOLIO.md y pasos exactos para crear el repositorio y publicar.
 
 **Para probar en local:** `npm run dev` · `npm test` · `npm run lint` · `npm run build` · tests de datos: `cd scripts && .venv/Scripts/python -m pytest -q`.
-Probar como en GitHub Pages (Git Bash): `MSYS_NO_PATHCONV=1 BASE=/iso-duelo/ npm run build` y `MSYS_NO_PATHCONV=1 node herramientas/servidor-pages.mjs /iso-duelo/ 4173`.
+Probar como en GitHub Pages (Git Bash): `MSYS_NO_PATHCONV=1 BASE=/iso-duelos/ npm run build` y `MSYS_NO_PATHCONV=1 node herramientas/servidor-pages.mjs /iso-duelos/ 4173`.
 
 ---
 
