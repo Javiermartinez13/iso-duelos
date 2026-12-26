@@ -57,8 +57,8 @@ function CartelCompleto({ indice, a, b, fichas }: PropsCartel) {
   )
 
   useEffect(() => {
-    document.title = `${a.ficha.apellido} contra ${b.ficha.apellido} · ISO`
-  }, [a, b])
+    document.title = 'Comparar · ISO'
+  }, [])
 
   return (
     <article className="comparador">

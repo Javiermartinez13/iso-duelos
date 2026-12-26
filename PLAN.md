@@ -32,7 +32,7 @@
 - Revisión técnica independiente (7,5/10, «sí a entrevista») y revisión visual independiente (7/10). Corregido casi todo lo que señalaron: dependencias de Python fijadas y sus tests en CI, guardado seguro de los datos, comprobación de la forma de los JSON, red de seguridad ante errores, tests de hooks y componentes (56 en la web, 42 en Python), teclado en los gráficos, crónica como página de periódico con frases variadas, «Elige a dos» con cuadrilátero y pared de carteles, carteles distintos entre sí, pie sin caja y fondo sin costuras.
 
 **Siguiente paso exacto:**
-1. Hacer público el repositorio, activar GitHub Actions y elegir «GitHub Actions» en Settings → Pages; lanzar el despliegue y comprobar la web publicada.
+1. Seguir puliendo detalles; publicar queda para más adelante. Cuando toque: hacer público el repositorio, activar GitHub Actions y elegir «GitHub Actions» en Settings → Pages; lanzar el despliegue y comprobar la web publicada.
 2. Poner el enlace en el portfolio.
 
 **Para probar en local:** `npm run dev` · `npm test` · `npm run lint` · `npm run build` · tests de datos: `cd scripts && .venv/Scripts/python -m pytest -q`.
