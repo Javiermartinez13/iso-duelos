@@ -32,8 +32,19 @@
 - Revisión técnica independiente (7,5/10, «sí a entrevista») y revisión visual independiente (7/10). Corregido casi todo lo que señalaron: dependencias de Python fijadas y sus tests en CI, guardado seguro de los datos, comprobación de la forma de los JSON, red de seguridad ante errores, tests de hooks y componentes (56 en la web, 42 en Python), teclado en los gráficos, crónica como página de periódico con frases variadas, «Elige a dos» con cuadrilátero y pared de carteles, carteles distintos entre sí, pie sin caja y fondo sin costuras.
 
 **Siguiente paso exacto:**
-1. Seguir puliendo detalles; publicar queda para más adelante. Cuando toque: hacer público el repositorio, activar GitHub Actions y elegir «GitHub Actions» en Settings → Pages; lanzar el despliegue y comprobar la web publicada.
-2. Poner el enlace en el portfolio.
+1. Corregir los detalles que salgan al usar la web. Si no hay ninguno, empezar «Adivina el jugador»: se ve un mapa de tiros sin nombre y se elige entre cuatro jugadores.
+2. Jugadores parecidos en cada ficha.
+3. Descargar el duelo como imagen.
+
+**Aplazado:** publicar en GitHub Pages (gratis, con el repositorio público). Cuando toque:
+1. Settings → General → Change visibility → Make public.
+2. Settings → Pages → Source: GitHub Actions.
+3. Actions → última ejecución → Re-run all jobs.
+4. Comprobar la web publicada, también en un móvil real, y poner el enlace en el portfolio.
+
+Hasta entonces, el aviso rojo de «Deployments» sale con cada subida; lo más probable es que sea por tener el repositorio privado.
+
+**Pendiente de leer:** `EXPLICACION.md`, para ajustar lo que no suene natural.
 
 **Para probar en local:** `npm run dev` · `npm test` · `npm run lint` · `npm run build` · tests de datos: `cd scripts && .venv/Scripts/python -m pytest -q`.
 Probar como en GitHub Pages (Git Bash): `MSYS_NO_PATHCONV=1 BASE=/iso-duelos/ npm run build` y `MSYS_NO_PATHCONV=1 node herramientas/servidor-pages.mjs /iso-duelos/ 4173`.
