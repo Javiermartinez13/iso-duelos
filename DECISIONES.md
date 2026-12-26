@@ -22,3 +22,4 @@ Registro de decisiones tomadas sin preguntar (o tras preguntar en la Fase 1). Un
 | 2026-12-07 | Commits con el correo privado de GitHub (noreply), configurado solo en este repositorio. | El repositorio será público y no debe mostrar el correo personal; GitHub sigue atribuyendo los commits a la cuenta. |
 | 2026-12-26 | Pyright configurado en la raíz (`pyrightconfig.json`) apuntando a `scripts/.venv`. | Sin eso revisaba con el Python del sistema y daba por no instalada `nba_api`. |
 | 2026-12-26 | «Acerca de» explica el proceso siguiendo un tiro real, en lugar de cuatro bloques de texto. | Enseña los datos de verdad en cada paso y reutiliza el mapa de tiros, la pieza más reconocible de la web. |
+| 2026-12-26 | Cuando los dos jugadores se apellidan igual, los textos del duelo usan el nombre completo. | Hay nueve apellidos repetidos entre los 150 y la crónica no aclaraba de quién hablaba. |

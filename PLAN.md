@@ -8,11 +8,13 @@
 ## Estado actual
 
 **Fecha de la última actualización:** 2026-12-26
-**Fase en curso:** Fase 5 — verificación (casi terminada).
+**Fase en curso:** Fase 6 — entrega (falta publicar).
 **Hecho el 2026-12-26:**
 - Scripts de datos: Pyright configurado con el entorno de `scripts/.venv` y tipos en `traducir_posicion`; 0 errores y los 42 tests de Python en verde.
 - «Acerca de» rehecha a todo el ancho: sigue un tiro real (triple de Gilgeous-Alexander a Denver) desde la API hasta la pista, con la cuenta del tiro real y el aviso como nota pegada. Componente `CaminoDelTiro`; un test comprueba que los ejemplos coinciden con los datos publicados.
 - Comprobado en claro y oscuro de 320 a 1920 px, sin scroll horizontal y también si no cargan los tiros; 58 tests, linter, build, rutas y accesibilidad (0 incidencias) en verde.
+- Revisión visual repetida y corregida: hueco bajo la ficha, tintas de cada jugador en zonas y crónica, VS sin pisar nombres, carteles sin nombres partidos, radar más grande y crónica a todo el ancho. Los duelos con el mismo apellido usan el nombre completo.
+- `README.md` con capturas y `EXPLICACION.md`. Las preguntas de entrevista y la ficha del portfolio son notas personales y quedan fuera del repositorio.
 
 **Hecho el 2026-12-09:**
 - Ficha: las medias secundarias pasan a tres tablas de pesaje en la franja oscura (Juego · Defensa y rebote · Tiro), con sello como las «medidas oficiales del duelo»; se añaden faltas, rebotes defensivos y ofensivos, e intentos de tiro de campo. Componente `MedidasFicha`.
@@ -25,8 +27,8 @@
 - Revisión técnica independiente (7,5/10, «sí a entrevista») y revisión visual independiente (7/10). Corregido casi todo lo que señalaron: dependencias de Python fijadas y sus tests en CI, guardado seguro de los datos, comprobación de la forma de los JSON, red de seguridad ante errores, tests de hooks y componentes (56 en la web, 42 en Python), teclado en los gráficos, crónica como página de periódico con frases variadas, «Elige a dos» con cuadrilátero y pared de carteles, carteles distintos entre sí, pie sin caja y fondo sin costuras.
 
 **Siguiente paso exacto:**
-1. Repetir la revisión visual independiente con capturas nuevas (`node herramientas/revision-masiva.mjs ...`) hasta que no vea nada genérico.
-2. Fase 6: README.md con capturas, EXPLICACION.md, ENTREVISTA.md, FICHA-PORTFOLIO.md y pasos exactos para crear el repositorio y publicar.
+1. Hacer público el repositorio, activar GitHub Actions y elegir «GitHub Actions» en Settings → Pages; lanzar el despliegue y comprobar la web publicada.
+2. Poner el enlace en el portfolio.
 
 **Para probar en local:** `npm run dev` · `npm test` · `npm run lint` · `npm run build` · tests de datos: `cd scripts && .venv/Scripts/python -m pytest -q`.
 Probar como en GitHub Pages (Git Bash): `MSYS_NO_PATHCONV=1 BASE=/iso-duelos/ npm run build` y `MSYS_NO_PATHCONV=1 node herramientas/servidor-pages.mjs /iso-duelos/ 4173`.
@@ -217,21 +219,19 @@ src/
 - [x] Consola sin errores; tests, linter y build en verde. — 2026-12-07
 - [x] Revisión técnica independiente del código y de la web, como la haría un reclutador exigente (7,5/10). — 2026-12-07
 - [~] Revisión visual independiente solo con capturas: «¿parece genérica o de plantilla?» (primera ronda 7/10; falta repetirla tras los arreglos).
-- [~] Corregir lo encontrado y volver a comprobar (técnico hecho; visual casi hecho, ver «Estado actual»).
+- [x] Corregir lo encontrado y volver a comprobar. — 2026-12-26
 
 ### Fase 6 — Entrega
-- [ ] README.md con capturas, qué hace, cómo funciona, tecnologías, cómo ejecutarlo y cómo actualizar datos.
-- [ ] EXPLICACION.md: cómo funciona cada parte paso a paso, con diagramas y analogías.
-- [ ] ENTREVISTA.md (10 preguntas con respuesta).
-- [ ] FICHA-PORTFOLIO.md (título, descripción corta, caso de estudio, tecnologías).
+- [x] README.md con capturas, qué hace, cómo funciona, tecnologías, cómo ejecutarlo y cómo actualizar datos.
+- [x] EXPLICACION.md: cómo funciona cada parte paso a paso, con diagramas y analogías.
 - [~] Workflow de GitHub Actions (hecho: `.github/workflows/desplegar.yml`) + pasos exactos para crear el repo y publicar en Pages.
 
 ## 9. «Terminado» significa
 - [ ] Build de producción funcionando y web correcta con la ruta base de GitHub Pages.
-- [ ] Las cuatro pantallas con datos reales y sin errores en consola.
-- [ ] Probada en móvil y escritorio, claro y oscuro, con capturas.
-- [ ] Enlaces compartidos y recarga funcionando en todas las rutas.
+- [x] Las cuatro pantallas con datos reales y sin errores en consola.
+- [x] Probada en móvil y escritorio, claro y oscuro, con capturas.
+- [x] Enlaces compartidos y recarga funcionando en todas las rutas.
 - [ ] La revisión independiente de diseño ya no encuentra nada genérico o de plantilla.
-- [ ] Tests y linter en verde.
-- [ ] Documentos de la Fase 6 escritos.
+- [x] Tests y linter en verde.
+- [x] Documentos de la Fase 6 escritos.
 - [ ] Resumen final: qué se hizo, qué se comprobó y cómo, y limitaciones conocidas.
