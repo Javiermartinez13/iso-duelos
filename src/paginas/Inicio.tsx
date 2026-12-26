@@ -4,6 +4,7 @@ import type { Indice, Medias } from '../datos/tipos'
 import { useIndice } from '../datos/useDatos'
 import { formatearNumero } from '../calculos/formato'
 import { lider } from '../calculos/lideres'
+import { BotonAzar } from '../componentes/BotonAzar'
 import { Buscador } from '../componentes/Buscador'
 import { ParedCarteles } from '../componentes/ParedCarteles'
 import { Cargando, ErrorDatos } from '../componentes/Estados'
@@ -63,6 +64,10 @@ function Pared({ indice }: { indice: Indice }) {
             marcador="Prueba con «Jokić» o con «BOS»"
             alElegir={(jugador) => navegar(`/jugador/${jugador.slug}`)}
           />
+          <p className="o-azar">
+            <span>¿No sabes por quién empezar?</span>
+            <BotonAzar jugadores={jugadores} />
+          </p>
         </div>
       </section>
 

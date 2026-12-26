@@ -4,19 +4,19 @@
   padding: 20px 0 40px;
 }
 
-/* Entrada: la marca gigante se sale de su columna y la definición se apoya en ella. */
+/* max-content para que el «ISO» no pise el texto. */
 .entrada {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: max-content minmax(0, 1fr);
   grid-template-areas: 'marca definicion' 'marca buscador';
-  gap: 24px 48px;
+  gap: 24px clamp(40px, 5.5vw, 84px);
   align-items: end;
 }
 
 .marca-gigante {
   grid-area: marca;
   margin: 0 0 -0.08em -0.04em;
-  font: 400 clamp(180px, 30vw, 452px) / 0.8 var(--f-cifra);
+  font: 400 clamp(180px, 27vw, 400px) / 0.8 var(--f-cifra);
   letter-spacing: -0.04em;
   color: var(--tinta);
   text-shadow: 0.035em 0.02em 0 var(--a), -0.02em -0.015em 0 var(--b);
@@ -55,6 +55,10 @@
 .buscador-portada {
   grid-area: buscador;
   max-width: 520px;
+}
+
+.buscador-portada .o-azar {
+  margin-top: 18px;
 }
 
 /* Líderes */

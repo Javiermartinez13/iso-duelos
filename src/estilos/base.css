@@ -155,6 +155,14 @@ a {
   color: var(--papel);
 }
 
+.o-azar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 0;
+}
+
 /* ===== Títulos de sección ===== */
 .titulo {
   font: 900 76px/0.86 var(--f-cartel);

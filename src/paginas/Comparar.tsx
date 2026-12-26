@@ -6,6 +6,7 @@ import { generarConclusiones } from '../calculos/conclusiones'
 import { distinguirApellidos } from '../calculos/nombres'
 import { perfilPercentiles } from '../calculos/percentiles'
 import { BarrasCaraACara } from '../componentes/BarrasCaraACara'
+import { BotonAzar } from '../componentes/BotonAzar'
 import { Buscador } from '../componentes/Buscador'
 import { CartelDuelo } from '../componentes/CartelDuelo'
 import { Cronica } from '../componentes/Cronica'
@@ -42,7 +43,7 @@ interface PropsCartel {
   indice: Indice
   a: Jugador
   b: Jugador
-  /** Las fichas sin retocar: en el cartel, el nombre de pila ya va aparte. */
+  /** Fichas originales para el cartel, que ya pone el nombre de pila aparte. */
   fichas: [Ficha, Ficha]
 }
 
@@ -110,6 +111,7 @@ function BajoCartel({ indice, a, b }: { indice: Indice; a: Jugador; b: Jugador }
         <button className="boton" type="button" aria-expanded={cambiando} onClick={() => setCambiando(!cambiando)}>
           Cambiar jugadores
         </button>
+        <BotonAzar jugadores={indice.jugadores} texto="Otro duelo al azar" />
         <button className="boton" type="button" onClick={copiarEnlace}>
           {copiado ? 'Enlace copiado' : 'Copiar enlace del duelo'}
         </button>
@@ -196,6 +198,10 @@ function ElegirDuelo({ indice }: { indice: Indice }) {
           />
         </div>
       </div>
+      <p className="o-azar">
+        <span>¿No te decides?</span>
+        <BotonAzar jugadores={indice.jugadores} />
+      </p>
       <h2 className="titulo-pequeno">O abre un cartel ya impreso</h2>
       <ParedCarteles jugadores={indice.jugadores} />
     </section>
