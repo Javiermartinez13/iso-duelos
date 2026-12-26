@@ -49,6 +49,8 @@
   font: 400 clamp(88px, 13vw, 210px) / 0.85 var(--f-cifra);
   letter-spacing: -0.03em;
   text-shadow: 6px 5px 0 var(--sombra-reg);
+  /* Aire para la coma decimal, que baja de la línea. */
+  padding-bottom: 0.09em;
 }
 
 .cifras-portada li + li .cifra-enorme {

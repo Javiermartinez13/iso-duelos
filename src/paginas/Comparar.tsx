@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
-import type { Indice, Jugador } from '../datos/tipos'
+import type { Ficha, Indice, Jugador } from '../datos/tipos'
 import { useIndice, useJugadores } from '../datos/useDatos'
 import { generarConclusiones } from '../calculos/conclusiones'
+import { distinguirApellidos } from '../calculos/nombres'
 import { perfilPercentiles } from '../calculos/percentiles'
 import { BarrasCaraACara } from '../componentes/BarrasCaraACara'
 import { Buscador } from '../componentes/Buscador'
@@ -33,15 +34,23 @@ function Duelo({ indice, slugA, slugB }: { indice: Indice; slugA: string; slugB:
   if (jugadores.tipo === 'cargando') return <Cargando />
   if (jugadores.tipo === 'error') return <ErrorDatos reintentar={jugadores.reintentar} />
   if (jugadores.tipo === 'no-encontrado') return <SinJugador />
-  const [a, b] = jugadores.datos
-  return <CartelCompleto indice={indice} a={a} b={b} />
+  const [a, b] = distinguirApellidos(jugadores.datos[0], jugadores.datos[1])
+  return <CartelCompleto indice={indice} a={a} b={b} fichas={[jugadores.datos[0].ficha, jugadores.datos[1].ficha]} />
 }
 
-function CartelCompleto({ indice, a, b }: { indice: Indice; a: Jugador; b: Jugador }) {
+interface PropsCartel {
+  indice: Indice
+  a: Jugador
+  b: Jugador
+  /** Las fichas sin retocar: en el cartel, el nombre de pila ya va aparte. */
+  fichas: [Ficha, Ficha]
+}
+
+function CartelCompleto({ indice, a, b, fichas }: PropsCartel) {
   const todas = useMemo(() => indice.jugadores.map((j) => j.medias), [indice])
   const perfilA = useMemo(() => perfilPercentiles(a.medias, todas), [a, todas])
   const perfilB = useMemo(() => perfilPercentiles(b.medias, todas), [b, todas])
-  const frases = useMemo(
+  const conclusiones = useMemo(
     () => generarConclusiones({ apellido: a.ficha.apellido, medias: a.medias, tiros: a.tiros }, { apellido: b.ficha.apellido, medias: b.medias, tiros: b.tiros }),
     [a, b],
   )
@@ -53,7 +62,7 @@ function CartelCompleto({ indice, a, b }: { indice: Indice; a: Jugador; b: Jugad
   return (
     <article className="comparador">
       <header className="cartel">
-        <CartelDuelo a={a.ficha} b={b.ficha} temporada={indice.temporada} />
+        <CartelDuelo a={fichas[0]} b={fichas[1]} temporada={indice.temporada} />
         <Medidas a={a} b={b} />
         <BajoCartel indice={indice} a={a} b={b} />
       </header>
@@ -61,7 +70,7 @@ function CartelCompleto({ indice, a, b }: { indice: Indice; a: Jugador; b: Jugad
         <BarrasCaraACara a={a} b={b} />
         <Radar a={a} b={b} perfilA={perfilA} perfilB={perfilB} totalJugadores={indice.jugadores.length} />
         <SeccionMapas a={a} b={b} />
-        <Cronica frases={frases} />
+        <Cronica conclusiones={conclusiones} />
         <Tendencia a={a} b={b} />
       </div>
     </article>

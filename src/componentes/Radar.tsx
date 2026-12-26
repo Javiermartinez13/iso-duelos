@@ -3,7 +3,7 @@ import { EJES_RADAR, type PerfilPercentiles } from '../calculos/percentiles'
 import { MarcaArea } from './Marcas'
 import { useVisto } from './useVisto'
 
-const RADIO = 150
+const RADIO = 190
 const ANILLOS = [25, 50, 75, 100]
 
 interface Props {
@@ -59,7 +59,7 @@ export function Radar({ a, b, perfilA, perfilB, totalJugadores }: Props) {
           </span>
         </li>
       </ul>
-      <svg className="grafico-radar" viewBox="-315 -232 630 460" role="group" aria-label={`Radar de percentiles de ${a.ficha.nombre} y ${b.ficha.nombre}. ${resumen}.`}>
+      <svg className="grafico-radar" viewBox="-330 -272 660 540" role="group" aria-label={`Radar de percentiles de ${a.ficha.nombre} y ${b.ficha.nombre}. ${resumen}.`}>
         {ANILLOS.map((anillo) => (
           <polygon key={anillo} className="anillo" points={poligono(EJES_RADAR.map(() => anillo))} />
         ))}

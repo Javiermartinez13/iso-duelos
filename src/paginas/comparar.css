@@ -421,8 +421,17 @@
 
 .zonas td.destaca {
   font-weight: 700;
-  text-decoration: underline 3px var(--sombra-reg);
+  text-decoration: underline 3px var(--tinta-lado);
   text-underline-offset: 4px;
+}
+
+/* El subrayado va en la tinta de cada jugador, igual que su mapa. */
+.pista-a {
+  --tinta-lado: var(--a);
+}
+
+.pista-b {
+  --tinta-lado: var(--b);
 }
 
 /* Crónica: página de periódico, sin título de sección. */
@@ -435,8 +444,7 @@
 
 .cronica-titular {
   margin: 0;
-  max-width: 24ch;
-  font: 900 clamp(44px, 5.4vw, 76px) / 0.95 var(--f-cartel);
+  font: 900 clamp(44px, 6.8vw, 98px) / 0.92 var(--f-cartel);
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -448,23 +456,39 @@
 }
 
 .cronica-columnas {
-  columns: 3 260px;
-  column-gap: 40px;
-  column-rule: 1px solid color-mix(in srgb, var(--tinta) 35%, transparent);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px 40px;
   font-size: 18px;
   line-height: 1.5;
 }
 
 .cronica-columnas p {
-  margin: 0 0 14px;
-  break-inside: avoid;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 3px solid var(--tinta);
+}
+
+.cronica-columnas .habla-de-a {
+  border-top-color: var(--a);
+}
+
+.cronica-columnas .habla-de-b {
+  border-top-color: var(--b);
 }
 
 .cronica-columnas p:first-child::first-letter {
   float: left;
   font: 400 3.4em/0.8 var(--f-cifra);
   margin: 6px 8px 0 0;
+}
+
+.cronica-columnas .habla-de-a:first-child::first-letter {
   color: var(--a);
+}
+
+.cronica-columnas .habla-de-b:first-child::first-letter {
+  color: var(--b);
 }
 
 /* Tendencia: bloque secundario, título pequeño y las dos gráficas lado a lado. */
@@ -497,7 +521,7 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  max-width: 470px;
+  max-width: 620px;
 }
 
 .bloque-tendencia h3 span {
@@ -508,7 +532,7 @@
 
 .mini-grafico {
   width: 100%;
-  max-width: 470px;
+  max-width: 620px;
   height: auto;
   display: block;
   overflow: visible;
@@ -632,9 +656,9 @@
 
 .vs-pequeno {
   font: 400 72px/1 var(--f-cifra);
-  color: #ecebe4;
+  color: var(--tinta);
   transform: rotate(-7deg);
-  text-shadow: 4px 4px 0 #1a1a1a;
+  text-shadow: 4px 4px 0 var(--sombra-reg);
 }
 
 .elegir-duelo .titulo-pequeno {
@@ -683,6 +707,16 @@
 
   .medidas .cifra {
     font-size: 20px;
+  }
+
+  .bajo-cartel .boton {
+    flex: 1 1 100%;
+    padding: 14px;
+  }
+
+  .bajo-cartel .temporada a {
+    display: inline-block;
+    padding: 6px 0;
   }
 
   .cambiar-duelo {

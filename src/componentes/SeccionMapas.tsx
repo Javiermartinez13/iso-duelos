@@ -62,7 +62,7 @@ function PistaJugador({ jugador, rival, lado, vista }: PropsPista) {
   const total = jugador.tiros.length
   const acierto = total === 0 ? 0 : (anotados / total) * 100
   return (
-    <figure className="pista">
+    <figure className={`pista pista-${lado}`}>
       <figcaption>
         <b>{jugador.ficha.apellido}</b>
         <span>

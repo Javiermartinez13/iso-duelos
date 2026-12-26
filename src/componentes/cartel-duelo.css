@@ -58,7 +58,7 @@
   margin: 0;
   font-weight: 400;
   display: grid;
-  grid-template-columns: minmax(0, 43fr) minmax(0, 14fr) minmax(0, 43fr);
+  grid-template-columns: minmax(0, 41fr) minmax(0, 18fr) minmax(0, 41fr);
   align-items: start;
   min-height: 526px;
   color: var(--sobre-campo);
@@ -121,7 +121,7 @@
   justify-self: center;
   position: relative;
   z-index: 2;
-  font: 400 168px/1 var(--f-cifra);
+  font: 400 clamp(84px, 11.2vw, 160px) / 1 var(--f-cifra);
   color: #ecebe4;
   transform: rotate(-7deg);
   text-shadow: 6px 5px 0 #1a1a1a;

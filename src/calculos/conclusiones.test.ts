@@ -36,8 +36,24 @@ const jokic: Contendiente = {
   tiros: tirosPorZona({ aro: [325, 239], pintura: [394, 227], media: [118, 66], frontal: [277, 102], esquina: [18, 10] }),
 }
 
+function frasesDe(a: Contendiente, b: Contendiente): string[] {
+  return generarConclusiones(a, b).map((c) => c.frase)
+}
+
 describe('conclusiones automáticas', () => {
-  const frases = generarConclusiones(sga, jokic)
+  const frases = frasesDe(sga, jokic)
+
+  it('cada conclusión sabe de qué jugador habla', () => {
+    for (const { frase, lado } of generarConclusiones(sga, jokic)) {
+      if (frase.startsWith('Gilgeous-Alexander')) {
+        expect(lado).toBe('a')
+      } else if (frase.startsWith('Jokić')) {
+        expect(lado).toBe('b')
+      } else {
+        expect(lado).toBeNull()
+      }
+    }
+  })
 
   it('genera entre 3 y 5 frases', () => {
     expect(frases.length).toBeGreaterThanOrEqual(3)
@@ -70,13 +86,13 @@ describe('conclusiones automáticas', () => {
 
   it('cuando el tiro real es casi igual lo dice como empate', () => {
     const gemelo: Contendiente = { ...jokic, apellido: 'Gemelo', medias: { ...mediasSga, pts: 31.2 } }
-    const empate = generarConclusiones(sga, gemelo)
+    const empate = frasesDe(sga, gemelo)
     expect(empate.some((f) => f.startsWith('En tiro real están casi empatados'))).toBe(true)
   })
 
   it('dos jugadores idénticos no dan diferencias inventadas', () => {
     const copia: Contendiente = { ...sga, apellido: 'Copia' }
-    const iguales = generarConclusiones(sga, copia)
+    const iguales = frasesDe(sga, copia)
     expect(iguales.length).toBeGreaterThanOrEqual(1)
     expect(iguales.every((f) => !f.includes('mucho más'))).toBe(true)
   })

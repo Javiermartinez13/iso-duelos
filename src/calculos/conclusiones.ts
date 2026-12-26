@@ -9,8 +9,13 @@ export interface Contendiente {
   tiros: Tiro[]
 }
 
-interface Candidata {
+export interface Conclusion {
   frase: string
+  /** De quién habla la frase; null si habla de los dos por igual. */
+  lado: 'a' | 'b' | null
+}
+
+interface Candidata extends Conclusion {
   /** Cuánto llama la atención la diferencia (0-1, diferencia relativa). */
   peso: number
 }
@@ -49,14 +54,14 @@ const MAS_VOLUMEN: Record<Zona, string> = {
  * Compara a dos jugadores y devuelve las diferencias más llamativas como frases
  * de crónica. Siempre incluye la comparación de eficiencia (tiro real).
  */
-export function generarConclusiones(a: Contendiente, b: Contendiente): string[] {
+export function generarConclusiones(a: Contendiente, b: Contendiente): Conclusion[] {
   const candidatas = [
     ...diferenciasDeVolumen(a, b),
     ...diferenciasDeAcierto(a, b),
     ...diferenciasDeMedias(a, b),
   ]
   candidatas.sort((x, y) => y.peso - x.peso)
-  const elegidas = candidatas.slice(0, MAXIMO_DE_FRASES - 1).map((c) => c.frase)
+  const elegidas = candidatas.slice(0, MAXIMO_DE_FRASES - 1).map(({ frase, lado }) => ({ frase, lado }))
   return [...elegidas, fraseTiroReal(a, b)]
 }
 
@@ -79,6 +84,7 @@ function diferenciasDeVolumen(a: Contendiente, b: Contendiente): Candidata[] {
     const [quien, mas, menos] = aTiraMas ? [a, zonaA, zonaB] : [b, zonaB, zonaA]
     candidatas.push({
       frase: `${quien.apellido} ${MAS_VOLUMEN[zonaA.zona]}: ${formatearNumero(mas.porPartido)} intentos por partido frente a ${formatearNumero(menos.porPartido)}.`,
+      lado: aTiraMas ? 'a' : 'b',
       peso: relativa,
     })
   }
@@ -101,6 +107,7 @@ function diferenciasDeAcierto(a: Contendiente, b: Contendiente): Candidata[] {
     const [quien, mejor, peor] = aAciertaMas ? [a, zonaA, zonaB] : [b, zonaB, zonaA]
     candidatas.push({
       frase: `${quien.apellido} es más certero ${LUGAR[zonaA.zona]}: ${formatearPorcentaje(mejor.pct)} de acierto frente a ${formatearPorcentaje(peor.pct)}.`,
+      lado: aAciertaMas ? 'a' : 'b',
       peso: diferencia / 100 + 0.2,
     })
   }
@@ -125,21 +132,24 @@ function diferenciasDeMedias(a: Contendiente, b: Contendiente): Candidata[] {
     const [quien, mayor, menor] = aGana ? [a, valorA, valorB] : [b, valorB, valorA]
     candidatas.push({
       frase: comparacion.frase(quien.apellido, formatearNumero(mayor), formatearNumero(menor)),
+      lado: aGana ? 'a' : 'b',
       peso: diferencia / mayor,
     })
   }
   return candidatas
 }
 
-function fraseTiroReal(a: Contendiente, b: Contendiente): string {
+function fraseTiroReal(a: Contendiente, b: Contendiente): Conclusion {
   const tiroA = tiroReal(a.medias)
   const tiroB = tiroReal(b.medias)
   if (Math.abs(tiroA - tiroB) < TIRO_REAL_EMPATE) {
-    return `En tiro real están casi empatados: ${formatearPorcentaje(tiroA)} frente a ${formatearPorcentaje(tiroB)}.`
+    const frase = `En tiro real están casi empatados: ${formatearPorcentaje(tiroA)} frente a ${formatearPorcentaje(tiroB)}.`
+    return { frase, lado: null }
   }
   const aEsMejor = tiroA > tiroB
   const [quien, mejor, peor] = aEsMejor ? [a, tiroA, tiroB] : [b, tiroB, tiroA]
-  return `${quien.apellido} es más eficiente: ${formatearPorcentaje(mejor)} de tiro real frente a ${formatearPorcentaje(peor)}.`
+  const frase = `${quien.apellido} es más eficiente: ${formatearPorcentaje(mejor)} de tiro real frente a ${formatearPorcentaje(peor)}.`
+  return { frase, lado: aEsMejor ? 'a' : 'b' }
 }
 
 function buscarZona(zonas: ResumenZona[], zona: Zona): ResumenZona {

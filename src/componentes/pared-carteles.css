@@ -17,6 +17,20 @@
   background: linear-gradient(195deg, var(--a) 0 52%, var(--b) 52% 100%);
 }
 
+/* Con el corte cayendo hacia la derecha, los nombres cambian de lado para no pisarlo. */
+.carteles li:nth-child(even):not(:nth-child(3n)) .cartelito-a {
+  text-align: right;
+}
+
+.carteles li:nth-child(even):not(:nth-child(3n)) .cartelito-b {
+  text-align: left;
+  margin-top: 16px;
+}
+
+.carteles li:nth-child(even):not(:nth-child(3n)) .cartelito-titular {
+  justify-self: end;
+}
+
 .carteles li:nth-child(3n) .cartelito {
   background: linear-gradient(90deg, var(--a) 0 50%, var(--b) 50% 100%);
   grid-template-columns: 1fr auto 1fr;
@@ -41,9 +55,9 @@
 
 .carteles li:nth-child(3n) .cartelito::before {
   left: auto;
-  right: -14px;
-  top: 30%;
-  transform: rotate(84deg);
+  right: -16px;
+  top: 4px;
+  transform: rotate(42deg);
 }
 
 /* El primero es el cartel principal de la pared: ocupa el doble. */
@@ -155,5 +169,11 @@
   .cartelito-a,
   .cartelito-b {
     font-size: 40px;
+  }
+
+  /* En móvil el margen es menor: la cinta no puede asomar fuera de la pantalla. */
+  .carteles li:nth-child(3n) .cartelito::before {
+    right: -6px;
+    width: 56px;
   }
 }

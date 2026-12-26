@@ -102,31 +102,34 @@ function GraficoEvolucion({ partidos, apellido }: { partidos: Partido[]; apellid
         </text>
       </svg>
       {/* El gráfico se recorre con el ratón; con teclado o lector de pantalla, esta tabla tiene lo mismo. */}
-      <table className="solo-lector">
-        <caption>
-          {opcion.nombre} de {apellido} partido a partido
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Fecha</th>
-            <th scope="col">Rival</th>
-            <th scope="col">{opcion.nombre}</th>
-            <th scope="col">Resultado</th>
-          </tr>
-        </thead>
-        <tbody>
-          {partidos.map((partido) => (
-            <tr key={partido.fecha}>
-              <td>{formatearFecha(partido.fecha)}</td>
-              <td>
-                {partido.local ? 'contra' : 'en casa de'} {partido.rival}
-              </td>
-              <td>{partido[estadistica]}</td>
-              <td>{partido.victoria ? 'victoria' : 'derrota'}</td>
+      {/* Va dentro de un div: una tabla ignora la altura de 1 px y alargaba la página. */}
+      <div className="solo-lector">
+        <table>
+          <caption>
+            {opcion.nombre} de {apellido} partido a partido
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Fecha</th>
+              <th scope="col">Rival</th>
+              <th scope="col">{opcion.nombre}</th>
+              <th scope="col">Resultado</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {partidos.map((partido) => (
+              <tr key={partido.fecha}>
+                <td>{formatearFecha(partido.fecha)}</td>
+                <td>
+                  {partido.local ? 'contra' : 'en casa de'} {partido.rival}
+                </td>
+                <td>{partido[estadistica]}</td>
+                <td>{partido.victoria ? 'victoria' : 'derrota'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <ul className="leyenda leyenda-evolucion">
         <li>
           <svg width="14" height="18" aria-hidden="true"><rect width="14" height="18" style={{ fill: 'var(--a)' }} /></svg>
