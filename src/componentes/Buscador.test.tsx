@@ -34,7 +34,7 @@ describe('Buscador', () => {
     const campo = screen.getByRole('combobox', { name: 'Busca' })
     await userEvent.type(campo, 'zzz{ArrowDown}')
     expect(screen.getByRole('status').textContent).toContain('Ningún jugador')
-    expect(screen.getByRole('status').textContent).toContain('los 2 con más minutos')
+    expect(screen.getByRole('status').textContent).toContain('los 2 jugadores con más minutos')
     expect(screen.queryAllByRole('option')).toHaveLength(0)
     expect(campo.getAttribute('aria-activedescendant')).toBeNull()
   })

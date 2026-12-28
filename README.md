@@ -12,7 +12,7 @@ En baloncesto, una *iso* es la jugada en la que el equipo despeja un lado de la 
 
 - **Comparar a dos jugadores**: barras enfrentadas, radar de percentiles, mapas de tiros y conclusiones en texto. Cada duelo tiene su propia dirección para compartirlo.
 - **Abrir la ficha de un jugador**: sus medias, la temporada partido a partido y su mapa de tiros con filtros.
-- **Buscar** entre los 150 jugadores con más minutos, por nombre (con o sin tildes) o por equipo.
+- **Buscar** entre 158 jugadores (los 150 con más minutos y 8 que jugaron menos), por nombre (con o sin tildes) o por equipo.
 - **Duelo al azar**, para quien no sabe por dónde empezar: sortea a dos jugadores con una anotación parecida.
 - Verlo en claro («cartel de día») o en oscuro («cartel de noche»), en móvil o en escritorio.
 
@@ -30,7 +30,7 @@ flowchart LR
   D -->|GitHub Actions| E[GitHub Pages]
 ```
 
-Un script de Python descarga los datos, los limpia, los valida y los guarda como JSON dentro del repositorio. La web es estática y solo lee esos ficheros: no hay servidor ni claves, y sigue funcionando aunque la API no responda. Son 124.333 tiros y 10.671 actuaciones, repartidos en un índice ligero y un fichero por jugador.
+Un script de Python descarga los datos, los limpia, los valida y los guarda como JSON dentro del repositorio. La web es estática y solo lee esos ficheros: no hay servidor ni claves, y sigue funcionando aunque la API no responda. Son 129.584 tiros y 10.985 actuaciones, repartidos en un índice ligero y un fichero por jugador.
 
 ## Tecnologías
 
@@ -95,7 +95,8 @@ maquetas/         las tres direcciones de diseño que se probaron
 
 ## Limitaciones
 
-- Solo la temporada regular 2025-26 y los 150 jugadores con más minutos. Los percentiles se calculan entre ellos, no con toda la liga.
+- Solo la temporada regular 2025-26 y 158 jugadores: los 150 con más minutos y 8 que jugaron menos, pero con al menos 30 partidos y 20 puntos de media (Curry, Antetokounmpo, Embiid…). Llevan una marca con sus partidos.
+- Los percentiles, los puestos y los líderes se calculan entre los 150, no con toda la liga.
 - La API de origen no es oficial ni está documentada y podría cambiar.
 
 ## Aviso

@@ -9,6 +9,7 @@ from pathlib import Path
 
 from nba_api.stats.endpoints import (
     commonplayerinfo,
+    commonteamroster,
     leaguedashplayerstats,
     playergamelog,
     shotchartdetail,
@@ -37,6 +38,13 @@ def ficha_jugador(jugador_id):
     return _pedir(
         f"ficha_{jugador_id}",
         lambda: commonplayerinfo.CommonPlayerInfo(player_id=jugador_id, timeout=TIEMPO_MAXIMO),
+    )
+
+
+def plantilla_equipo(equipo_id, temporada):
+    return _pedir(
+        f"plantilla_{equipo_id}_{temporada}",
+        lambda: commonteamroster.CommonTeamRoster(team_id=equipo_id, season=temporada, timeout=TIEMPO_MAXIMO),
     )
 
 

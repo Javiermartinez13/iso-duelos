@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Jugador } from '../datos/tipos'
 import { formatearNumero } from '../calculos/formato'
+import { MarcaPartidos } from './MarcaPartidos'
 
 interface Fila {
   nombre: string
@@ -12,6 +13,13 @@ function cifra(texto: string | number) {
   return <span className="cifra">{texto}</span>
 }
 
+function partidos({ ficha, medias }: Jugador) {
+  if (ficha.anadido) {
+    return <MarcaPartidos partidos={medias.pj} />
+  }
+  return cifra(medias.pj)
+}
+
 /** «Medidas oficiales del combate»: la tabla de pesaje de los carteles de boxeo. */
 export function Medidas({ a, b }: { a: Jugador; b: Jugador }) {
   const filas: Fila[] = [
@@ -21,7 +29,7 @@ export function Medidas({ a, b }: { a: Jugador; b: Jugador }) {
     { nombre: 'Altura', a: <>{cifra(formatearNumero(a.ficha.altura, 2))} m</>, b: <>{cifra(formatearNumero(b.ficha.altura, 2))} m</> },
     { nombre: 'Edad', a: <>{cifra(a.ficha.edad)} años</>, b: <>{cifra(b.ficha.edad)} años</> },
     { nombre: 'País', a: a.ficha.pais, b: b.ficha.pais },
-    { nombre: 'Partidos', a: cifra(a.medias.pj), b: cifra(b.medias.pj) },
+    { nombre: 'Partidos', a: partidos(a), b: partidos(b) },
     { nombre: 'Minutos', a: <>{cifra(formatearNumero(a.medias.min))} por partido</>, b: <>{cifra(formatearNumero(b.medias.min))} por partido</> },
   ]
   return (

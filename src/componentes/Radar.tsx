@@ -32,6 +32,7 @@ function poligono(valores: number[]): string {
  * redondos; B en rayado con línea discontinua y puntos cuadrados.
  */
 export function Radar({ a, b, perfilA, perfilB, totalJugadores }: Props) {
+  const anadidos = [a, b].filter((jugador) => jugador.ficha.anadido).map((jugador) => jugador.ficha.apellido)
   const [referencia, visto] = useVisto<HTMLElement>()
   const valoresA = EJES_RADAR.map((eje) => perfilA[eje.clave])
   const valoresB = EJES_RADAR.map((eje) => perfilB[eje.clave])
@@ -44,6 +45,7 @@ export function Radar({ a, b, perfilA, perfilB, totalJugadores }: Props) {
       <p className="nota">
         Posición de cada uno entre los {totalJugadores} jugadores con más minutos; 100 es el mejor. Junto a cada
         eje, {a.ficha.apellido} / {b.ficha.apellido}.
+        {anadidos.length > 0 && ` ${anadidos.join(' y ')} no ${anadidos.length === 1 ? 'está' : 'están'} entre ellos: se marca dónde ${anadidos.length === 1 ? 'quedaría' : 'quedarían'}.`}
       </p>
       <ul className="leyenda leyenda-radar">
         <li>

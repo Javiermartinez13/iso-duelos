@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { describirPlantilla } from '../calculos/plantilla'
 import { useIndice } from '../datos/useDatos'
 import './estados.css'
 
@@ -31,8 +32,8 @@ export function SinJugador({ slug }: { slug?: string }) {
   const indice = useIndice()
   const alcance =
     indice.tipo === 'listo'
-      ? `Solo están los ${indice.datos.jugadores.length} jugadores con más minutos de la temporada ${indice.datos.temporada}.`
-      : 'Solo están los jugadores con más minutos de la temporada.'
+      ? `De la temporada ${indice.datos.temporada} solo están ${describirPlantilla(indice.datos.jugadores)}.`
+      : 'No están todos los jugadores de la temporada.'
   return (
     <div className="estado" role="alert">
       <p className="estado-titulo">Ese jugador no está en el cartel</p>

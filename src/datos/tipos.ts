@@ -19,6 +19,8 @@ export interface Ficha {
   altura: number
   edad: number
   pais: string
+  /** No está entre los 150 con más minutos: se añadió con la regla de calculos/plantilla.ts. */
+  anadido?: true
 }
 
 export interface Medias {

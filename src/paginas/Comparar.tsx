@@ -5,6 +5,7 @@ import { useIndice, useJugadores } from '../datos/useDatos'
 import { generarConclusiones } from '../calculos/conclusiones'
 import { distinguirApellidos } from '../calculos/nombres'
 import { perfilPercentiles } from '../calculos/percentiles'
+import { describirPlantilla, losDeMasMinutos } from '../calculos/plantilla'
 import { BarrasCaraACara } from '../componentes/BarrasCaraACara'
 import { BotonAzar } from '../componentes/BotonAzar'
 import { Buscador } from '../componentes/Buscador'
@@ -48,7 +49,7 @@ interface PropsCartel {
 }
 
 function CartelCompleto({ indice, a, b, fichas }: PropsCartel) {
-  const todas = useMemo(() => indice.jugadores.map((j) => j.medias), [indice])
+  const todas = useMemo(() => losDeMasMinutos(indice.jugadores).map((j) => j.medias), [indice])
   const perfilA = useMemo(() => perfilPercentiles(a.medias, todas), [a, todas])
   const perfilB = useMemo(() => perfilPercentiles(b.medias, todas), [b, todas])
   const conclusiones = useMemo(
@@ -69,7 +70,7 @@ function CartelCompleto({ indice, a, b, fichas }: PropsCartel) {
       </header>
       <div className="cuerpo">
         <BarrasCaraACara a={a} b={b} />
-        <Radar a={a} b={b} perfilA={perfilA} perfilB={perfilB} totalJugadores={indice.jugadores.length} />
+        <Radar a={a} b={b} perfilA={perfilA} perfilB={perfilB} totalJugadores={todas.length} />
         <SeccionMapas a={a} b={b} />
         <Cronica conclusiones={conclusiones} />
         <Tendencia a={a} b={b} />
@@ -174,7 +175,7 @@ function ElegirDuelo({ indice }: { indice: Indice }) {
         Elige a dos
       </h1>
       <p className="nota">
-        Cualquiera de los {indice.jugadores.length} jugadores con más minutos de la temporada {indice.temporada}.
+        De la temporada {indice.temporada} están {describirPlantilla(indice.jugadores)}.
       </p>
       <div className="cuadrilatero">
         <div className={naranja ? 'esquina esquina-a elegida' : 'esquina esquina-a'}>

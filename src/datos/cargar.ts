@@ -7,7 +7,7 @@ const RUTA_DATOS = `${import.meta.env.BASE_URL}datos/`
 let indice: Promise<Indice> | null = null
 const jugadores = new Map<string, Promise<Jugador>>()
 
-/** El jugador pedido no está entre los datos (dirección mal escrita o fuera de los 150). */
+/** El jugador pedido no está entre los datos (dirección mal escrita o que no entró en la selección). */
 export class JugadorNoEncontrado extends Error {}
 
 export function cargarIndice(): Promise<Indice> {

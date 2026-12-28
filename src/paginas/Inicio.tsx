@@ -4,6 +4,7 @@ import type { Indice, Medias } from '../datos/tipos'
 import { useIndice } from '../datos/useDatos'
 import { formatearNumero } from '../calculos/formato'
 import { lider } from '../calculos/lideres'
+import { describirPlantilla, losDeMasMinutos } from '../calculos/plantilla'
 import { BotonAzar } from '../componentes/BotonAzar'
 import { Buscador } from '../componentes/Buscador'
 import { ParedCarteles } from '../componentes/ParedCarteles'
@@ -25,6 +26,7 @@ export function Inicio() {
 function Pared({ indice }: { indice: Indice }) {
   const navegar = useNavigate()
   const jugadores = indice.jugadores
+  const conMasMinutos = losDeMasMinutos(jugadores)
   const categorias = [
     { titulo: 'Más puntos', valor: (m: Medias) => m.pts },
     { titulo: 'Más rebotes', valor: (m: Medias) => m.reb },
@@ -32,7 +34,7 @@ function Pared({ indice }: { indice: Indice }) {
     { titulo: 'Más tapones', valor: (m: Medias) => m.tap },
   ]
   const lideres = categorias.flatMap((categoria) => {
-    const jugador = lider(jugadores, categoria.valor)
+    const jugador = lider(conMasMinutos, categoria.valor)
     return jugador ? [{ ...categoria, jugador }] : []
   })
 
@@ -52,9 +54,9 @@ function Pared({ indice }: { indice: Indice }) {
             uno.
           </p>
           <p className="que-es">
-            Aquí puedes hacer lo mismo con los números: elige a dos de los {jugadores.length} jugadores con más
-            minutos de la temporada {indice.temporada} y míralos cara a cara, con sus medias, sus mapas de tiros y una
-            crónica que se escribe sola.
+            Aquí puedes hacer lo mismo con los números: elige a dos jugadores de la temporada {indice.temporada} y
+            míralos cara a cara, con sus medias, sus mapas de tiros y una crónica que se escribe sola. Están{' '}
+            {describirPlantilla(jugadores)}.
           </p>
         </div>
         <div className="buscador-portada">
@@ -83,7 +85,7 @@ function Pared({ indice }: { indice: Indice }) {
         <h2 className="titulo" id="titulo-lideres">
           Los que mandan
         </h2>
-        <p className="nota">Líderes por partido entre los {jugadores.length} de la temporada {indice.temporada}.</p>
+        <p className="nota">Líderes por partido entre los {conMasMinutos.length} jugadores con más minutos de la temporada {indice.temporada}.</p>
         <ol className="tira-lideres">
           {lideres.map((fila) => (
             <li key={fila.titulo}>

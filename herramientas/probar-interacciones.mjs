@@ -56,12 +56,10 @@ anotar('Copiar enlace: el botón confirma', (await pagina.getByRole('button', { 
 
 // 5. Cambiar un jugador del duelo
 await pagina.getByRole('button', { name: 'Cambiar jugadores' }).click()
-await pagina.getByRole('combobox', { name: 'En lugar de Brunson' }).fill('curry')
-const curry = await pagina.getByRole('option').count()
 await pagina.getByRole('combobox', { name: 'En lugar de Brunson' }).fill('edwards')
 await pagina.keyboard.press('Enter')
 await pagina.waitForURL(/comparar\/tyrese-maxey\/anthony-edwards/)
-anotar('Cambiar jugadores: sustituye al de la derecha', pagina.url().endsWith('/tyrese-maxey/anthony-edwards'), `(Curry no está entre los 150: ${curry} resultados)`)
+anotar('Cambiar jugadores: sustituye al de la derecha', pagina.url().endsWith('/tyrese-maxey/anthony-edwards'))
 
 // 6. Vista de los mapas
 await pagina.getByRole('button', { name: 'Tiro a tiro' }).click()

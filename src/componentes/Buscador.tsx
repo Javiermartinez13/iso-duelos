@@ -2,6 +2,7 @@ import { useId, useState, type KeyboardEvent } from 'react'
 import type { JugadorResumen } from '../datos/tipos'
 import { buscarJugadores } from '../calculos/buscar'
 import { formatearNumero } from '../calculos/formato'
+import { describirPlantilla } from '../calculos/plantilla'
 import './buscador.css'
 
 interface Props {
@@ -99,7 +100,7 @@ export function Buscador({ jugadores, etiqueta, marcador = 'Escribe un nombre o 
       </ul>
       <p className="sin-resultados" role="status" hidden={!sinResultados}>
         {sinResultados
-          ? `Ningún jugador coincide con «${texto}». Aquí solo están los ${jugadores.length} con más minutos de la temporada: quien se perdió muchos partidos no aparece.`
+          ? `Ningún jugador coincide con «${texto}». Aquí solo están ${describirPlantilla(jugadores)}.`
           : ''}
       </p>
     </div>

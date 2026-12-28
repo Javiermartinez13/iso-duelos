@@ -21,6 +21,32 @@ function direccionesAbsolutas(): Plugin {
   }
 }
 
+// Las letras que se ven nada más abrir cualquier página (sin las variantes con signos de otros idiomas).
+const FUENTES_PRINCIPALES = /(big-shoulders-display-latin-[89]00|alfa-slab-one-latin-400|familjen-grotesk-latin-400)-.*\.woff2$/
+
+/**
+ * Pide las tipografías principales desde el principio. Si no, el navegador las
+ * descubre al pintar el texto y este se recoloca cuando llegan.
+ */
+function precargarFuentes(): Plugin {
+  return {
+    name: 'precargar-fuentes',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, { bundle = {} }) {
+        return Object.keys(bundle)
+          .filter((fichero) => FUENTES_PRINCIPALES.test(fichero))
+          .map((fichero) => ({
+            tag: 'link',
+            attrs: { rel: 'preload', href: `${base}${fichero}`, as: 'font', type: 'font/woff2', crossorigin: '' },
+            injectTo: 'head' as const,
+          }))
+      },
+    },
+  }
+}
+
 /**
  * GitHub Pages no sabe que /comparar/a/b es una ruta de la aplicación y, si no
  * es una de las páginas de paginasPropias(),
@@ -76,5 +102,5 @@ function paginasPropias(): Plugin {
 
 export default defineConfig({
   base,
-  plugins: [react(), paginaRedireccion(), direccionesAbsolutas(), paginasPropias()],
+  plugins: [react(), paginaRedireccion(), direccionesAbsolutas(), precargarFuentes(), paginasPropias()],
 })

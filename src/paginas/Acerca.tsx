@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { MINIMO_PARTIDOS, MINIMO_PUNTOS } from '../calculos/plantilla'
 import { CaminoDelTiro } from '../componentes/CaminoDelTiro'
 import './acerca.css'
 
@@ -58,7 +59,12 @@ export function Acerca() {
             Python <code>nba_api</code>. Son medias por partido de la temporada regular 2025-26.
           </p>
           <p>
-            Los percentiles y los puestos comparan a cada jugador con los otros 149 de la web, no con toda la liga.
+            Están los 150 jugadores con más minutos y 8 que jugaron menos, como Curry o Antetokounmpo: los que llegaron
+            a {MINIMO_PARTIDOS} partidos y {MINIMO_PUNTOS} puntos de media. Llevan una marca con sus partidos.
+          </p>
+          <p>
+            Los percentiles, los puestos y los líderes se calculan solo entre esos 150, no con toda la liga. De los 8
+            añadidos se dice dónde quedarían.
           </p>
         </section>
         <section aria-labelledby="titulo-tiro-real">

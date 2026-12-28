@@ -4,11 +4,13 @@ import type { Indice, Jugador as DatosJugador } from '../datos/tipos'
 import { useIndice, useJugadores } from '../datos/useDatos'
 import { formatearNumero } from '../calculos/formato'
 import { puesto } from '../calculos/percentiles'
+import { losDeMasMinutos } from '../calculos/plantilla'
 import { Buscador } from '../componentes/Buscador'
 import { CartelJugador } from '../componentes/CartelJugador'
 import { Cargando, ErrorDatos, SinJugador } from '../componentes/Estados'
 import { Evolucion } from '../componentes/Evolucion'
 import { MapaConFiltros } from '../componentes/MapaConFiltros'
+import { MarcaPartidos } from '../componentes/MarcaPartidos'
 import { MedidasFicha } from '../componentes/MedidasFicha'
 import './jugador.css'
 
@@ -27,7 +29,7 @@ export function Jugador() {
 function Ficha({ indice, jugador }: { indice: Indice; jugador: DatosJugador }) {
   const navegar = useNavigate()
   const { ficha, medias } = jugador
-  const todas = useMemo(() => indice.jugadores.map((j) => j.medias), [indice])
+  const todas = useMemo(() => losDeMasMinutos(indice.jugadores).map((j) => j.medias), [indice])
   const puestoEn = (valor: (m: typeof medias) => number) => puesto(valor(medias), todas.map(valor))
 
   useEffect(() => {
@@ -50,7 +52,7 @@ function Ficha({ indice, jugador }: { indice: Indice; jugador: DatosJugador }) {
           <span>{formatearNumero(ficha.altura, 2)} m</span>
           <span>{ficha.edad} años</span>
           <span>{ficha.pais}</span>
-          <span>{medias.pj} partidos</span>
+          <span>{ficha.anadido ? <MarcaPartidos partidos={medias.pj} /> : `${medias.pj} partidos`}</span>
         </p>
       </header>
 
@@ -64,7 +66,7 @@ function Ficha({ indice, jugador }: { indice: Indice; jugador: DatosJugador }) {
               <span className="cifra-enorme">{formatearNumero(cifra.valor)}</span>
               <span className="cifra-nombre">{cifra.nombre} por partido</span>
               <span className="cifra-puesto">
-                N.º {cifra.puesto} de {indice.jugadores.length}
+                {ficha.anadido ? 'Sería el n.º' : 'N.º'} {cifra.puesto} de {todas.length}
               </span>
             </li>
           ))}

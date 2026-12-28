@@ -16,7 +16,7 @@
   text-transform: uppercase;
 }
 
-.datos-basicos span {
+.datos-basicos > span {
   padding: 16px 22px;
   /* Esconde la raya del primero de cada línea. */
   margin-left: -2px;
@@ -374,7 +374,7 @@
     font-size: 16px;
   }
 
-  .datos-basicos span {
+  .datos-basicos > span {
     padding: 10px 12px;
   }
 

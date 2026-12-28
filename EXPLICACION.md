@@ -32,11 +32,12 @@ flowchart LR
 
 `descargar.py` dirige el proceso:
 
-1. Pide los totales de toda la liga y se queda con los 150 jugadores con más minutos.
-2. Pide las medias por partido de toda la liga, en una sola petición.
-3. Para cada uno de los 150, hace tres peticiones: ficha, partidos y tiros.
+1. Pide los totales y las medias por partido de toda la liga: dos peticiones.
+2. Se queda con los 150 jugadores con más minutos y añade a las estrellas que se quedaron fuera: al menos 30 partidos y 20 puntos de media. Son 8, como Curry o Antetokounmpo, y se marcan con `anadido`.
+3. Pide la plantilla de cada equipo en esa temporada, para saber qué dorsal llevaba cada uno.
+4. Para cada uno de los 158, hace tres peticiones: ficha, partidos y tiros.
 
-Son unas 450 peticiones, y `cliente.py` las hace con cuidado:
+Son unas 500 peticiones, y `cliente.py` las hace con cuidado:
 
 - **Pausa** de 0,7 segundos entre una y otra, para no saturar la API.
 - **Reintentos** si algo falla, esperando 5, 15 y 30 segundos.
@@ -62,7 +63,9 @@ Cada tiro se guarda como una lista corta en vez de como un objeto con nombres:
 [163, 199, 1, "frontal", "suspension"]
 ```
 
-Son x, y, si entró, zona y tipo. Con 124.333 tiros, repetir los nombres de los campos en cada uno haría los ficheros mucho más pesados.
+Son x, y, si entró, zona y tipo. Con 129.584 tiros, repetir los nombres de los campos en cada uno haría los ficheros mucho más pesados.
+
+**Un detalle con el dorsal.** La ficha de la API trae el dorsal del equipo actual, no el de la temporada: Antetokounmpo salía con el 7 en vez del 34. Por eso se busca antes en la plantilla de esa temporada.
 
 **Un detalle con el orden.** Un «Driving Floating Jump Shot» contiene la palabra *jump*, pero es una flotadora. Por eso `CATEGORIAS` es una lista ordenada que busca *float* antes que *jump*.
 
@@ -76,10 +79,10 @@ Si algo falla no se guarda **nada**. Y si todo va bien, `guardar()` escribe en u
 
 ## 5. Los ficheros JSON (`public/datos/`)
 
-- `indice.json` (76 kB): ficha y medias de los 150. Sirve para el buscador, el inicio y los percentiles.
+- `indice.json` (80 kB): ficha y medias de los 158. Sirve para el buscador, el inicio y los percentiles.
 - `jugadores/<slug>.json`: lo de cada jugador, incluidos sus partidos y sus tiros.
 
-Al abrir un duelo se descargan tres ficheros: el índice y los dos jugadores. Los otros 148 no se tocan.
+Al abrir un duelo se descargan tres ficheros: el índice y los dos jugadores. Los otros 156 no se tocan.
 
 ## 6. La carga en la web (`src/datos/`)
 
@@ -106,7 +109,9 @@ Con Gilgeous-Alexander: 31,1 ÷ (2 × (19,4 + 0,44 × 9,0)) = 66,6 %. El 0,44 es
 
 ### Percentiles (`percentiles.ts`)
 
-El percentil dice qué porcentaje de los 150 jugadores tiene un valor **igual o menor**. El mejor siempre sale con 100. Permite poner en el mismo radar cosas que no se pueden comparar directamente, como 31 puntos y 1,4 robos.
+El percentil dice qué porcentaje de los 150 jugadores tiene un valor **igual o menor**. El mejor siempre sale con 100. Los 8 añadidos no entran en la cuenta: con tan pocos partidos moverían la nota de los demás. De ellos se dice dónde quedarían (`plantilla.ts`).
+
+Permite poner en el mismo radar cosas que no se pueden comparar directamente, como 31 puntos y 1,4 robos.
 
 ### Celdas del mapa (`celdas.ts`)
 
@@ -131,7 +136,7 @@ Si los dos jugadores se apellidan igual, como Amen y Ausar Thompson, `nombres.ts
 
 ### El duelo al azar (`dueloAlAzar.ts`)
 
-El primer jugador puede ser cualquiera de los 150. El rival sale de los 30 que más se le acercan en puntos por partido, para que el duelo no esté decidido de antemano. La función recibe el generador de números al azar como parámetro: así los tests le pasan uno fijo y comprueban un resultado exacto.
+El primer jugador puede ser cualquiera de los 158. El rival sale de los 30 que más se le acercan en puntos por partido, para que el duelo no esté decidido de antemano. La función recibe el generador de números al azar como parámetro: así los tests le pasan uno fijo y comprueban un resultado exacto.
 
 ## 8. Los gráficos (`src/componentes/`)
 
@@ -174,7 +179,7 @@ sequenceDiagram
 |---|---|
 | Limpieza, validación y guardado de datos | Pytest (`scripts/tests`) |
 | Cálculos, carga de datos y buscador | Vitest y Testing Library (`src/**/*.test.*`) |
-| 80 páginas: errores, desbordes, huecos y saltos al cargar | `herramientas/revision-masiva.mjs` |
+| 88 páginas: errores, desbordes, huecos y saltos al cargar | `herramientas/revision-masiva.mjs` |
 | Buscador, filtros, tema, teclado | `herramientas/probar-interacciones.mjs` |
 | Accesibilidad WCAG 2.1 AA, la parte automática | `herramientas/auditar-accesibilidad.mjs` |
 | Enlaces directos y recarga como en GitHub Pages | `herramientas/verificar-rutas.mjs` |
@@ -184,7 +189,7 @@ Los tests automáticos de GitHub no incluyen las comprobaciones de `herramientas
 ## 12. Qué no hace
 
 - No tiene datos en directo ni de otras temporadas.
-- Los percentiles comparan con los 150 jugadores de la web, no con toda la liga.
+- Los percentiles comparan con los 150 jugadores con más minutos, no con toda la liga.
 - El mapa corta la pista a unos 36 pies del fondo: los tiros desde más lejos cuentan en los totales, pero no se dibujan.
 - La crónica solo habla de lo que está en sus reglas: no sabe de defensa, lesiones ni contexto.
 

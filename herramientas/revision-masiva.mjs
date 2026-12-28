@@ -7,13 +7,14 @@ import { mkdirSync } from 'node:fs'
 import path from 'node:path'
 
 const [, , base = 'http://localhost:4173/iso-duelos', carpeta = 'capturas-revision'] = process.argv
-const JUGADORES = ['luka-doncic', 'nikola-jokic', 'victor-wembanyama', 'stephon-castle', 'lebron-james', 'jalen-brunson', 'cade-cunningham', 'tyrese-maxey', 'kevin-durant', 'deni-avdija', 'jabari-smith-jr', 'dennis-schroder']
+const JUGADORES = ['luka-doncic', 'nikola-jokic', 'victor-wembanyama', 'stephon-castle', 'lebron-james', 'jalen-brunson', 'cade-cunningham', 'tyrese-maxey', 'kevin-durant', 'deni-avdija', 'jabari-smith-jr', 'dennis-schroder', 'giannis-antetokounmpo']
 const DUELOS = [
   ['shai-gilgeous-alexander', 'nikola-jokic'],
   ['lebron-james', 'kevin-durant'],
   ['victor-wembanyama', 'chet-holmgren'],
   ['tyrese-maxey', 'jalen-brunson'],
   ['jabari-smith-jr', 'karl-anthony-towns'],
+  ['stephen-curry', 'giannis-antetokounmpo'],
 ]
 const RUTAS = [...JUGADORES.map((j) => `/jugador/${j}`), ...DUELOS.map(([a, b]) => `/comparar/${a}/${b}`), '/', '/comparar', '/acerca']
 const TAMANOS = { escritorio: { width: 1440, height: 900 }, movil: { width: 375, height: 812 } }

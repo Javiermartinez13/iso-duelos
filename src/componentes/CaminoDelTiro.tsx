@@ -11,7 +11,7 @@ const [X, Y, ANOTADO, ZONA, CATEGORIA] = TIRO_GUARDADO
 export function CaminoDelTiro() {
   return (
     <ol className="camino">
-      <Paso nombre="Descarga" texto="Un script de Python pide a stats.nba.com la temporada de los 150 jugadores con más minutos. Cada tiro llega con 24 campos; estos son los cinco que interesan.">
+      <Paso nombre="Descarga" texto="Un script de Python pide a stats.nba.com la temporada de 158 jugadores. Cada tiro llega con 24 campos; estos son los cinco que interesan.">
         <dl className="campos-api">
           {TIRO_EN_LA_API.map(([campo, valor]) => (
             <div key={campo}>

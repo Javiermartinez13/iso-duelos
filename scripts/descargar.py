@@ -33,6 +33,9 @@ from nba.validacion import validar_conjunto
 
 TEMPORADA = "2025-26"
 NUMERO_DE_JUGADORES = 150
+# Estrellas que se quedan fuera de los 150 por haber jugado menos.
+MINIMO_PARTIDOS = 30
+MINIMO_PUNTOS = 20
 CARPETA_DATOS = Path(__file__).resolve().parent.parent / "public" / "datos"
 EQUIPOS = {equipo["abbreviation"]: equipo["full_name"] for equipo in teams.get_teams()}
 PAISES = {
@@ -59,16 +62,22 @@ def main():
     if argumentos.parse_args().sin_cache and cliente.CARPETA_CACHE.exists():
         shutil.rmtree(cliente.CARPETA_CACHE)
 
-    print(f"Temporada {TEMPORADA}: elegir los {NUMERO_DE_JUGADORES} jugadores con más minutos")
-    elegidos = elegir_jugadores()
+    print(f"Temporada {TEMPORADA}: elegir los {NUMERO_DE_JUGADORES} jugadores con más minutos y las estrellas que jugaron menos")
+    totales = cliente.filas(cliente.estadisticas_liga(TEMPORADA, "Totals"))
     medias_por_id = {fila["PLAYER_ID"]: fila for fila in cliente.filas(cliente.estadisticas_liga(TEMPORADA, "PerGame"))}
+    con_mas_minutos, estrellas = elegir_jugadores(totales, medias_por_id)
+    elegidos = con_mas_minutos + estrellas
 
+    dorsales = dorsales_de_la_temporada()
     jugadores = []
     for numero, fila_totales in enumerate(elegidos, start=1):
         print(f"[{numero}/{len(elegidos)}] {fila_totales['PLAYER_NAME']}")
-        jugadores.append(construir_jugador(fila_totales, medias_por_id[fila_totales["PLAYER_ID"]]))
+        jugador = construir_jugador(fila_totales, medias_por_id[fila_totales["PLAYER_ID"]], dorsales)
+        if fila_totales in estrellas:
+            jugador["ficha"]["anadido"] = True
+        jugadores.append(jugador)
 
-    errores = validar_conjunto(jugadores, minimo=NUMERO_DE_JUGADORES)
+    errores = validar_conjunto(jugadores, minimo=len(elegidos))
     if errores:
         print(f"\n{len(errores)} errores de validación; no se guarda nada:")
         for error in errores:
@@ -83,13 +92,27 @@ def main():
     return 0
 
 
-def elegir_jugadores():
-    totales = cliente.filas(cliente.estadisticas_liga(TEMPORADA, "Totals"))
-    totales.sort(key=lambda fila: fila["MIN"], reverse=True)
-    return totales[:NUMERO_DE_JUGADORES]
+def elegir_jugadores(totales, medias_por_id, cuantos=NUMERO_DE_JUGADORES):
+    """Devuelve dos listas: los que más minutos jugaron y las estrellas que se quedaron fuera."""
+    por_minutos = sorted(totales, key=lambda fila: fila["MIN"], reverse=True)
+    estrellas = [fila for fila in por_minutos[cuantos:] if es_estrella(medias_por_id[fila["PLAYER_ID"]])]
+    return por_minutos[:cuantos], estrellas
 
 
-def construir_jugador(fila_totales, fila_medias):
+def es_estrella(medias):
+    return medias["GP"] >= MINIMO_PARTIDOS and medias["PTS"] >= MINIMO_PUNTOS
+
+
+def dorsales_de_la_temporada():
+    """(jugador, equipo) -> dorsal. La ficha de la API trae el del equipo actual, que puede ser otro."""
+    dorsales = {}
+    for equipo in teams.get_teams():
+        for fila in cliente.filas(cliente.plantilla_equipo(equipo["id"], TEMPORADA), "CommonTeamRoster"):
+            dorsales[(fila["PLAYER_ID"], equipo["abbreviation"])] = fila["NUM"]
+    return dorsales
+
+
+def construir_jugador(fila_totales, fila_medias, dorsales):
     jugador_id = fila_totales["PLAYER_ID"]
     info = cliente.filas(cliente.ficha_jugador(jugador_id), "CommonPlayerInfo")[0]
     partidos = cliente.filas(cliente.partidos_jugador(jugador_id, TEMPORADA))
@@ -107,7 +130,7 @@ def construir_jugador(fila_totales, fila_medias):
             "apellido": info["LAST_NAME"],
             "equipo": equipo,
             "equipo_nombre": EQUIPOS.get(equipo, equipo),
-            "dorsal": info["JERSEY"] or "",
+            "dorsal": dorsales.get((jugador_id, equipo)) or info["JERSEY"] or "",
             "posicion": traducir_posicion(info["POSITION"]),
             "altura": altura_a_metros(info["HEIGHT"]),
             "edad": int(fila_totales["AGE"]),

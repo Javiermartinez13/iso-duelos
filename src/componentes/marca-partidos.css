@@ -1,0 +1,15 @@
+/* Etiqueta clara sobre la franja oscura, como el rótulo de las medidas. */
+.marca-partidos {
+  padding: 4px 10px;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 800 18px/1.1 var(--f-cartel);
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .marca-partidos {
+    padding: 4px 6px;
+    font-size: 16px;
+  }
+}
