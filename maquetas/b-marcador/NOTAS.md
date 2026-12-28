@@ -37,7 +37,7 @@ El mismo duelo en dos objetos físicos: el selector de tema no se llama "claro/o
 
 ## Registro de rondas
 
-### Ronda 0 (primera construcción, hecha en una sesión anterior)
+### Ronda 0 (primera construcción)
 Versión completa con los 8 bloques, los dos temas, la coreografía de entrada y prefers-reduced-motion. Informe: 0 scroll horizontal y 0 errores en las 4 combinaciones.
 
 ### Ronda 1: crítica

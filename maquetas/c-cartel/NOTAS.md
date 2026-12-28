@@ -9,7 +9,7 @@ Cada comparación es un cartel que anuncia un combate, impreso en risografía a 
 ## Referencias reales
 - Carteles de letterpress de Hatch Show Print (Nashville), con tipos de madera que llenan el ancho: https://hatchshowprint.com
 - Carteles de boxeo con "tale of the tape" (los de los combates de Ali y Frazier de los 70, y los programas de pesaje de la televisión).
-- Cartas de colores de risografía (tintas Fluorescent Orange, Teal y Black) y su comportamiento al sobreimprimir: https://www.stencil.wiki/colors
+- Cartas de colores de risografía (tintas Fluorescent Orange, Teal y Black) y su comportamiento al sobreimprimir: https://stencil.wiki/wiki/Category:Riso_inks
 - Cartelería de torneos callejeros (Rucker Park, Dyckman) con tiras de pegatina y cinta.
 
 ## Paleta
@@ -60,7 +60,7 @@ Lo que vi:
 - La leyenda del radar estaba rota: la regla `.radar svg { width: 100% }` también estiraba las muestras de la leyenda, y el texto quedaba metido en una columna de una palabra. Además el radar arrancaba 150 px más abajo, con un hueco muerto al lado del cara a cara.
 - Scroll horizontal en móvil (documento de 454 px): las etiquetas del radar se salían de su viewBox con overflow visible.
 - La tilde de JOKIĆ chocaba con "NIKOLA" (interlineado de 0,82).
-- Faltaba la tira de pegatina que pedía la dirección, y la pista parecía un vector limpio, no algo impreso.
+- Faltaba la tira de pegatina prevista en el concepto, y la pista parecía un vector limpio, no algo impreso.
 
 Lo que cambié:
 - Cada fila de medidas tiene ahora su fila de grid explícita (`--r`); hay tres columnas (valor A | medida | valor B) con cifras en slab de 26 px y un rótulo "Medidas oficiales del combate" pegado sobre el borde. La franja ha pasado de unos 560 a unos 390 px de alto.

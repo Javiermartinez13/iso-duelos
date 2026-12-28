@@ -1,6 +1,6 @@
 // Servidor que imita a GitHub Pages para probar el build en local:
 // sirve dist/ bajo /<base>/ y, si una ruta no es un fichero, responde 404 con dist/404.html.
-// Uso: node herramientas/servidor-pages.mjs /iso-nba/ 4173
+// Uso: node herramientas/servidor-pages.mjs /iso-duelos/ 4173
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'

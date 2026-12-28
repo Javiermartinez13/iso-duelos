@@ -1,9 +1,9 @@
 // Abre cada ruta directamente (como un enlace compartido), la recarga y comprueba
 // que la dirección se mantiene, que se ve el contenido esperado y que no hay errores.
-// Uso: node herramientas/verificar-rutas.mjs http://localhost:4173/iso-nba
+// Uso: node herramientas/verificar-rutas.mjs http://localhost:4173/iso-duelos
 import { chromium } from 'playwright-core'
 
-const base = process.argv[2] ?? 'http://localhost:4173/iso-nba'
+const base = process.argv[2] ?? 'http://localhost:4173/iso-duelos'
 const RUTAS = [
   ['/', 'ISO'],
   ['/comparar', 'Elige a dos'],

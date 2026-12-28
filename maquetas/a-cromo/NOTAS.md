@@ -7,11 +7,11 @@
 Cada jugador es un cromo de principios de los 90 y el duelo enfrenta dos cromos, inclinados uno contra el otro sobre un eje de corte central. Todo lo demás es "el reverso": cartulina gris, cabeceras en bloque de tinta y cifras impresas en cuatricromía, donde A es tinta plana cian y B es trama de semitono magenta.
 
 ## Referencias
-(Catálogo de consulta: https://www.tcdb.com, buscando cada serie. No he comprobado los enlaces a cada serie concreta.)
-- SkyBox 1990-91 y 1991-92 (fondos geométricos de colores y fotos recortadas)
-- Fleer 1990-91 (franjas de color en diagonal y cinta con el nombre)
-- NBA Hoops 1990-91 (reversos con tabla densa y cabecera de color)
-- Upper Deck 1991-92 (marcos gruesos, tipografía itálica ancha)
+Los enlaces llevan a cada serie en Trading Card Database.
+- SkyBox [1990-91](https://www.tcdb.com/ViewSet.cfm/sid/2081/1990-91-SkyBox) y [1991-92](https://www.tcdb.com/ViewSet.cfm/sid/2089/1991-92-SkyBox) (fondos geométricos de colores y fotos recortadas)
+- [Fleer 1990-91](https://www.tcdb.com/ViewSet.cfm/sid/2076/1990-91-Fleer) (franjas de color en diagonal y cinta con el nombre)
+- [NBA Hoops 1990-91](https://www.tcdb.com/ViewSet.cfm/sid/2080/1990-91-Hoops) (reversos con tabla densa y cabecera de color)
+- [Upper Deck 1991-92](https://www.tcdb.com/ViewSet.cfm/sid/2090/1991-92-Upper-Deck) (marcos gruesos, tipografía itálica ancha)
 - Álbumes Panini "Baloncesto" de la ACB y la NBA de los 90 en España (fichas con datos y cromo pegado)
 - Vocabulario de imprenta: cruces de registro, marcas de corte, tira de control CMYK, trama de semitono
 

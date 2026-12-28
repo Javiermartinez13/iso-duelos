@@ -18,3 +18,5 @@ dist
 .vscode/*
 .idea
 capturas-revision/
+# Notas de trabajo locales
+PLAN.md

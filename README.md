@@ -87,6 +87,12 @@ herramientas/     revisión de páginas, accesibilidad y rutas en el navegador
 maquetas/         las tres direcciones de diseño que se probaron
 ```
 
+## Próximas mejoras
+
+- Jugadores parecidos en cada ficha, según sus percentiles.
+- Descargar el cartel de un duelo como imagen.
+- «Adivina el jugador»: un mapa de tiros sin nombre y cuatro opciones.
+
 ## Limitaciones
 
 - Solo la temporada regular 2025-26 y los 150 jugadores con más minutos. Los percentiles se calculan entre ellos, no con toda la liga.

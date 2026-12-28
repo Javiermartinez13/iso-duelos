@@ -28,3 +28,5 @@ Registro de decisiones del proyecto. Una línea por decisión: fecha, decisión 
 | 2026-12-26 | En el duelo al azar, el rival sale de los 30 jugadores más parecidos en puntos. | Con un sorteo puro podían salir duelos muy desiguales. |
 | 2026-12-26 | La pantalla de carga ocupa toda la altura de la ventana. | El pie se veía durante la carga y saltaba al llegar los datos. |
 | 2026-12-26 | En un duelo, la pestaña del navegador dice «Comparar · ISO», sin los apellidos. | Queda más limpia; los nombres ya se ven en el cartel. |
+| 2026-12-28 | Si una búsqueda no da resultados, el buscador explica que solo están los jugadores con más minutos. | Faltan estrellas que se perdieron casi toda la temporada y parecía un fallo de la web. |
+| 2026-12-28 | Las notas de trabajo quedan fuera del repositorio; las ideas pendientes van en el README. | A quien visita el repositorio le sirven las próximas mejoras, no la planificación diaria. |
