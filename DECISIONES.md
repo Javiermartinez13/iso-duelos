@@ -30,3 +30,4 @@ Registro de decisiones del proyecto. Una línea por decisión: fecha, decisión 
 | 2026-12-26 | En un duelo, la pestaña del navegador dice «Comparar · ISO», sin los apellidos. | Queda más limpia; los nombres ya se ven en el cartel. |
 | 2026-12-28 | Si una búsqueda no da resultados, el buscador explica que solo están los jugadores con más minutos. | Faltan estrellas que se perdieron casi toda la temporada y parecía un fallo de la web. |
 | 2026-12-28 | Las notas de trabajo quedan fuera del repositorio; las ideas pendientes van en el README. | A quien visita el repositorio le sirven las próximas mejoras, no la planificación diaria. |
+| 2026-12-28 | Un fichero HTML por ficha y por duelo destacado, con su título y su descripción; el resto de duelos sigue pasando por `404.html`. | Las redes sociales no ejecutan JavaScript y esos enlaces respondían 404. Hacerlo con todas las parejas serían más de 11.000 ficheros. |

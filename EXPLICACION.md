@@ -152,7 +152,9 @@ Los colores son variables de CSS (`--papel`, `--tinta`, `--a`, `--b`) y cambiar 
 
 Con cada subida a `main`, GitHub Actions ejecuta los tests de Python, el linter y los tests de la web. Solo si todo pasa, construye y publica.
 
-**El problema de las rutas.** `/comparar/a/b` no existe como fichero: la interpreta React. Si se abre ese enlace directamente, GitHub Pages responde con su página 404. La solución:
+**Páginas con vista previa.** WhatsApp o LinkedIn no ejecutan JavaScript: solo leen el HTML que llega. Por eso, al construir, `vite.config.ts` guarda una copia de `index.html` por cada ficha, por cada duelo destacado, para «Comparar» y para «Acerca de», cada una con su título y su descripción (`vistaPrevia.ts`). La imagen es la misma en todas.
+
+**El problema de las rutas.** El resto de los duelos son más de 11.000 parejas y no se guardan como fichero: `/comparar/a/b` la interpreta React. Si se abre ese enlace directamente, GitHub Pages responde con su página 404. La solución:
 
 ```mermaid
 sequenceDiagram

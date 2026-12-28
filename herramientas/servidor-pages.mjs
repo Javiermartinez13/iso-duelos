@@ -1,5 +1,6 @@
 // Servidor que imita a GitHub Pages para probar el build en local:
-// sirve dist/ bajo /<base>/ y, si una ruta no es un fichero, responde 404 con dist/404.html.
+// sirve dist/ bajo /<base>/, busca «ruta.html» si «ruta» no es un fichero y, si tampoco
+// existe, responde 404 con dist/404.html.
 // Uso: node herramientas/servidor-pages.mjs /iso-duelos/ 4173
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
@@ -22,11 +23,13 @@ createServer(async (peticion, respuesta) => {
     respuesta.writeHead(403).end('prohibido')
     return
   }
-  try {
-    const contenido = await readFile(fichero)
-    respuesta.writeHead(200, { 'Content-Type': TIPOS[path.extname(relativa)] ?? 'application/octet-stream' }).end(contenido)
-  } catch {
-    const pagina404 = await readFile(path.join('dist', '404.html'))
-    respuesta.writeHead(404, { 'Content-Type': TIPOS['.html'] }).end(pagina404)
+  for (const candidato of [fichero, `${fichero}.html`]) {
+    const contenido = await readFile(candidato).catch(() => null)
+    if (contenido !== null) {
+      respuesta.writeHead(200, { 'Content-Type': TIPOS[path.extname(candidato)] ?? 'application/octet-stream' }).end(contenido)
+      return
+    }
   }
+  const pagina404 = await readFile(path.join('dist', '404.html'))
+  respuesta.writeHead(404, { 'Content-Type': TIPOS['.html'] }).end(pagina404)
 }).listen(Number(puerto), () => console.log(`Simulando GitHub Pages en http://localhost:${puerto}${base}`))
